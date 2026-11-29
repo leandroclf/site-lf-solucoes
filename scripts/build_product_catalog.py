@@ -58,43 +58,50 @@ def base_html(title, description, canonical, content):
 <title>{escape(title)} | LF Soluções</title>
 <link rel="canonical" href="{escape(canonical, quote=True)}">
 <link rel="icon" href="../assets/lf-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../brand-system.css"><link rel="stylesheet" href="catalog.css">
-</head><body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../brand-system.css"><link rel="stylesheet" href="../contrast-fix.css"><link rel="stylesheet" href="catalog.css"><link rel="stylesheet" href="../site-editorial.css">
+</head><body class="editorial-page"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="header"><div class="container nav">
 <a class="brand" href="../index.html" aria-label="LF Soluções — página inicial"><img class="brand-lockup" src="../assets/lf-logo-horizontal.svg" alt="LF Soluções"></a>
-<nav aria-label="Navegação do portfólio" class="catalog-nav"><a href="../index.html">Empresa</a><a href="./">Produtos</a><a href="../solucoes/">Soluções</a><a href="../index.html#contato">Contato</a></nav>
+<nav aria-label="Navegação do portfólio" class="catalog-nav"><a href="../index.html">Empresa</a><a href="./">Produtos</a><a href="../solucoes/">Soluções</a><a href="../dashboards/#planejamento">Planejamento</a><a href="../index.html#contato">Contato</a></nav>
 </div></header><main id="conteudo" tabindex="-1">{content}</main>
-<footer class="footer"><div class="container"><strong>LF Soluções</strong><span> · Tecnologia que gera valor.</span><p>Os produtos possuem identidades e ciclos de evolução próprios. O catálogo apresenta suas capacidades sem afirmar disponibilidade comercial não verificada.</p></div></footer></body></html>
+<footer class="footer"><div class="container"><strong>LF Soluções</strong><span> · Tecnologia que gera valor.</span><p>Consulte a página de cada produto para saber como acessar ou conversar com a equipe.</p></div></footer></body></html>
 '''
 
 
 def catalog_page(products):
-    cards = []
-    for p in products:
-        href = escape(p["slug"] + ".html", quote=True)
-        cards.append(f'''<article class="card catalog-card">
-<p class="catalog-category">{escape(p["category"])}</p>
-<h2><a href="{href}">{escape(p["title"])}</a></h2><p>{escape(p["summary"])}</p>
-<a class="btn btn-secondary" href="{href}" aria-label="Conhecer {escape(p["title"], quote=True)}">Conhecer produto</a>
-</article>''')
-    return base_html("Produtos e plataformas", "Conheça os produtos e plataformas da LF Soluções: tecnologia aplicada a mobilidade, finanças, documentos, dados, educação e operação.", "https://lfsolucoes.etc.br/produtos/",
-    '''<section class="hero catalog-hero"><div class="container"><p class="eyebrow">Ecossistema LF Soluções</p>
-<h1>Produtos que transformam tecnologia em valor.</h1>
-<p class="hero-copy">Conheça as plataformas e iniciativas que fazem parte do portfólio. Cada produto mantém sua especialização, com padrões compartilhados de engenharia, qualidade e segurança.</p>
-</div></section><section class="section"><div class="container"><div class="catalog-grid">''' + "\n".join(cards) + '''</div></div></section>''')
+    groups = {1: "Finanças e mobilidade", 2: "Documentos, pesquisa e dados", 3: "Viagens, servidores e inglês"}
+    sections = []
+    for wave in sorted({p["wave"] for p in products}):
+        rows = []
+        for p in products:
+            if p["wave"] != wave:
+                continue
+            href = escape(p["slug"] + ".html", quote=True)
+            rows.append(f'''<li><a href="{href}"><span><strong>{escape(p["title"])}</strong>
+<small>{escape(p["summary"])}</small></span><span aria-hidden="true">↗</span></a></li>''')
+        heading = escape(groups.get(wave, "Outros produtos"))
+        sections.append(f'''<section class="section"><div class="container catalog-section">
+<h2>{heading}</h2><ul class="field-list">{''.join(rows)}</ul></div></section>''')
+    return base_html("Produtos e plataformas", "Conheça os produtos da LF Soluções para mobilidade, finanças, documentos, dados, educação e operação.", "https://lfsolucoes.etc.br/produtos/",
+    '''<section class="hero catalog-hero"><div class="container"><p class="eyebrow">Catálogo LF Soluções</p>
+<h1>Produtos da LF Soluções</h1>
+<p class="hero-copy">Veja o que cada produto faz, de rastreamento de frotas a leitura de documentos. Quando houver um endereço público, ele aparece na página do produto.</p>
+</div></section>''' + "\n".join(sections))
 
 
 def detail_page(p):
     link = ""
     if p["product_url"]:
         link = f'<a class="btn btn-primary" rel="noopener noreferrer" href="{escape(p["product_url"], quote=True)}">Acessar produto</a>'
+    availability = ("O endereço público deste produto está no botão acima." if p["product_url"]
+                    else "Este catálogo ainda não tem um endereço público para o produto. Fale com a equipe para saber sobre acesso ou demonstração.")
     content = f'''<section class="hero catalog-hero"><div class="container">
 <p class="eyebrow">{escape(p["category"])}</p><h1>{escape(p["title"])}</h1>
 <p class="hero-copy">{escape(p["summary"])}</p>
 <div class="catalog-actions">{link}<a class="btn btn-secondary" href="./">Ver todos os produtos</a><a class="btn btn-outline" href="../index.html#contato">Conversar sobre a solução</a></div>
 </div></section><section class="section"><div class="container catalog-detail">
 <article class="card"><h2>O que oferece</h2><p>{escape(p["highlights"])}</p></article>
-<article class="card"><h2>Parte do portfólio LF Soluções</h2><p>Este produto é desenvolvido como uma solução independente, com foco no seu domínio, reutilizando padrões de qualidade, segurança e engenharia da LF Soluções quando aplicáveis.</p></article>
+<article class="card"><h2>Como conhecer</h2><p>{availability}</p></article>
 </div></section>'''
     return base_html(p["title"], p["summary"], "https://lfsolucoes.etc.br" + p["detail_url"], content)
 

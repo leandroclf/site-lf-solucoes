@@ -5,16 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://plausible.io; connect-src 'self' https://plausible.io https://*.onrender.com; form-action 'self' https://wa.me" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>LF Soluções | Dashboard Operacional</title>
+    <title>Product Platform | Planejamento e operação da LF Soluções</title>
     <meta
       name="description"
-      content="Painel operacional da LF Solucoes com visao executiva de SLA, deploy, produtividade e acompanhamento de iniciativas."
+      content="Planejamento da Product Platform e painel de operação da LF Soluções."
     />
     <link rel="icon" type="image/svg+xml" href="../assets/logo-lf.svg" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="../site-editorial.css" />
   </head>
-  <body>
-    <a class="skip-link" href="#main-content">Pular para o conteudo principal</a>
+  <body class="editorial-dashboard">
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
     <header class="header">
       <div class="nav-wrap">
         <a href="../index.html#inicio" class="brand">
@@ -26,11 +27,12 @@
         <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-menu">☰</button>
         <nav id="main-menu" class="menu" aria-label="Menu principal">
           <a href="../index.html#servicos">Serviços</a>
-          <a href="../index.html#solucoes-especializadas">Soluções</a>
+          <a href="../solucoes/">Soluções</a>
+          <a href="../produtos/">Produtos</a>
           <a href="../index.html#mini-cases">Cases</a>
           <a href="../index.html#sobre">Sobre</a>
           <a href="../index.html#faq">FAQ</a>
-          <a href="./" aria-current="page">Dashboards</a>
+          <a href="./" aria-current="page">Painel</a>
           <a href="../index.html#contato" class="btn btn-outline">Falar agora</a>
         </nav>
       </div>
@@ -38,7 +40,8 @@
 
     <section class="dashboard-shortcuts" aria-label="Atalhos do painel">
       <div class="shortcut-wrap">
-        <a href="#painel-geral">Status geral</a>
+        <a href="#planejamento">Planejamento</a>
+        <a href="#painel-geral">Operação</a>
         <a href="#commercial-funnel">Funil comercial</a>
         <a href="#alertas-gargalos">Alertas</a>
         <a href="#tendencias">Tendências</a>
@@ -55,51 +58,65 @@
     </section>
 
     <main id="main-content" class="dashboard-container" tabindex="-1">
-      <h1 class="visually-hidden">Dashboard Operacional LF Solucoes</h1>
+      <section class="card roadmap" id="planejamento" aria-labelledby="roadmap-title">
+        <p class="field-label">Planejamento · LF Soluções</p>
+        <h1 class="dashboard-title" id="roadmap-title">Product Platform</h1>
+        <p>A plataforma organiza a evolução dos produtos da LF Soluções, da escolha do que vale construir à medição do resultado. Este roteiro mostra o que está previsto; não indica o andamento das entregas.</p>
+        <h2>Ordem de trabalho</h2>
+        <ol>
+          <li><strong>Medir e priorizar</strong><span>Definir como medir prazo, falhas e custo por entrega. Usar essas medições, o esforço e os riscos para priorizar e limitar o trabalho em andamento.</span></li>
+          <li><strong>Validar em um piloto</strong><span>Escolher um produto para testar a demanda, verificar os custos e medir um fluxo interno de baixo risco antes de ampliar o uso de agentes.</span></li>
+          <li><strong>Aprender com as entregas</strong><span>Comparar o resultado com a medição inicial e revisar cada proposta de melhoria antes de colocá-la em operação.</span></li>
+          <li><strong>Ampliar o que funcionou</strong><span>Só expandir para outros produtos ou processos quando o piloto mostrar qualidade, custo e capacidade de recuperação. Ações com efeito externo dependem de controles próprios.</span></li>
+        </ol>
+        <p>Fontes do planejamento, consultadas em 29/11/2026: <a href="https://github.com/leandroclf/product-platform/blob/fb2d7e9db748d3fd42d78cfe82e6a8064225b267/packages/kit/docs/CONTINUOUS-PRODUCT-IMPROVEMENT-ROADMAP.md">Roadmap de melhoria de produtos</a> · <a href="https://github.com/leandroclf/product-platform/blob/fb2d7e9db748d3fd42d78cfe82e6a8064225b267/docs/AUTONOMOUS-COMPANY-ROADMAP.md">Roadmap de operação com agentes</a></p>
+        <p><a class="btn btn-secondary" href="../produtos/">Ver catálogo</a> <a class="btn btn-secondary" href="#painel-geral">Acompanhar a operação do site</a></p>
+      </section>
       <section class="card" id="painel-geral">
         <div class="section-head">
-          <h2>Camada Estratégica — Status Geral</h2>
+          <h2>Operação do site</h2>
           <div class="view-switch">
             <button id="view-executive" class="btn btn-secondary" type="button">Visão Executiva</button>
             <button id="view-operational" class="btn btn-secondary" type="button">Visão Operacional</button>
           </div>
         </div>
-        <p id="last-updated-global" class="task-meta" aria-live="polite">Última atualização: carregando...</p>
+        <p>Indicadores e ações abaixo vêm de registros históricos do site. Confira a data antes de usá-los para tomar decisões.</p>
+        <p id="last-updated-global" class="task-meta" aria-live="polite">Último registro: carregando...</p>
         <p id="immediate-action-badge" class="task-meta" role="status" aria-live="polite">Ação imediata: avaliando...</p>
         <div class="dashboard-cta-row" aria-label="Ações imediatas do dashboard">
           <a id="dashboard-immediate-cta" class="btn" href="#alertas-gargalos" data-dashboard-action="open-alerts" data-dashboard-family="cta">Abrir alertas críticos</a>
           <a id="dashboard-secondary-cta" class="btn btn-secondary" href="#commercial-funnel" data-dashboard-action="open-funnel" data-dashboard-family="cta">Ver funil comercial</a>
-          <a id="dashboard-tertiary-cta" class="btn btn-secondary" href="#metrics-history" data-dashboard-action="open-history" data-dashboard-family="cta">Ver comparativos reais</a>
+          <a id="dashboard-tertiary-cta" class="btn btn-secondary" href="#metrics-history" data-dashboard-action="open-history" data-dashboard-family="cta">Ver histórico</a>
           <a id="dashboard-quaternary-cta" class="btn btn-secondary" href="#kanban" data-dashboard-action="open-kanban" data-dashboard-family="cta">Abrir kanban</a>
         </div>
         <p id="dashboard-cta-guidance" class="task-meta">Carregando próxima ação...</p>
         <section class="grid metrics metrics-5">
           <article class="card kpi" id="kpi-jobs-ativos" title="Quantidade total de jobs ativos no cron">
-            <h3>Total de Jobs Ativos</h3>
+            <h3>Rotinas ativas</h3>
             <p class="big" id="metric-jobs">—</p>
             <p class="task-meta" id="metric-jobs-meta">Meta: >= 8</p>
             <p class="task-meta" id="metric-jobs-var">Variação: n/d</p>
           </article>
           <article class="card kpi" id="kpi-jobs-atrasados" title="Jobs com falha/erro no último ciclo conhecido">
-            <h3>Jobs Atrasados</h3>
+            <h3>Rotinas com atraso</h3>
             <p class="big" id="metric-jobs-delayed">—</p>
             <p class="task-meta" id="metric-jobs-delayed-meta">Meta: 0</p>
             <p class="task-meta" id="metric-jobs-delayed-var">Variação: n/d</p>
           </article>
           <article class="card kpi" id="kpi-sla" title="SLA médio atual do autopilot e operação">
-            <h3>SLA Médio Atual (%)</h3>
+            <h3>SLA médio (%)</h3>
             <p class="big" id="metric-sla-current">—</p>
             <p class="task-meta" id="metric-sla-meta">Meta: >= 95%</p>
             <p class="task-meta" id="metric-sla-var">Variação: n/d</p>
           </article>
           <article class="card kpi" id="kpi-tmr" title="Tempo médio de resolução das atividades concluídas">
-            <h3>TMR (h)</h3>
+            <h3>Tempo médio de resolução (h)</h3>
             <p class="big" id="metric-tmr">—</p>
             <p class="task-meta" id="metric-tmr-meta">Meta: <= 24h</p>
             <p class="task-meta" id="metric-tmr-var">Variação: n/d</p>
           </article>
           <article class="card kpi" id="kpi-throughput" title="Throughput semanal com comparação de período anterior">
-            <h3>Throughput Semanal</h3>
+            <h3>Entregas na semana</h3>
             <p class="big" id="metric-throughput">—</p>
             <p class="task-meta" id="metric-throughput-meta">Meta: >= 6/semana</p>
             <p class="task-meta" id="metric-throughput-var">Variação: n/d</p>
@@ -109,14 +126,14 @@
 
       <section class="card funnel-panel" id="commercial-funnel" data-view="executive operational">
         <div class="section-head">
-          <h2>Funil comercial e insight por ICP</h2>
+          <h2>Funil comercial e perfil de cliente</h2>
           <span id="commercial-funnel-stamp" class="badge">Atualizando...</span>
         </div>
         <p id="commercial-funnel-summary" class="task-meta">Carregando leitura comercial...</p>
         <p id="commercial-funnel-meta" class="task-meta">Cobertura JTBD: n/d</p>
         <div class="funnel-cta-row">
-          <a id="commercial-funnel-primary-cta" class="btn" href="../index.html#diagnostico-roi" data-dashboard-action="commercial-primary" data-dashboard-family="cta">Abrir diagnostico 60s</a>
-          <a id="commercial-funnel-secondary-cta" class="btn btn-secondary" href="../index.html#solucoes-especializadas" data-dashboard-action="commercial-secondary" data-dashboard-family="cta">Ver solucoes</a>
+          <a id="commercial-funnel-primary-cta" class="btn" href="../index.html#contato" data-dashboard-action="commercial-primary" data-dashboard-family="cta">Solicitar diagnóstico</a>
+          <a id="commercial-funnel-secondary-cta" class="btn btn-secondary" href="../solucoes/" data-dashboard-action="commercial-secondary" data-dashboard-family="cta">Ver soluções</a>
         </div>
         <div class="mini-grid">
           <div class="card funnel-subcard">
@@ -135,7 +152,7 @@
       </section>
 
       <section class="card" id="alertas-gargalos" data-view="operational">
-        <h2>Camada de Alertas e Gargalos</h2>
+        <h2>Alertas e gargalos</h2>
         <div class="mini-grid">
           <div class="card">
             <h3>Top 5 gargalos</h3>
@@ -167,7 +184,7 @@
       </section>
 
       <section class="card" id="tendencias" data-view="executive operational">
-        <h2>Camada Analítica (Tendências)</h2>
+        <h2>Tendências da operação</h2>
         <div class="filters">
           <label>
             Período
@@ -192,7 +209,7 @@
         <div class="mini-grid">
           <div class="card"><h3>Volume de atividades</h3><div id="trend-volume" class="trend-box"></div></div>
           <div class="card"><h3>SLA médio (%)</h3><div id="trend-sla" class="trend-box"></div></div>
-          <div class="card"><h3>TMR (h)</h3><div id="trend-tmr" class="trend-box"></div></div>
+          <div class="card"><h3>Tempo médio de resolução (h)</h3><div id="trend-tmr" class="trend-box"></div></div>
         </div>
         <div class="mini-grid" style="margin-top:10px;">
           <div class="card"><h3>Status empilhado</h3><div id="trend-status-stacked" class="stacked-bar"></div><p id="trend-status-label" class="task-meta">—</p></div>

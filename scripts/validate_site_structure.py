@@ -67,7 +67,8 @@ def check_expected_nav(path: Path, hrefs: list[str]) -> list[str]:
     elif path.parent.name == "dashboards":
         expected = [
             "../index.html#servicos",
-            "../index.html#solucoes-especializadas",
+            "../solucoes/",
+            "../produtos/",
             "../index.html#mini-cases",
             "../index.html#sobre",
             "../index.html#faq",
@@ -77,7 +78,8 @@ def check_expected_nav(path: Path, hrefs: list[str]) -> list[str]:
     else:
         expected = [
             "../index.html#servicos",
-            "../index.html#solucoes-especializadas",
+            "../solucoes/",
+            "../produtos/",
             "../index.html#mini-cases",
             "../index.html#sobre",
             "../index.html#faq",

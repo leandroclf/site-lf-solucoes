@@ -7,7 +7,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "dist"
 TOP_LEVEL = ("index.html", "styles.css", "brand-system.css",
-             "contrast-fix.css", "home-editorial.css", "script.js", "robots.txt", "sitemap.xml")
+             "contrast-fix.css", "site-editorial.css", "script.js", "robots.txt", "sitemap.xml")
 STATIC_DIRS = ("assets", "produtos", "solucoes", "dashboards", "sobre", "divulgacao")
 ALLOWED = {".html", ".css", ".js", ".json", ".svg", ".png", ".jpg", ".jpeg",
            ".webp", ".ico", ".woff", ".woff2", ".ttf", ".txt", ".xml", ".pdf"}

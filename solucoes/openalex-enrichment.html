@@ -27,6 +27,9 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../brand-system.css" />
+    <link rel="stylesheet" href="../contrast-fix.css" />
+    <link rel="stylesheet" href="../site-editorial.css" />
     <link rel="canonical" href="https://lfsolucoes.etc.br/solucoes/openalex-enrichment.html" />
     <script type="application/ld+json">
 {
@@ -48,7 +51,7 @@
       plausible.init()
     </script>
   </head>
-  <body>
+  <body class="editorial-page">
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
     <header class="header">
       <div class="container nav">
@@ -61,7 +64,8 @@
         <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-menu">☰</button>
         <nav id="main-menu" class="menu" aria-label="Menu principal">
           <a href="../index.html#servicos">Serviços</a>
-          <a href="../index.html#solucoes-especializadas">Soluções</a>
+          <a href="../solucoes/">Soluções</a>
+          <a href="../produtos/">Produtos</a>
           <a href="../index.html#mini-cases">Cases</a>
           <a href="../index.html#sobre">Sobre</a>
           <a href="../index.html#faq">FAQ</a>
@@ -74,15 +78,9 @@
     <main id="main-content" tabindex="-1">
       <section class="hero">
         <div class="container">
-          <p class="eyebrow">Enriquecimento B2B com OpenAlex</p>
-          <h1>
-            Transforme dados brutos em
-            <span>inteligência acionável</span>
-          </h1>
-          <p class="hero-copy">
-            Nossa plataforma de enrichment B2B utiliza dados do OpenAlex para enriquecer perfis de leads e empresas,
-            calculando sinais de valor e métricas de cobertura que apoiam decisões comerciais e estratégicas.
-          </p>
+          <p class="eyebrow">OpenAlex</p>
+          <h1>Metadados acadêmicos para enriquecer registros</h1>
+          <p class="hero-copy">A solução consulta dados do OpenAlex e calcula sinais de cobertura para apoiar a análise de registros e a qualificação comercial.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="../index.html#contato">Solicitar demonstração</a>
             <a class="btn btn-ghost" href="#funcionalidades">Ver funcionalidades</a>
@@ -92,7 +90,7 @@
 
       <section class="section">
         <div class="container">
-          <h2>O Problema que Resolvemos</h2>
+          <h2>Onde faltam dados para qualificar registros</h2>
           <p class="section-copy">
             No mercado B2B, a falta de dados completos e validados sobre leads e empresas dificulta a prospecção,
             personalização de ofertas e o cálculo preciso do potencial de valor.
@@ -116,7 +114,7 @@
 
       <section class="section section-alt" id="funcionalidades">
         <div class="container">
-          <h2>Funcionalidades Chave</h2>
+          <h2>O que o OpenAlex acrescenta</h2>
           <p class="section-copy">
             Nossa solução MVP entrega capacidades robustas para enriquecimento e qualificação de leads B2B.
           </p>
@@ -155,13 +153,12 @@
 
       <section class="section">
         <div class="container">
-          <h2>Benefícios para Seu Negócio</h2>
+          <h2>Como avaliar a cobertura</h2>
           <div class="grid grid-3">
             <article class="card icon-card">
               <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> +20% Cobertura de Atributos</h3>
               <p>
-                Aumento médio de 20% na cobertura de atributos críticos por lead, permitindo uma qualificação mais
-                precisa e personalizada.
+                Compare a cobertura dos atributos dos registros antes e depois da consulta ao OpenAlex.
               </p>
             </article>
             <article class="card icon-card">
@@ -183,7 +180,7 @@
 
       <section class="section section-alt">
         <div class="container">
-          <h2>Visão Estratégica: Roadmap de Produção</h2>
+          <h2>Etapas previstas</h2>
           <p class="section-copy">
             Quando em produção, o OpenAlex Enrichment será um serviço escalável e automatizado, capaz de:
           </p>
@@ -215,7 +212,7 @@
 
       <section class="section">
         <div class="container">
-          <h2>Stack Técnica</h2>
+          <h2>Tecnologia usada</h2>
           <div class="grid grid-3">
             <article class="card">
               <h3>Python</h3>
@@ -235,7 +232,7 @@
 
       <section class="section" id="demo">
         <div class="container">
-          <h2>API Sandbox — Teste ao Vivo</h2>
+          <h2>Teste uma requisição à API</h2>
           <p class="section-copy">Selecione um endpoint, edite os parâmetros e dispare requisições reais contra a API de produção.</p>
           <div id="oa-sandbox"></div>
         </div>
@@ -244,7 +241,7 @@
 
       <section class="section cta">
         <div class="container cta-box">
-          <h2>Pronto para qualificar seus leads com inteligência de dados?</h2>
+          <h2>Quais dados faltam nos seus registros?</h2>
           <p>
             Entre em contato para uma demonstração personalizada e entenda como o OpenAlex Enrichment pode
             transformar seu processo comercial B2B.
@@ -253,7 +250,7 @@
             <a class="btn btn-primary" href="https://wa.me/5561992491132?text=Olá%2C%20vim%20pelo%20site%20e%20gostaria%20de%20uma%20demonstração" target="_blank" rel="noopener noreferrer">Solicitar Demonstração</a>
       <section class="section section-alt" id="integracao">
         <div class="container">
-          <h2>Integração Sistêmica</h2>
+          <h2>Integração com outros sistemas</h2>
           <p class="section-copy">API REST pronta para integrar com qualquer sistema. Documentação OpenAPI e coleção Postman disponíveis no repositório.</p>
           <div class="grid grid-2" style="margin-bottom:2rem">
             <a class="card" href="https://github.com/leandroclf/lf-openalex-enrichment-mvp/blob/main/docs/openapi.yaml" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:flex;align-items:flex-start;gap:.75rem">
