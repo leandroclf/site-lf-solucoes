@@ -169,3 +169,28 @@
 .editorial-page .catalog-nav a:hover,
 .editorial-page .catalog-nav a:focus-visible { color: var(--field-accent); }
 .editorial-dashboard .roadmap p a:not(.btn) { display: inline; }
+
+/* Interactive editorial examples. The entire reading path works without JavaScript. */
+.media-story { background: #f6f3eb; border-block: 1px solid var(--field-line); padding-block: clamp(2.25rem, 5vw, 4.75rem); }
+.media-wrap { width: min(1180px, 92%); margin-inline: auto; }
+.media-intro { margin-bottom: 1.1rem; }
+.media-story h2 { color: var(--field-ink) !important; font-family: Georgia, serif; font-weight: 600; font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -.035em; line-height: 1.1; margin: .4rem 0; }
+.media-layout { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 4vw, 3rem); }
+.media-layout figure { margin: 0; border: 1px solid var(--field-line); }
+.media-layout img, .media-story video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--field-ink); }
+.media-chapters details { border-top: 1px solid var(--field-line); }
+.media-chapters > details:last-child { border-bottom: 1px solid var(--field-line); }
+.media-chapters summary { padding: .76rem .25rem; cursor: pointer; color: var(--field-ink); font-weight: 700; overflow-wrap: anywhere; }
+.media-chapters details[open] > summary { color: var(--field-accent); text-decoration: underline; text-underline-offset: .23em; }
+.media-chapters details > p, .media-player ol { margin: 0; padding-bottom: .8rem; color: var(--field-muted); }
+.media-number { color: var(--field-accent); font: 700 .82em ui-monospace, monospace; margin-inline: .3rem; }
+.media-player small { display: inline-block; color: var(--field-muted); font-weight: 500; margin-left: .45rem; }
+.media-player video { margin-block: .25rem .9rem; }
+.editorial-dashboard .media-story { padding-block: clamp(1.4rem, 4vw, 3.5rem); }
+@media (max-width: 760px) {
+  .media-layout { grid-template-columns: 1fr; }
+  .media-chapters summary { min-height: 44px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .media-chapters summary { transition: color .16s ease; }
+}
