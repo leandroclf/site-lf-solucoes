@@ -73,6 +73,7 @@ def base_html(title, description, canonical, content):
 def catalog_page(products):
     groups = {1: "Finanças e mobilidade", 2: "Documentos, pesquisa e dados", 3: "Viagens, servidores e inglês"}
     sections = []
+    shortcuts = []
     for wave in sorted({p["wave"] for p in products}):
         rows = []
         for p in products:
@@ -82,25 +83,30 @@ def catalog_page(products):
             rows.append(f'''<li><a href="{href}"><span><strong>{escape(p["title"])}</strong>
 <small>{escape(p["summary"])}</small></span><span aria-hidden="true">↗</span></a></li>''')
         heading = escape(groups.get(wave, "Outros produtos"))
-        sections.append(f'''<section class="section"><div class="container catalog-section">
+        anchor = f"grupo-{wave}"
+        shortcuts.append(f'<a class="btn btn-secondary" href="#{anchor}">{heading}</a>')
+        sections.append(f'''<section class="section" id="{anchor}"><div class="container catalog-section">
 <h2>{heading}</h2><ul class="field-list">{''.join(rows)}</ul></div></section>''')
     return base_html("Produtos e plataformas", "Conheça os produtos da LF Soluções para mobilidade, finanças, documentos, dados, educação e operação.", "https://lfsolucoes.etc.br/produtos/",
-    '''<section class="hero catalog-hero"><div class="container"><p class="eyebrow">Catálogo LF Soluções</p>
+    f'''<section class="hero catalog-hero"><div class="container"><p class="eyebrow">Catálogo LF Soluções</p>
 <h1>Produtos da LF Soluções</h1>
-<p class="hero-copy">Veja o que cada produto faz, de rastreamento de frotas a leitura de documentos. Quando houver um endereço público, ele aparece na página do produto.</p>
-</div></section>''' + panel("produtos") + "\n".join(sections))
+<p class="hero-copy">Explore os produtos por área e veja na página de cada um se há acesso público ou se a demonstração é sob consulta.</p>
+<nav class="catalog-actions" aria-label="Áreas do catálogo">{"".join(shortcuts)}</nav>
+</div></section>''' + "\n".join(sections) + panel("produtos"))
 
 
 def detail_page(p):
     link = ""
     if p["product_url"]:
         link = f'<a class="btn btn-primary" rel="noopener noreferrer" href="{escape(p["product_url"], quote=True)}">Acessar produto</a>'
-    availability = ("O endereço público deste produto está no botão acima." if p["product_url"]
-                    else "Este catálogo ainda não tem um endereço público para o produto. Fale com a equipe para saber sobre acesso ou demonstração.")
+    else:
+        link = '<a class="btn btn-primary" href="../index.html#contato">Pedir informações ou demonstração</a>'
+    availability = ("Acesse pelo botão acima." if p["product_url"]
+                    else "Sem acesso público listado. Fale com a equipe para saber se há demonstração disponível.")
     content = f'''<section class="hero catalog-hero"><div class="container">
 <p class="eyebrow">{escape(p["category"])}</p><h1>{escape(p["title"])}</h1>
 <p class="hero-copy">{escape(p["summary"])}</p>
-<div class="catalog-actions">{link}<a class="btn btn-secondary" href="./">Ver todos os produtos</a><a class="btn btn-outline" href="../index.html#contato">Conversar sobre a solução</a></div>
+<div class="catalog-actions">{link}<a class="btn btn-secondary" href="./">Ver todos os produtos</a></div>
 </div></section><section class="section"><div class="container catalog-detail">
 <article class="card"><h2>O que oferece</h2><p>{escape(p["highlights"])}</p></article>
 <article class="card"><h2>Como conhecer</h2><p>{availability}</p></article>
