@@ -1,0 +1,399 @@
+{
+  "inicio": {
+    "title": "Um arquivo, do envio à entrega",
+    "steps": [
+      [
+        "Receber",
+        "Um arquivo entra com identificação da origem."
+      ],
+      [
+        "Validar",
+        "O fluxo separa os registros aceitos dos que exigem correção."
+      ],
+      [
+        "Entregar",
+        "O destino recebe os dados aprovados; o resultado fica disponível para conferência."
+      ]
+    ],
+    "video": "integracao"
+  },
+  "solucoes": {
+    "title": "Qual problema você quer resolver?",
+    "steps": [
+      [
+        "Operação",
+        "Quando o trabalho trava entre ferramentas, comece pelas integrações e pela automação."
+      ],
+      [
+        "Atendimento",
+        "Quando as dúvidas se repetem, explore IA aplicada, assistentes e WhatsApp."
+      ],
+      [
+        "Dados",
+        "Quando a informação chega incompleta, veja as opções de pesquisa e enriquecimento."
+      ]
+    ]
+  },
+  "automacao-processos": {
+    "title": "Da planilha à rotina",
+    "steps": [
+      [
+        "Mapear",
+        "Liste as etapas em que alguém copia dados, espera uma resposta ou corrige um registro."
+      ],
+      [
+        "Automatizar",
+        "Escolha uma rotina com entradas e regras conhecidas para testar primeiro."
+      ],
+      [
+        "Medir",
+        "Compare o tempo de ciclo e o volume de correções com a rotina anterior."
+      ]
+    ],
+    "video": "automacao"
+  },
+  "business-intelligence": {
+    "title": "O caminho de um indicador",
+    "steps": [
+      [
+        "Reunir",
+        "Identifique as fontes que a equipe já usa para acompanhar a operação."
+      ],
+      [
+        "Definir",
+        "Combine a fórmula, o intervalo e a origem de cada número."
+      ],
+      [
+        "Comparar",
+        "Analise as diferenças no painel com o mesmo critério ao longo do tempo."
+      ]
+    ]
+  },
+  "ia-aplicada-servicos": {
+    "title": "O que a IA pode assumir?",
+    "steps": [
+      [
+        "Delimitar",
+        "Escolha uma tarefa e defina o que entra no escopo."
+      ],
+      [
+        "Testar",
+        "Use exemplos representativos para verificar a qualidade da resposta."
+      ],
+      [
+        "Revisar",
+        "Encaminhe exceções e decisões sensíveis para a equipe."
+      ]
+    ]
+  },
+  "integrations-apis": {
+    "title": "Um arquivo, do envio à entrega",
+    "steps": [
+      [
+        "Receber",
+        "Um arquivo entra com identificação da origem."
+      ],
+      [
+        "Validar",
+        "O fluxo separa os registros aceitos dos que exigem correção."
+      ],
+      [
+        "Entregar",
+        "O destino recebe os dados aprovados; o resultado fica disponível para conferência."
+      ]
+    ],
+    "video": "integracao"
+  },
+  "ai-assistants": {
+    "title": "Da pergunta à resposta",
+    "steps": [
+      [
+        "Pergunta",
+        "O assistente recebe a dúvida no canal de atendimento."
+      ],
+      [
+        "Consulta",
+        "Procura a informação nas fontes aprovadas para aquele assunto."
+      ],
+      [
+        "Encaminhamento",
+        "Quando falta contexto, transfere o atendimento para a equipe."
+      ]
+    ]
+  },
+  "whatsapp-automation": {
+    "title": "Da primeira mensagem ao encaminhamento",
+    "steps": [
+      [
+        "Receber",
+        "O cliente chega ao WhatsApp e descreve o que precisa."
+      ],
+      [
+        "Organizar",
+        "O fluxo reúne as informações necessárias para a próxima etapa."
+      ],
+      [
+        "Encaminhar",
+        "A conversa segue com contexto quando precisa de uma pessoa."
+      ]
+    ],
+    "video": "whatsapp"
+  },
+  "openalex-enrichment": {
+    "title": "Onde os metadados entram",
+    "steps": [
+      [
+        "Registro",
+        "Comece pelo registro que precisa de contexto acadêmico."
+      ],
+      [
+        "Consulta",
+        "Use os dados disponíveis no OpenAlex para acrescentar metadados."
+      ],
+      [
+        "Cobertura",
+        "Compare o que faltava antes e depois da consulta."
+      ]
+    ]
+  },
+  "wikidata-entity-graph": {
+    "title": "Como funciona a comparação local",
+    "steps": [
+      [
+        "Candidatos",
+        "Envie os nomes que deseja comparar."
+      ],
+      [
+        "Normalização",
+        "O processamento padroniza os valores recebidos."
+      ],
+      [
+        "Comparação",
+        "O resultado ajuda a localizar duplicatas entre os candidatos, sem consultar o Wikidata."
+      ]
+    ]
+  },
+  "worldbank-risk-pricing": {
+    "title": "Do país ao indicador",
+    "steps": [
+      [
+        "Mercado",
+        "Escolha os países e os períodos que quer comparar."
+      ],
+      [
+        "Séries",
+        "Reúna os indicadores socioeconômicos disponíveis."
+      ],
+      [
+        "Leitura",
+        "Use os dados como contexto para a análise, sem tratá-los como uma decisão de preço."
+      ]
+    ]
+  },
+  "produtos": {
+    "title": "Um catálogo, três caminhos",
+    "steps": [
+      [
+        "Finanças e frotas",
+        "Encontre ferramentas para comparar indicadores ou acompanhar veículos."
+      ],
+      [
+        "Dados e documentos",
+        "Conheça aplicações de pesquisa, enriquecimento e leitura de documentos."
+      ],
+      [
+        "Usos específicos",
+        "Explore viagens, monitoramento de servidores e prática de inglês."
+      ]
+    ]
+  },
+  "bussola-financeira": {
+    "title": "De um indicador a uma comparação",
+    "steps": [
+      [
+        "Organizar",
+        "Reúna os indicadores que você precisa acompanhar."
+      ],
+      [
+        "Simular",
+        "Explore cenários usando as informações disponíveis."
+      ],
+      [
+        "Comparar",
+        "Coloque as alternativas lado a lado, sem tratar a comparação como recomendação financeira."
+      ]
+    ]
+  },
+  "vehicle-tracking": {
+    "title": "Da posição ao evento da frota",
+    "steps": [
+      [
+        "Mapa",
+        "Consulte os veículos e as suas posições."
+      ],
+      [
+        "Área de interesse",
+        "Use geocercas para acompanhar eventos em áreas definidas."
+      ],
+      [
+        "Histórico",
+        "Consulte alertas e eventos anteriores de cada veículo."
+      ]
+    ]
+  },
+  "ai-docs": {
+    "title": "O caminho de um documento",
+    "steps": [
+      [
+        "Classificar",
+        "Identifique o tipo do documento recebido."
+      ],
+      [
+        "Extrair",
+        "Separe as informações relevantes do conteúdo."
+      ],
+      [
+        "Validar",
+        "Confira os dados antes de enviar o resultado pela integração."
+      ]
+    ],
+    "video": "documentos"
+  },
+  "lf-wikidata-entity-graph": {
+    "title": "Como comparar nomes",
+    "steps": [
+      [
+        "Entrada",
+        "Envie os registros que deseja comparar."
+      ],
+      [
+        "Normalização",
+        "Padronize os nomes para reduzir diferenças de formato."
+      ],
+      [
+        "Comparação",
+        "Encontre candidatos a duplicata sem consultar o Wikidata ou vincular QIDs."
+      ]
+    ]
+  },
+  "lf-openalex-enrichment-mvp": {
+    "title": "Como acrescentar contexto acadêmico",
+    "steps": [
+      [
+        "Registro",
+        "Selecione o registro que precisa de metadados."
+      ],
+      [
+        "Fonte",
+        "Use o OpenAlex para consultar dados acadêmicos."
+      ],
+      [
+        "Análise",
+        "Use os sinais de pesquisa para contextualizar o registro."
+      ]
+    ]
+  },
+  "lf-worldbank-risk-pricing": {
+    "title": "Como comparar mercados",
+    "steps": [
+      [
+        "País",
+        "Escolha o mercado que quer analisar."
+      ],
+      [
+        "Indicadores",
+        "Compare as séries públicas disponíveis."
+      ],
+      [
+        "Contexto",
+        "Acrescente informações regionais à análise de risco."
+      ]
+    ]
+  },
+  "agentic-travel-engine": {
+    "title": "Da pesquisa à comparação",
+    "steps": [
+      [
+        "Critérios",
+        "Defina o que pesa na escolha da viagem."
+      ],
+      [
+        "Busca",
+        "Organize os resultados da pesquisa assistida por agentes."
+      ],
+      [
+        "Comparação",
+        "Compare as opções usando os mesmos critérios."
+      ]
+    ]
+  },
+  "fivem-server-monitor-pro": {
+    "title": "Como observar um servidor",
+    "steps": [
+      [
+        "Ambiente",
+        "Defina o servidor que precisa de acompanhamento."
+      ],
+      [
+        "Informações",
+        "Reúna dados relevantes para observar a operação."
+      ],
+      [
+        "Leitura",
+        "Consulte as informações antes de tomar uma ação."
+      ]
+    ]
+  },
+  "professional-english-coach": {
+    "title": "Uma sessão de prática",
+    "steps": [
+      [
+        "Exercício",
+        "Comece por uma atividade de inglês em contexto."
+      ],
+      [
+        "Explicação",
+        "Revise por que uma construção funciona naquele exemplo."
+      ],
+      [
+        "Prática",
+        "Use a explicação nos exercícios seguintes e acompanhe o progresso."
+      ]
+    ]
+  },
+  "nossa-equipe": {
+    "title": "Como o trabalho é dividido",
+    "steps": [
+      [
+        "Entender",
+        "Leandro Freire conduz a frente técnica e ajuda a definir a abordagem."
+      ],
+      [
+        "Executar",
+        "A equipe assume as responsabilidades previstas para cada etapa."
+      ],
+      [
+        "Apoiar",
+        "Assistentes de IA entram onde podem apoiar o trabalho definido pela equipe."
+      ]
+    ]
+  },
+  "dashboards": {
+    "title": "Do planejamento ao aprendizado",
+    "steps": [
+      [
+        "Priorizar",
+        "Use prazo, custo, impacto e risco para escolher o que merece atenção."
+      ],
+      [
+        "Testar",
+        "Valide a proposta em um piloto limitado, com critérios definidos."
+      ],
+      [
+        "Aprender",
+        "Compare o resultado com o ponto de partida antes de ampliar."
+      ]
+    ],
+    "video": "planejamento"
+  }
+}

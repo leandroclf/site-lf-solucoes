@@ -32,7 +32,9 @@ def build():
                 raise ValueError("symlinks forbidden in public site")
             if not file.is_file():
                 continue
-            if file.suffix.lower() not in ALLOWED:
+            suffix = file.suffix.lower()
+            editorial_clip = suffix == ".mp4" and file.parent == ROOT / "assets/media"
+            if suffix not in ALLOWED and not editorial_clip:
                 continue  # Internal Markdown and other source files are never published.
             target = OUTPUT / file.relative_to(ROOT)
             target.parent.mkdir(parents=True, exist_ok=True)

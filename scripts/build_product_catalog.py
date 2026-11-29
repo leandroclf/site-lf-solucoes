@@ -12,6 +12,8 @@ from pathlib import Path
 import re
 import sys
 
+from editorial_media import STORIES, panel
+
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "data/product-catalog.json"
 OUTPUT = ROOT / "produtos"
@@ -86,7 +88,7 @@ def catalog_page(products):
     '''<section class="hero catalog-hero"><div class="container"><p class="eyebrow">Catálogo LF Soluções</p>
 <h1>Produtos da LF Soluções</h1>
 <p class="hero-copy">Veja o que cada produto faz, de rastreamento de frotas a leitura de documentos. Quando houver um endereço público, ele aparece na página do produto.</p>
-</div></section>''' + "\n".join(sections))
+</div></section>''' + panel("produtos") + "\n".join(sections))
 
 
 def detail_page(p):
@@ -103,6 +105,9 @@ def detail_page(p):
 <article class="card"><h2>O que oferece</h2><p>{escape(p["highlights"])}</p></article>
 <article class="card"><h2>Como conhecer</h2><p>{availability}</p></article>
 </div></section>'''
+    if p["slug"] in STORIES:
+        boundary = content.index("</section>") + len("</section>")
+        content = content[:boundary] + panel(p["slug"]) + content[boundary:]
     return base_html(p["title"], p["summary"], "https://lfsolucoes.etc.br" + p["detail_url"], content)
 
 

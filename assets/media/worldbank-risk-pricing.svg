@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<rect width="960" height="540" fill="#f6f3eb"/><path d="M44 41h868 M44 471h868" stroke="#2f625c" opacity=".45"/>
+<text x="44" y="80" fill="#2f625c" font-family="monospace" font-size="20" letter-spacing="2">LF SOLUÇÕES / GUIA VISUAL</text>
+<path d="M317 260h24 M615 260h24" stroke="#2f625c" stroke-width="3" stroke-dasharray="4 4"/>
+<g transform="translate(44 138)">
+<path d="M0 0h272v278H0z" fill="#fffaf1" stroke="#2f625c"/>
+<path d="M0 0h272" stroke="#c6d1a3" stroke-width="9"/>
+<text x="22" y="43" fill="#2f625c" font-family="monospace" font-size="22">01</text>
+<g transform="translate(70 78)" fill="none" stroke="#2f625c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 31h35l6 8h42v52H25z M25 49h83 M37 65h30"/></g>
+<path d="M22 220h228" stroke="#2f625c" opacity=".4"/>
+<text x="22" y="254" fill="#2f625c" font-family="Georgia,serif" font-size="23">Mercado</text>
+</g><g transform="translate(342 138)">
+<path d="M0 0h272v278H0z" fill="#2f625c" stroke="#2f625c"/>
+<path d="M0 0h272" stroke="#c6d1a3" stroke-width="9"/>
+<text x="22" y="43" fill="#c6d1a3" font-family="monospace" font-size="22">02</text>
+<g transform="translate(70 78)" fill="none" stroke="#c6d1a3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="63" cy="56" r="23"/><path d="m80 74 22 22 M51 56h24 M63 44v24"/></g>
+<path d="M22 220h228" stroke="#c6d1a3" opacity=".4"/>
+<text x="22" y="254" fill="#fffaf1" font-family="Georgia,serif" font-size="23">Séries</text>
+</g><g transform="translate(640 138)">
+<path d="M0 0h272v278H0z" fill="#fffaf1" stroke="#2f625c"/>
+<path d="M0 0h272" stroke="#c6d1a3" stroke-width="9"/>
+<text x="22" y="43" fill="#2f625c" font-family="monospace" font-size="22">03</text>
+<g transform="translate(70 78)" fill="none" stroke="#2f625c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M35 28h56l16 16v52H35z M91 28v17h16 M52 72l11 11 26-28"/></g>
+<path d="M22 220h228" stroke="#2f625c" opacity=".4"/>
+<text x="22" y="254" fill="#2f625c" font-family="Georgia,serif" font-size="23">Leitura</text>
+</g>
+<text x="44" y="503" fill="#2f625c" font-family="monospace" font-size="17" letter-spacing="1">TRÊS ETAPAS · EXEMPLO ILUSTRATIVO</text>
+</svg>
