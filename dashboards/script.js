@@ -1254,7 +1254,9 @@ function renderCommercialFunnel(data) {
   const primary = funnel.primaryCta || {};
   const secondary = funnel.secondaryCta || {};
   if (primaryCta) {
-    primaryCta.href = primary.href || '../index.html#diagnostico-roi';
+    const retiredDiagnostic = !primary.href || primary.href === '../index.html#diagnostico-roi';
+    primaryCta.href = retiredDiagnostic ? '../index.html#contato' : primary.href;
+    if (retiredDiagnostic) primaryCta.textContent = 'Solicitar diagnóstico';
     primaryCta.textContent = primary.label || 'Abrir diagnostico 60s';
   }
   if (secondaryCta) {
@@ -1485,12 +1487,12 @@ async function refreshDecisionLayers(tasks, options = {}) {
     const lu = document.getElementById('last-updated-global');
     if (lu) {
       const ts = [autopilotData.updatedAt, deployData.updatedAt, autonomyData.updatedAt, activitiesData.updatedAt].filter(Boolean).sort().slice(-1)[0];
-      lu.textContent = ts ? `Última atualização: ${new Date(ts).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })} BRT` : 'Última atualização: n/d';
+      lu.textContent = ts ? `Último registro: ${new Date(ts).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })} BRT` : 'Último registro: n/d';
     }
     renderDashboardSignals();
   } catch {
     const lu = document.getElementById('last-updated-global');
-    if (lu) lu.textContent = 'Última atualização: erro de leitura';
+    if (lu) lu.textContent = 'Último registro: erro de leitura';
     renderAutonomyState({});
   }
 }

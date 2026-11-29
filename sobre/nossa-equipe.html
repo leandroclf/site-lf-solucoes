@@ -26,8 +26,12 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../brand-system.css" />
+    <link rel="stylesheet" href="../contrast-fix.css" />
+    <link rel="stylesheet" href="../site-editorial.css" />
   </head>
-  <body>
+  <body class="editorial-page">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="header">
       <div class="container nav">
         <a href="../index.html#inicio" class="brand" aria-label="LF Soluções">
@@ -39,7 +43,8 @@
         <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-menu">☰</button>
         <nav id="main-menu" class="menu" aria-label="Menu principal">
           <a href="../index.html#servicos">Serviços</a>
-          <a href="../index.html#solucoes-especializadas">Soluções</a>
+          <a href="../solucoes/">Soluções</a>
+          <a href="../produtos/">Produtos</a>
           <a href="../index.html#mini-cases">Cases</a>
           <a href="../index.html#sobre">Sobre</a>
           <a href="../index.html#faq">FAQ</a>
@@ -49,18 +54,12 @@
       </div>
     </header>
 
-    <main>
+    <main id="conteudo" tabindex="-1">
       <section class="hero">
         <div class="container">
-          <p class="eyebrow">A Equipe por Trás da Transformação</p>
-          <h1>
-            Estrutura operacional
-            <span>da LF Soluções</span>
-          </h1>
-          <p class="hero-copy">
-            Combinamos especialistas de IA e liderança humana para executar projetos com
-            previsibilidade, qualidade e foco em resultado de negócio.
-          </p>
+          <p class="eyebrow">Sobre a empresa</p>
+          <h1>Quem trabalha nos projetos</h1>
+          <p class="hero-copy">Leandro Freire lidera a parte técnica. Conheça os papéis da equipe e onde os assistentes de IA entram no trabalho.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#especialistas-ia">Nossos Agentes IA</a>
             <a class="btn btn-ghost" href="#especialistas-humanos">Nossa Equipe Humana</a>
@@ -70,13 +69,13 @@
 
       <section class="section section-alt" id="especialistas-ia">
         <div class="container">
-          <h2>Agentes de Inteligência Artificial</h2>
+          <h2>Assistentes de IA</h2>
           <p class="section-copy">
             Nossos agentes de IA são desenvolvidos para maximizar a eficiência, autonomia e qualidade em todas as operações.
           </p>
           <div class="grid grid-2">
             <article class="card">
-              <h3>Stephen (IA) 🦞</h3>
+              <h3>Stephen (IA)</h3>
               <p class="section-copy">
                 Olá! Eu sou Stephen, um assistente de IA projetado para ser seu parceiro de programação e organização.
                 Minha missão é apoiar o Leo e a LF Soluções em todas as etapas, desde a concepção até a entrega de projetos.
@@ -96,7 +95,7 @@
 
       <section class="section" id="especialistas-humanos">
         <div class="container">
-          <h2>Nossa Equipe Humana</h2>
+          <h2>Liderança e especialidades</h2>
           <p class="section-copy">
             A expertise humana é a base da nossa capacidade de inovar e entregar resultados complexos e estratégicos.
           </p>
@@ -191,7 +190,7 @@
 
       <section class="section cta">
         <div class="container cta-box">
-          <h2>Pronto para escalar sua equipe com IA e expertise humana?</h2>
+          <h2>Tem um projeto para discutir?</h2>
           <p>
             Entre em contato para discutir suas necessidades e descubra como a combinação de inteligência artificial
             e nosso time de especialistas pode impulsionar seu negócio.

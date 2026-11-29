@@ -26,6 +26,9 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../brand-system.css" />
+    <link rel="stylesheet" href="../contrast-fix.css" />
+    <link rel="stylesheet" href="../site-editorial.css" />
       <!-- Privacy-friendly analytics by Plausible -->
     <script async src="https://plausible.io/js/pa-MOtbONuH-MkApw3r9KPRQ.js"></script>
     <script>
@@ -33,7 +36,8 @@
       plausible.init()
     </script>
   </head>
-  <body>
+  <body class="editorial-page">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="header">
       <div class="container nav">
         <a href="../index.html#inicio" class="brand" aria-label="LF Soluções">
@@ -45,7 +49,8 @@
         <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-menu">☰</button>
         <nav id="main-menu" class="menu" aria-label="Menu principal">
           <a href="../index.html#servicos">Serviços</a>
-          <a href="../index.html#solucoes-especializadas">Soluções</a>
+          <a href="../solucoes/">Soluções</a>
+          <a href="../produtos/">Produtos</a>
           <a href="../index.html#mini-cases">Cases</a>
           <a href="../index.html#sobre">Sobre</a>
           <a href="../index.html#faq">FAQ</a>
@@ -55,18 +60,12 @@
       </div>
     </header>
 
-    <main>
+    <main id="conteudo" tabindex="-1">
       <section class="hero">
         <div class="container">
           <p class="eyebrow">Integrações e APIs</p>
-          <h1>
-            Conecte sistemas e elimine
-            <span>retrabalho operacional</span>
-          </h1>
-          <p class="hero-copy">
-            Integre sistemas internos e externos com fluxos de dados automatizados, confiáveis e escaláveis.
-            Reduza erros, aumente produtividade e garanta que seus dados fluam perfeitamente entre ferramentas.
-          </p>
+          <h1>Dados que chegam ao sistema certo</h1>
+          <p class="hero-copy">Ligamos sistemas internos e externos por API ou por fluxos automatizados. O projeto define o que cada sistema envia, como tratar falhas e onde acompanhar as entregas.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="../index.html#contato">Solicitar demonstração</a>
             <a class="btn btn-ghost" href="#funcionalidades">Ver funcionalidades</a>
@@ -76,22 +75,22 @@
 
       <section class="section">
         <div class="container">
-          <h2>O Problema que Resolvemos</h2>
+          <h2>Onde os sistemas deixam trabalho manual</h2>
           <p class="section-copy">
             Empresas com múltiplos sistemas enfrentam desafios de sincronização de dados, retrabalho manual e
             inconsistências que impactam decisões e produtividade.
           </p>
           <div class="grid grid-3">
             <article class="card">
-              <h3>❌ Dados Fragmentados</h3>
+              <h3>Dados Fragmentados</h3>
               <p>Informações espalhadas em sistemas desconectados dificultam a visão unificada do negócio.</p>
             </article>
             <article class="card">
-              <h3>❌ Retrabalho Manual</h3>
+              <h3>Retrabalho Manual</h3>
               <p>Equipes gastam horas copiando dados entre sistemas, gerando erros e desperdício de tempo.</p>
             </article>
             <article class="card">
-              <h3>❌ Processos Lentos</h3>
+              <h3>Processos Lentos</h3>
               <p>Falta de integração entre ferramentas cria gargalos e atrasos nos fluxos operacionais.</p>
             </article>
           </div>
@@ -100,34 +99,34 @@
 
       <section class="section section-alt" id="funcionalidades">
         <div class="container">
-          <h2>Funcionalidades Chave</h2>
+          <h2>Como os dados circulam</h2>
           <p class="section-copy">
             Nossa solução de integração oferece recursos robustos para conectar seus sistemas de forma confiável e escalável.
           </p>
           <div class="grid grid-2">
             <article class="card">
-              <h3>🔗 Integração Bidirecional</h3>
+              <h3>Integração Bidirecional</h3>
               <p>
                 Conecte sistemas com sincronização em tempo real ou lote, garantindo que dados fluam
                 automaticamente em ambas as direções sem perda de informação.
               </p>
             </article>
             <article class="card">
-              <h3>🛡️ Fluxos Confiáveis</h3>
+              <h3>Fluxos Confiáveis</h3>
               <p>
                 Implementamos retry automático, tratamento de erros e logs detalhados para garantir que nenhum dado
                 seja perdido, mesmo em cenários de falha.
               </p>
             </article>
             <article class="card">
-              <h3>⚡ APIs Customizadas</h3>
+              <h3>APIs Customizadas</h3>
               <p>
                 Desenvolvemos APIs REST personalizadas para expor ou consumir dados de seus sistemas,
                 permitindo integrações com qualquer ferramenta moderna.
               </p>
             </article>
             <article class="card">
-              <h3>📊 Monitoramento e Alertas</h3>
+              <h3>Monitoramento e Alertas</h3>
               <p>
                 Acompanhe a saúde das integrações em tempo real com dashboards, receba alertas automáticos
                 sobre falhas e tenha visibilidade total sobre o fluxo de dados.
@@ -139,24 +138,24 @@
 
       <section class="section">
         <div class="container">
-          <h2>Benefícios para Seu Negócio</h2>
+          <h2>O que acompanhar depois da integração</h2>
           <div class="grid grid-3">
             <article class="card icon-card">
-              <h3>⏱️ -70% Retrabalho Manual</h3>
+              <h3>Menos cópia manual</h3>
               <p>
                 Elimine tarefas manuais de cópia de dados entre sistemas, liberando sua equipe para atividades
                 estratégicas.
               </p>
             </article>
             <article class="card icon-card">
-              <h3>📈 +50% Produtividade</h3>
+              <h3>Tempo de ciclo</h3>
               <p>
                 Fluxos automatizados aceleram processos operacionais, reduzindo tempo de ciclo e aumentando
                 eficiência.
               </p>
             </article>
             <article class="card icon-card">
-              <h3>🎯 Dados Consistentes</h3>
+              <h3>Dados Consistentes</h3>
               <p>
                 Garanta que todos os sistemas tenham sempre a mesma versão da verdade, eliminando inconsistências
                 e melhorando decisões.
@@ -168,31 +167,31 @@
 
       <section class="section section-alt">
         <div class="container">
-          <h2>Casos de Uso</h2>
+          <h2>Exemplos de integração</h2>
           <div class="grid grid-2">
             <article class="card">
-              <h3>🛒 E-commerce + ERP</h3>
+              <h3>E-commerce + ERP</h3>
               <p>
                 Sincronize automaticamente pedidos, estoque e clientes entre sua loja virtual e ERP, eliminando
                 digitação manual e reduzindo erros.
               </p>
             </article>
             <article class="card">
-              <h3>📧 CRM + Email Marketing</h3>
+              <h3>CRM + Email Marketing</h3>
               <p>
                 Conecte seu CRM com ferramentas de email marketing, garantindo que listas e segmentações sejam
                 atualizadas automaticamente.
               </p>
             </article>
             <article class="card">
-              <h3>💰 Financeiro + Cobrança</h3>
+              <h3>Financeiro + Cobrança</h3>
               <p>
                 Integre sistemas de cobrança com seu ERP financeiro, automatizando conciliação, baixas e
                 reconciliação bancária.
               </p>
             </article>
             <article class="card">
-              <h3>📊 BI + Data Warehouse</h3>
+              <h3>BI + Data Warehouse</h3>
               <p>
                 Consolide dados de múltiplas fontes em seu data warehouse para análises unificadas e dashboards
                 em tempo real.
@@ -204,7 +203,7 @@
 
       <section class="section">
         <div class="container">
-          <h2>Sistemas que Integramos</h2>
+          <h2>Sistemas e ferramentas</h2>
           <div class="grid grid-3">
             <article class="card">
               <h3>CRMs</h3>
@@ -236,7 +235,7 @@
 
       <section class="section cta">
         <div class="container cta-box">
-          <h2>Pronto para conectar seus sistemas e eliminar retrabalho?</h2>
+          <h2>Quais sistemas precisam trocar dados?</h2>
           <p>
             Entre em contato para uma análise personalizada e descubra como nossas integrações podem transformar
             sua operação.

@@ -192,15 +192,16 @@ class SkipLinkStructure(unittest.TestCase):
         self.assertEqual(len(structure.check_skip_links('script.html', html)), 1)
 
     def test_site_skip_link_inventory_resolves_to_exactly_one_target(self):
-        expected = {
-            'index.html': ['#conteudo'],
-            'dashboards/index.html': ['#main-content'],
-            'solucoes/openalex-enrichment.html': ['#main-content'],
-            'solucoes/wikidata-entity-graph.html': ['#main-content'],
-            'solucoes/worldbank-risk-pricing.html': ['#main-content'],
+        pages_with_main_content_id = {
+            'dashboards/index.html',
+            'solucoes/openalex-enrichment.html',
+            'solucoes/wikidata-entity-graph.html',
+            'solucoes/worldbank-risk-pricing.html',
         }
-        for product in sorted((ROOT / 'produtos').glob('*.html')):
-            expected[str(product.relative_to(ROOT))] = ['#conteudo']
+        expected = {
+            str(page.relative_to(ROOT)): ['#main-content' if str(page.relative_to(ROOT)) in pages_with_main_content_id else '#conteudo']
+            for page in page_files()
+        }
         found = {}
         for page in page_files():
             text = page.read_text(encoding='utf-8')
@@ -211,7 +212,6 @@ class SkipLinkStructure(unittest.TestCase):
                 found[label] = collector.skip_hrefs
             self.assertEqual(structure.check_skip_links(label, text), [], label)
         self.assertEqual(found, expected)
-        self.assertEqual(len(found), 15)
 
     def test_previous_site_markup_is_rejected(self):
         """Removing tabindex from any real skip-link target (the pre-fix markup) must fail validation."""
@@ -228,35 +228,16 @@ class SkipLinkStructure(unittest.TestCase):
             self.assertEqual(len(errors), 1, label)
             self.assertIn('nao recebe foco', errors[0])
             rejected += 1
-        self.assertEqual(rejected, 15)
+        self.assertEqual(rejected, len(list(page_files())))
 
-    def test_mains_without_skip_link_are_left_unchanged(self):
-        checked = 0
-        for page in page_files():
-            text = page.read_text(encoding='utf-8')
-            skip = structure._SkipLinkCollector()
-            skip.feed(text)
-            if skip.skip_hrefs:
-                continue
-            mains = _MainCollector()
-            mains.feed(text)
-            for main in mains.mains:
-                checked += 1
-                self.assertNotIn('tabindex', main, str(page.relative_to(ROOT)))
-        self.assertGreater(checked, 0)
-
-    def test_mains_without_id_receive_unique_conteudo_fallback(self):
-        checked = 0
+    def test_site_uses_native_main_targets_without_waiting_for_javascript(self):
         for page in page_files():
             collector = _MainCollector()
             collector.feed(page.read_text(encoding='utf-8'))
-            if collector.mains_without_id:
-                checked += 1
-                label = str(page.relative_to(ROOT))
-                self.assertEqual(collector.mains_without_id, 1, label)
-                self.assertNotIn('conteudo', collector.ids, label)
-                self.assertTrue(any(src.endswith('script.js') and 'dashboards' not in src for src in collector.scripts), label)
-        self.assertGreater(checked, 0)
+            label = str(page.relative_to(ROOT))
+            self.assertEqual(len(collector.mains), 1, label)
+            self.assertEqual(collector.mains_without_id, 0, label)
+            self.assertEqual(collector.mains[0].get('tabindex'), '-1', label)
 
 
 class CatalogGeneratorFocusTarget(unittest.TestCase):

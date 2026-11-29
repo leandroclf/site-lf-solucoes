@@ -26,6 +26,9 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../brand-system.css" />
+    <link rel="stylesheet" href="../contrast-fix.css" />
+    <link rel="stylesheet" href="../site-editorial.css" />
       <!-- Privacy-friendly analytics by Plausible -->
     <script async src="https://plausible.io/js/pa-MOtbONuH-MkApw3r9KPRQ.js"></script>
     <script>
@@ -33,7 +36,8 @@
       plausible.init()
     </script>
   </head>
-  <body>
+  <body class="editorial-page">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="header">
       <div class="container nav">
         <a href="../index.html#inicio" class="brand" aria-label="LF Soluções">
@@ -45,7 +49,8 @@
         <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-menu">☰</button>
         <nav id="main-menu" class="menu" aria-label="Menu principal">
           <a href="../index.html#servicos">Serviços</a>
-          <a href="../index.html#solucoes-especializadas">Soluções</a>
+          <a href="../solucoes/">Soluções</a>
+          <a href="../produtos/">Produtos</a>
           <a href="../index.html#mini-cases">Cases</a>
           <a href="../index.html#sobre">Sobre</a>
           <a href="../index.html#faq">FAQ</a>
@@ -55,19 +60,12 @@
       </div>
     </header>
 
-    <main>
+    <main id="conteudo" tabindex="-1">
       <section class="hero">
         <div class="container">
-          <p class="eyebrow">Automação no WhatsApp</p>
-          <h1>
-            Atendimento, qualificação e follow-up
-            <span>automáticos com contexto</span>
-          </h1>
-          <p class="hero-copy">
-            Estruture jornadas de atendimento inteligentes, qualifique leads automaticamente e mantenha follow-ups
-            contextualizados, tudo via WhatsApp. Reduza tempo de resposta, aumente conversão e escale seu atendimento
-            sem perder qualidade.
-          </p>
+          <p class="eyebrow">WhatsApp</p>
+          <h1>Atendimento no WhatsApp com contexto</h1>
+          <p class="hero-copy">Organizamos a primeira resposta, a coleta de informações e o retorno ao cliente. Quando uma pessoa assume a conversa, ela recebe o contexto do atendimento.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="../index.html#contato">Solicitar demonstração</a>
             <a class="btn btn-ghost" href="#funcionalidades">Ver funcionalidades</a>
@@ -77,22 +75,22 @@
 
       <section class="section">
         <div class="container">
-          <h2>O Problema que Resolvemos</h2>
+          <h2>Onde a conversa perde continuidade</h2>
           <p class="section-copy">
             Empresas que dependem do WhatsApp para atendimento e vendas enfrentam desafios de escala, consistência e
             eficiência operacional.
           </p>
           <div class="grid grid-3">
             <article class="card">
-              <h3>❌ Tempo de Resposta Lento</h3>
+              <h3>Tempo de Resposta Lento</h3>
               <p>Atendimento manual gera atrasos, perda de leads e frustração do cliente.</p>
             </article>
             <article class="card">
-              <h3>❌ Qualificação Inconsistente</h3>
+              <h3>Qualificação Inconsistente</h3>
               <p>Sem automação, a qualificação de leads varia entre atendentes, prejudicando conversões.</p>
             </article>
             <article class="card">
-              <h3>❌ Follow-up Manual</h3>
+              <h3>Follow-up Manual</h3>
               <p>Equipes gastam horas com follow-ups manuais, perdendo oportunidades e produtividade.</p>
             </article>
           </div>
@@ -101,34 +99,34 @@
 
       <section class="section section-alt" id="funcionalidades">
         <div class="container">
-          <h2>Funcionalidades Chave</h2>
+          <h2>O que pode ser automatizado</h2>
           <p class="section-copy">
             Nossa solução de automação no WhatsApp oferece recursos avançados para otimizar todo o ciclo de atendimento e vendas.
           </p>
           <div class="grid grid-2">
             <article class="card">
-              <h3>🤖 Jornadas de Atendimento Automatizadas</h3>
+              <h3>Jornadas de Atendimento Automatizadas</h3>
               <p>
                 Configure fluxos personalizados para diferentes cenários: boas-vindas, FAQ, agendamento, suporte técnico
                 e qualificação de leads, com respostas instantâneas 24/7.
               </p>
             </article>
             <article class="card">
-              <h3>🎯 Qualificação Inteligente de Leads</h3>
+              <h3>Qualificação Inteligente de Leads</h3>
               <p>
                 Colete informações-chave automaticamente, classifique leads por potencial e encaminhe apenas os
                 qualificados para a equipe de vendas, reduzindo ruído e aumentando eficiência.
               </p>
             </article>
             <article class="card">
-              <h3>📅 Follow-up Automático Contextual</h3>
+              <h3>Follow-up Automático Contextual</h3>
               <p>
                 Programe follow-ups automáticos com base no comportamento e histórico do cliente, mantendo contexto e
                 personalizando a abordagem sem intervenção manual.
               </p>
             </article>
             <article class="card">
-              <h3>🔗 Integração com CRM e Sistemas</h3>
+              <h3>Integração com CRM e Sistemas</h3>
               <p>
                 Conecte diretamente com seu CRM, ERP e ferramentas de gestão, garantindo que todos os dados fluam
                 automaticamente entre sistemas, sem retrabalho.
@@ -140,24 +138,24 @@
 
       <section class="section">
         <div class="container">
-          <h2>Benefícios para Seu Negócio</h2>
+          <h2>O que medir no atendimento</h2>
           <div class="grid grid-3">
             <article class="card icon-card">
-              <h3>⏱️ -60% Tempo de Resposta</h3>
+              <h3>Tempo até a primeira resposta</h3>
               <p>
                 Respostas instantâneas 24/7 reduzem drasticamente o tempo de primeira resposta, melhorando a experiência
                 do cliente e aumentando conversões.
               </p>
             </article>
             <article class="card icon-card">
-              <h3>📈 +40% Taxa de Conversão</h3>
+              <h3>Conversão após a qualificação</h3>
               <p>
                 Qualificação automática e follow-ups contextualizados aumentam significativamente a taxa de conversão de
                 leads em clientes.
               </p>
             </article>
             <article class="card icon-card">
-              <h3>💰 Redução de Custo Operacional</h3>
+              <h3>Redução de Custo Operacional</h3>
               <p>
                 Automatize tarefas repetitivas, liberando sua equipe para atividades estratégicas e reduzindo custos com
                 atendimento manual.
@@ -169,31 +167,31 @@
 
       <section class="section section-alt">
         <div class="container">
-          <h2>Casos de Uso</h2>
+          <h2>Exemplos de atendimento</h2>
           <div class="grid grid-2">
             <article class="card">
-              <h3>🛒 E-commerce e Vendas Online</h3>
+              <h3>E-commerce e Vendas Online</h3>
               <p>
                 Automatize confirmação de pedidos, atualizações de entrega, recuperação de carrinho abandonado e suporte
                 pós-venda, tudo via WhatsApp.
               </p>
             </article>
             <article class="card">
-              <h3>📞 Atendimento ao Cliente</h3>
+              <h3>Atendimento ao Cliente</h3>
               <p>
                 Responda dúvidas frequentes, agende atendimentos, encaminhe para setores específicos e colete feedback
                 automaticamente, 24/7.
               </p>
             </article>
             <article class="card">
-              <h3>🎓 Educação e Cursos</h3>
+              <h3>Educação e Cursos</h3>
               <p>
                 Gerencie inscrições, envie lembretes de aulas, distribua materiais e responda dúvidas de alunos de forma
                 automatizada.
               </p>
             </article>
             <article class="card">
-              <h3>🏥 Saúde e Agendamentos</h3>
+              <h3>Saúde e Agendamentos</h3>
               <p>
                 Automatize agendamento de consultas, envio de lembretes, confirmações e orientações pré-consulta,
                 reduzindo no-shows.
@@ -205,7 +203,7 @@
 
       <section class="section">
         <div class="container">
-          <h2>Como Funciona</h2>
+          <h2>Da primeira mensagem ao encaminhamento</h2>
           <div class="timeline">
             <div>
               <strong>1. Diagnóstico</strong>
@@ -229,7 +227,7 @@
 
       <section class="section cta">
         <div class="container cta-box">
-          <h2>Pronto para transformar seu atendimento no WhatsApp?</h2>
+          <h2>O que deve acontecer quando chega uma mensagem?</h2>
           <p>
             Entre em contato para uma demonstração personalizada e descubra como a automação pode aumentar suas
             conversões e reduzir custos operacionais.
