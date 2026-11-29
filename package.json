@@ -1,0 +1,9 @@
+{
+  "name": "site-lf-solucoes",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "python3 scripts/build_cloudflare_pages.py",
+    "prepare": "npm run build"
+  }
+}
