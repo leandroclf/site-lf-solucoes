@@ -1,0 +1,72 @@
+"""Check the built site using the same URL shape as Workers Static Assets."""
+from html.parser import HTMLParser
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+from urllib.parse import unquote, urljoin, urlsplit
+from xml.etree import ElementTree as ET
+
+import build_cloudflare_pages as site
+from verify_public_catalog import expected
+
+
+class Markup(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.ids = set()
+        self.references = []
+        self.canonicals = []
+        self.social_urls = []
+        self.feed(path.read_text(encoding="utf-8"))
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get("id"):
+            self.ids.add(attrs["id"])
+        self.references.extend(attrs[key] for key in ("href", "src", "poster") if attrs.get(key))
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.canonicals.append(attrs.get("href"))
+        if tag == "meta" and attrs.get("property") == "og:url":
+            self.social_urls.append(attrs.get("content"))
+
+
+class PublicRoutes(unittest.TestCase):
+    def test_sitemap_canonicals_assets_and_fragments(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(site, "OUTPUT", Path(tmp) / "dist"):
+            site.build()
+            root = site.OUTPUT
+            pages = {
+                site.public_route("/" + path.relative_to(root).as_posix()): Markup(path)
+                for path in root.rglob("*.html") if path.name != "404.html"
+            }
+            urls = [node.text for node in ET.parse(root / "sitemap.xml").iterfind(".//{*}loc")]
+            self.assertCountEqual(urls, [site.ORIGIN + path for path in pages])
+            for path, markup in pages.items():
+                with self.subTest(path=path):
+                    self.assertEqual(markup.canonicals, [site.ORIGIN + path])
+                    self.assertEqual(markup.social_urls, [site.ORIGIN + path])
+
+            pages["/exemplo/rota-inexistente"] = Markup(root / "404.html")
+            for path, markup in pages.items():
+                for link in markup.references:
+                    url = urlsplit(urljoin(site.ORIGIN + path, link))
+                    if url.netloc != urlsplit(site.ORIGIN).netloc:
+                        continue
+                    with self.subTest(page=path, link=link):
+                        self.assertFalse(url.path.endswith(".html"), "link pede redirecionamento")
+                        if url.path in pages:
+                            if url.fragment:
+                                self.assertIn(unquote(url.fragment), pages[url.path].ids)
+                        else:
+                            self.assertTrue((root / url.path.lstrip("/")).is_file(), "arquivo ausente")
+
+    def test_catalog_groups_and_contact(self):
+        catalog = Markup(site.ROOT / "produtos/index.html")
+        self.assertTrue({"grupo-1", "grupo-2", "grupo-3"} <= catalog.ids)
+        self.assertTrue({"#grupo-1", "#grupo-2", "#grupo-3"} <= set(catalog.references))
+        for product in expected():
+            page = site.ROOT / "produtos" / (product["slug"] + ".html")
+            label = "Acessar produto" if product["product_url"] else "Pedir informações ou demonstração"
+            self.assertIn(label, page.read_text(encoding="utf-8"))

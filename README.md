@@ -81,3 +81,9 @@ Thresholds atuais:
 
 - Publicacao automatica em GitHub Pages via `.github/workflows/deploy-pages.yml`
 - Branch de deploy: `main`
+
+### Limite de publicação e rotas
+
+O deploy no Cloudflare usa apenas `dist/`. Em `/dashboards/`, a versão pública contém o planejamento da Product Platform e o exemplo visual. Os dados, registros históricos e script de operação do painel continuam no checkout local e não fazem parte do artefato público. Não use o diretório do repositório como origem de uma publicação.
+
+O build gera o sitemap e as URLs canônicas a partir das páginas públicas reais. O Cloudflare serve os detalhes sem `.html` e mantém os endereços antigos como redirecionamentos. Rotas inexistentes usam `404.html` sem entrar no sitemap.

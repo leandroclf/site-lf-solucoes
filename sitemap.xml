@@ -1,73 +1,72 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://lfsolucoes.etc.br/dashboards/</loc>
+  </url>
+  <url>
     <loc>https://lfsolucoes.etc.br/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://lfsolucoes.etc.br/solucoes/worldbank-risk-pricing.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://lfsolucoes.etc.br/produtos/agentic-travel-engine</loc>
   </url>
   <url>
-    <loc>https://lfsolucoes.etc.br/solucoes/wikidata-entity-graph.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://lfsolucoes.etc.br/produtos/ai-docs</loc>
   </url>
   <url>
-    <loc>https://lfsolucoes.etc.br/solucoes/openalex-enrichment.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://lfsolucoes.etc.br/produtos/bussola-financeira</loc>
+  </url>
+  <url>
+    <loc>https://lfsolucoes.etc.br/produtos/fivem-server-monitor-pro</loc>
   </url>
   <url>
     <loc>https://lfsolucoes.etc.br/produtos/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://lfsolucoes.etc.br/produtos/vehicle-tracking.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://lfsolucoes.etc.br/produtos/lf-openalex-enrichment-mvp</loc>
   </url>
   <url>
-    <loc>https://lfsolucoes.etc.br/produtos/bussola-financeira.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://lfsolucoes.etc.br/produtos/lf-wikidata-entity-graph</loc>
   </url>
   <url>
-    <loc>https://lfsolucoes.etc.br/produtos/ai-docs.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://lfsolucoes.etc.br/produtos/lf-worldbank-risk-pricing</loc>
   </url>
   <url>
-    <loc>https://lfsolucoes.etc.br/produtos/lf-worldbank-risk-pricing.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://lfsolucoes.etc.br/produtos/professional-english-coach</loc>
   </url>
   <url>
-    <loc>https://lfsolucoes.etc.br/produtos/lf-openalex-enrichment-mvp.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://lfsolucoes.etc.br/produtos/vehicle-tracking</loc>
   </url>
   <url>
-    <loc>https://lfsolucoes.etc.br/produtos/lf-wikidata-entity-graph.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://lfsolucoes.etc.br/sobre/nossa-equipe</loc>
   </url>
   <url>
-    <loc>https://lfsolucoes.etc.br/produtos/agentic-travel-engine.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://lfsolucoes.etc.br/solucoes/ai-assistants</loc>
   </url>
   <url>
-    <loc>https://lfsolucoes.etc.br/produtos/fivem-server-monitor-pro.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://lfsolucoes.etc.br/solucoes/automacao-processos</loc>
   </url>
   <url>
-    <loc>https://lfsolucoes.etc.br/produtos/professional-english-coach.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://lfsolucoes.etc.br/solucoes/business-intelligence</loc>
+  </url>
+  <url>
+    <loc>https://lfsolucoes.etc.br/solucoes/ia-aplicada-servicos</loc>
+  </url>
+  <url>
+    <loc>https://lfsolucoes.etc.br/solucoes/</loc>
+  </url>
+  <url>
+    <loc>https://lfsolucoes.etc.br/solucoes/integrations-apis</loc>
+  </url>
+  <url>
+    <loc>https://lfsolucoes.etc.br/solucoes/openalex-enrichment</loc>
+  </url>
+  <url>
+    <loc>https://lfsolucoes.etc.br/solucoes/whatsapp-automation</loc>
+  </url>
+  <url>
+    <loc>https://lfsolucoes.etc.br/solucoes/wikidata-entity-graph</loc>
+  </url>
+  <url>
+    <loc>https://lfsolucoes.etc.br/solucoes/worldbank-risk-pricing</loc>
   </url>
 </urlset>

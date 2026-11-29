@@ -17,7 +17,7 @@ class EditorialMedia(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch.object(site, "OUTPUT", Path(tmp) / "dist"):
             site.build()
             images, clips = set(), set()
-            pages = list(site.OUTPUT.rglob("*.html"))
+            pages = [page for page in site.OUTPUT.rglob("*.html") if page.name != "404.html"]
             self.assertGreaterEqual(len(pages), 23)
             for path in pages:
                 markup = path.read_text(encoding="utf-8")

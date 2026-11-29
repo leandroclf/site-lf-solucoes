@@ -51,13 +51,13 @@ def check_remote(base, products):
     origin = urlsplit(url).netloc
     home = fetch(url, origin)
     catalog = fetch(urljoin(url, "produtos/"), origin)
-    if 'href="./produtos/"' not in home:
+    if not any(href in home for href in ('href="./produtos/"', 'href="/produtos/"')):
         raise ValueError("published home missing product navigation")
     for product in products:
         slug = product["slug"]
-        if f'{slug}.html' not in catalog:
-            raise ValueError(f"published catalog missing {slug}")
-        detail = fetch(urljoin(url, f"produtos/{slug}.html"), origin)
+        if f'href="/produtos/{slug}"' not in catalog:
+            raise ValueError(f"published catalog missing canonical link for {slug}")
+        detail = fetch(urljoin(url, f"produtos/{slug}"), origin)
         if product["title"].replace("&", "&amp;") not in detail:
             raise ValueError(f"published detail is missing title: {slug}")
     print(f"PUBLIC_CATALOG_OK products={len(products)}")

@@ -15,3 +15,6 @@
   .catalog-hero { padding-top: 2.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .catalog-nav * { transition: none !important; } }
+
+.catalog-section { min-width: 0; }
+main > section[id^="grupo-"] { scroll-margin-top: 7rem; }
