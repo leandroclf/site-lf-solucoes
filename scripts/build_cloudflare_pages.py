@@ -37,11 +37,15 @@ def public_dashboard(markup):
 def publish_routes():
     pages = sorted(p for p in OUTPUT.rglob("*.html") if p.name != "404.html")
     routes = {"/" + p.relative_to(OUTPUT).as_posix() for p in pages}
+    redirects = {}
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for page in pages:
         path = "/" + page.relative_to(OUTPUT).as_posix()
         route = public_route(path)
         official = ORIGIN + route
+        redirects[path] = route
+        if route != "/":
+            redirects[route.rstrip("/") if route.endswith("/") else route + "/"] = route
         markup = page.read_text(encoding="utf-8")
         if path == "/dashboards/index.html":
             markup = public_dashboard(markup)
@@ -62,6 +66,10 @@ def publish_routes():
                                 f'<meta property="og:url" content="{official}">\n</head>', 1)
         page.write_text(markup, encoding="utf-8")
         ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = official
+    (OUTPUT / "_redirects").write_text(
+        "".join(f"{alias} {target} 301\n" for alias, target in sorted(redirects.items())),
+        encoding="utf-8",
+    )
     ET.indent(sitemap)
     ET.ElementTree(sitemap).write(OUTPUT / "sitemap.xml", encoding="utf-8", xml_declaration=True)
 
