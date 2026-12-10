@@ -48,6 +48,21 @@ class PublicRoutes(unittest.TestCase):
                     self.assertEqual(markup.canonicals, [site.ORIGIN + path])
                     self.assertEqual(markup.social_urls, [site.ORIGIN + path])
 
+            rules = (root / "_redirects").read_text(encoding="utf-8").splitlines()
+            redirects = {old: (new, code) for old, new, code in map(str.split, rules)}
+            self.assertEqual(len(redirects), len(rules))
+            expected_redirects = {}
+            for path in pages:
+                if path.endswith("/"):
+                    expected_redirects[path + "index.html"] = (path, "301")
+                    if path != "/":
+                        expected_redirects[path.rstrip("/")] = (path, "301")
+                else:
+                    expected_redirects[path + ".html"] = (path, "301")
+                    expected_redirects[path + "/"] = (path, "301")
+            self.assertEqual(redirects, expected_redirects)
+            self.assertTrue(redirects.keys().isdisjoint(pages))
+
             pages["/exemplo/rota-inexistente"] = Markup(root / "404.html")
             for path, markup in pages.items():
                 for link in markup.references:
