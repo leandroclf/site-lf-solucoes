@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build the public site for Cloudflare Workers Static Assets."""
+from html import escape, unescape
 from pathlib import Path
 import re
 import shutil
@@ -34,6 +35,36 @@ def public_dashboard(markup):
             .replace('<script src="./script.js" defer></script>', '<script src="../script.js" defer></script>'))
 
 
+
+SOCIAL_META = ("og:type", "og:title", "og:description", "og:url",
+               "og:site_name", "twitter:title", "twitter:description")
+
+
+def social_meta(markup, official):
+    """Derive social tags from each page title/description, replacing stale copies."""
+    title = re.search(r"<title>(.*?)</title>", markup, flags=re.S)
+    description = re.search(
+        r'<meta\b[^>]*\bname="description"[^>]*\bcontent="([^"]*)"', markup, flags=re.S)
+    if not title or not description:
+        raise ValueError("public page missing title or meta description")
+    title = escape(unescape(title.group(1)).strip(), quote=True)
+    description = escape(unescape(description.group(1)).strip(), quote=True)
+    for key in SOCIAL_META:
+        attr = "property" if key.startswith("og:") else "name"
+        markup = re.sub(rf'<meta\b[^>]*\b{attr}="{re.escape(key)}"[^>]*>\s*', "", markup)
+    tags = (
+        f'<link rel="canonical" href="{official}">\n'
+        '<meta property="og:type" content="website">\n'
+        f'<meta property="og:title" content="{title}">\n'
+        f'<meta property="og:description" content="{description}">\n'
+        f'<meta property="og:url" content="{official}">\n'
+        '<meta property="og:site_name" content="LF Soluções">\n'
+        f'<meta name="twitter:title" content="{title}">\n'
+        f'<meta name="twitter:description" content="{description}">\n'
+    )
+    return markup.replace("</head>", tags + "</head>", 1)
+
+
 def publish_routes():
     pages = sorted(p for p in OUTPUT.rglob("*.html") if p.name != "404.html")
     routes = {"/" + p.relative_to(OUTPUT).as_posix() for p in pages}
@@ -61,9 +92,7 @@ def publish_routes():
 
         markup = re.sub(r"""(\bhref=["'])([^"']+)(["'])""", normalize_link, markup)
         markup = re.sub(r'<link\b[^>]*\brel="canonical"[^>]*>\s*', "", markup)
-        markup = re.sub(r'<meta\b[^>]*\bproperty="og:url"[^>]*>\s*', "", markup)
-        markup = markup.replace("</head>", f'<link rel="canonical" href="{official}">\n'
-                                f'<meta property="og:url" content="{official}">\n</head>', 1)
+        markup = social_meta(markup, official)
         page.write_text(markup, encoding="utf-8")
         ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = official
     (OUTPUT / "_redirects").write_text(

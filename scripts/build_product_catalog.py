@@ -59,6 +59,9 @@ def base_html(title, description, canonical, content):
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'">
 <title>{escape(title)} | LF Soluções</title>
 <link rel="canonical" href="{escape(canonical, quote=True)}">
+<meta property="og:image" content="https://lfsolucoes.etc.br/assets/logo-lf-oficial.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lfsolucoes.etc.br/assets/logo-lf-oficial.jpg">
 <link rel="icon" href="../assets/lf-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../brand-system.css"><link rel="stylesheet" href="../contrast-fix.css"><link rel="stylesheet" href="catalog.css"><link rel="stylesheet" href="../site-editorial.css">
 </head><body class="editorial-page"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -114,7 +117,7 @@ def detail_page(p):
     if p["slug"] in STORIES:
         boundary = content.index("</section>") + len("</section>")
         content = content[:boundary] + panel(p["slug"]) + content[boundary:]
-    return base_html(p["title"], p["summary"], "https://lfsolucoes.etc.br" + p["detail_url"], content)
+    return base_html(p["title"], p["summary"], "https://lfsolucoes.etc.br" + p["detail_url"].removesuffix(".html"), content)
 
 
 class _MainCollector(HTMLParser):
