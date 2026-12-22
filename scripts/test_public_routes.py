@@ -18,6 +18,9 @@ class Markup(HTMLParser):
         self.references = []
         self.canonicals = []
         self.social_urls = []
+        self.meta = {}
+        self.title = ""
+        self._in_title = False
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
 
@@ -30,6 +33,20 @@ class Markup(HTMLParser):
             self.canonicals.append(attrs.get("href"))
         if tag == "meta" and attrs.get("property") == "og:url":
             self.social_urls.append(attrs.get("content"))
+        if tag == "meta":
+            key = attrs.get("property") or attrs.get("name")
+            if key:
+                self.meta.setdefault(key, []).append(attrs.get("content"))
+        if tag == "title":
+            self._in_title = True
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self._in_title = False
+
+    def handle_data(self, data):
+        if self._in_title:
+            self.title += data
 
 
 class PublicRoutes(unittest.TestCase):
@@ -47,6 +64,17 @@ class PublicRoutes(unittest.TestCase):
                 with self.subTest(path=path):
                     self.assertEqual(markup.canonicals, [site.ORIGIN + path])
                     self.assertEqual(markup.social_urls, [site.ORIGIN + path])
+                    title = markup.title.strip()
+                    description = markup.meta["description"]
+                    self.assertEqual(len(description), 1)
+                    for key, expected in (
+                        ("og:type", "website"), ("og:title", title),
+                        ("og:description", description[0]),
+                        ("og:site_name", "LF Soluções"),
+                        ("twitter:title", title),
+                        ("twitter:description", description[0]),
+                    ):
+                        self.assertEqual(markup.meta.get(key), [expected], key)
 
             rules = (root / "_redirects").read_text(encoding="utf-8").splitlines()
             redirects = {old: (new, code) for old, new, code in map(str.split, rules)}
