@@ -32,7 +32,7 @@ Uma publicação por semana, sempre com um problema e um próximo passo.
 
 > Dá para comparar países com um único indicador? Só como ponto de partida.
 >
-> Publicamos uma demonstração que consulta o prêmio de risco sobre empréstimos do Banco Mundial e avisa quando o país não tem o dado. A primeira resposta pode demorar, porque o serviço hiberna: lfsolucoes.etc.br/solucoes/worldbank-risk-pricing
+> Publicamos uma demonstração que consulta o prêmio de risco sobre empréstimos do Banco Mundial e avisa quando o país não tem o dado. O teste é feito pelo terminal, e a primeira resposta pode demorar, porque o serviço hiberna: lfsolucoes.etc.br/solucoes/worldbank-risk-pricing
 
 ## 3. Comunidades
 

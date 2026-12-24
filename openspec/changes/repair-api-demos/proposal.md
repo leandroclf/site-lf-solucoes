@@ -6,7 +6,7 @@
 
 ## Status
 
-Concluída. Integrada e publicada pelo PR #39 (`a4b0499`), após revisão independente. O pedido de 2026-12-24 autorizou planejar, implementar, integrar e publicar este ciclo.
+Entregue em duas partes, ambas com revisão independente: o PR #39 (`a4b0499`) publicou as tarefas 1 a 4, e a branch `fix/demonstracoes-no-navegador` traz a tarefa 5. O pedido de 2026-12-24 autorizou planejar, implementar, integrar e publicar este ciclo.
 
 ## Problem
 
@@ -18,4 +18,4 @@ Os seis links de documentação (OpenAPI e Postman) respondem 404 ao visitante, 
 
 ## Impact
 
-`scripts/api-sandbox.js` e as três páginas com console. As APIs e a hospedagem não mudam.
+`scripts/api-sandbox.js` e as duas páginas com console e a página do World Bank. As APIs e a hospedagem não mudam.

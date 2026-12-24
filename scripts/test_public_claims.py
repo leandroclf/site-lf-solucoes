@@ -88,7 +88,7 @@ class Allowances(PublicArtifact):
             return hosts if hosts != ([API_HOSTS[name]] if name in API_HOSTS else []) else []
         self.report(check)
 
-    def test_console_only_where_the_api_accepts_browsers(self):
+    def test_console_only_on_pages_with_an_approved_api(self):
         with_console = {name for name, markup in self.pages.items() if "new ApiSandbox(" in markup}
         self.assertEqual(with_console, set(API_HOSTS))
 

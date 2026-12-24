@@ -9,7 +9,7 @@ Especificações vigentes em `openspec/specs/`; mudanças em `openspec/changes/`
 | Fase | Resultado | Entrada | Saída | Estado |
 |---|---|---|---|---|
 | 1. Base | Site publicado sem falhas e executável em Docker | Nenhuma | PR integrado e produção conferida | Concluída (PR #37, `0a97efd`) |
-| 2. Oferta verificável | Textos fiéis, contratação explicada, contato com contexto | Fase 1 | Critério abaixo | Concluída (PR #39, `a4b0499`, e correção das demonstrações) |
+| 2. Oferta verificável | Textos fiéis, contratação explicada, contato com contexto | Fase 1 | Critério abaixo | Publicada (PR #39, `a4b0499`); a correção das demonstrações conclui a fase ao ser integrada e conferida em produção |
 | 3. Confiança | Identidade formal, faixas de valor e casos | Insumos do mantenedor | Três mudanças publicadas | Aguarda insumos |
 | 4. Captação | Contatos registrados, analytics confiável e CSP restrita | Fase 3 (política de privacidade) | Contato registrado de ponta a ponta | Aguarda decisões |
 | 5. Produtos | APIs que cumprem o que anunciavam; catálogo sincronizado | Decisão de investimento | Aceite de cada produto | Aguarda decisões |
