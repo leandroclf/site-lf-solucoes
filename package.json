@@ -4,6 +4,10 @@
   "private": true,
   "scripts": {
     "build": "python3 scripts/build_cloudflare_pages.py",
+    "check": "python3 scripts/check.py",
+    "docker:deploy": "python3 scripts/local_runtime.py deploy",
+    "docker:verify": "python3 scripts/local_runtime.py verify",
+    "docker:down": "python3 scripts/local_runtime.py down",
     "prepare": "npm run build"
   }
 }

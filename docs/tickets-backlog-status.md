@@ -24,28 +24,28 @@ Status consolidado dos tickets planejados para evolucao segura do site.
 
 ## Ticket 05 - Diagnostico 60s
 - Status: Concluido
-- Entrega: modulo `scripts/diagnostic.js` + secao em `index.html`
+- Entrega: módulo `scripts/diagnostic.js` na página `/ferramentas/`
 - Metricas: bundle local <= 12 KB
 
 ## Ticket 06 - Simulador ROI
 - Status: Concluido
-- Entrega: modulo `scripts/roi-simulator.js` + secao em `index.html`
+- Entrega: módulo `scripts/roi-simulator.js` na página `/ferramentas/`, só com premissas do visitante
 - Metricas: bundle local <= 6 KB
 
 ## Ticket 07 - Instrumentacao de eventos
-- Status: Concluido
-- Entrega: `window.LFSiteTrack` no `script.js`
+- Status: Substituído. `script.js` envia eventos de CTA e WhatsApp ao Plausible; `window.LFSiteTrack` não existe mais
+- Entrega original: `window.LFSiteTrack` no `script.js`
 - Metricas: eventos de CTA/diagnostico/roi sem bloqueio de carregamento
 
 ## Ticket 08 - IA opcional com guardrails
-- Status: Concluido (modo opcional)
+- Status: Inativo. O cliente não chama endpoint; ver `openspec/changes/publish-report-endpoint/proposal.md`
 - Entrega: `docs/serverless-mini-report.md`, `serverless/cloudflare-worker-template.js`
 - Metricas: fallback local obrigatorio + contrato seguro
 
 ## Ticket 09 - SEO tecnico
 - Status: Concluido
 - Entrega: `robots.txt`, `sitemap.xml`
-- Metricas: rastreabilidade para Pages
+- Metricas: rastreabilidade para buscadores
 
 ## Ticket 10 - Hardening final
 - Status: Concluido

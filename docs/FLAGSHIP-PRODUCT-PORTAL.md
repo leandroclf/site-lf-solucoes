@@ -15,7 +15,7 @@ Campos obrigatórios: `id`, `slug`, `title`, `category`, `summary`, `highlights`
 3. Criar PR no `site-lf-solucoes` atualizando `data/product-catalog.json`.
 4. Executar `python3 scripts/build_product_catalog.py` para gerar páginas HTML acessíveis com a identidade visual existente.
 5. Rodar `python3 scripts/validate_site_structure.py`, `python3 scripts/quality_smoke.py`, `python3 scripts/security_smoke.py` e `python3 scripts/budget_check.py`.
-6. CI verde + revisão humana do conteúdo. Só então merge, que aciona o deploy GitHub Pages existente do **portal**. O deploy de cada produto continua independente.
+6. CI verde + revisão humana do conteúdo. Só então merge, que aciona a publicação do **portal** no Cloudflare. O deploy de cada produto continua independente.
 7. Quando o produto possuir endereço público verificado, atualizar `product_url` em um PR editorial; nunca publicar endpoint de API privado, senha ou URL interna.
 
 Não copiar toda a lógica ou interface da aplicação para dentro da empresa: o portal hospeda **páginas de apresentação, conteúdo, acesso e descoberta**, não exige microfrontends ou deploy compartilhado.

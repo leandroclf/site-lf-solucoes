@@ -1,5 +1,7 @@
 # Publicação no Cloudflare Pages (GitHub privado)
 
+> Registro histórico da migração. O procedimento vigente está em `docs/CLOUDFLARE-WORKERS.md`.
+
 ## Modelo escolhido
 - Repositório de origem: `leandroclf/site-lf-solucoes`, **privado**.
 - Plataforma: Cloudflare Pages conectado ao GitHub por integração nativa.

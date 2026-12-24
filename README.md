@@ -10,20 +10,44 @@ artefato gerado em `dist/` (ver `wrangler.jsonc`).
 - `sobre/` - página institucional da equipe
 - `solucoes/` - páginas de ofertas
 - `dashboards/` - painel operacional
+- `ferramentas/` - diagnóstico e calculadora de esforço
+- `openspec/` - roadmap, especificações e mudanças
 - `docs/` - runbooks e checklists de qualidade
 - `scripts/` - validadores e utilitários locais
 
-## Rodar localmente
+## Rodar em Docker local
+
+Requer Docker com Compose, Git e Python 3.12 ou superior.
 
 ```bash
-python3 -m http.server 8080
+npm run docker:deploy
 ```
 
-Abrir:
+O comando exige uma árvore sem alterações pendentes. Ele constrói a imagem do
+commit atual, sobe o contêiner e compara cada rota com o build desse commit. O
+site fica em `http://127.0.0.1:8088/`; use `SITE_PORT` para trocar a porta. Se a
+verificação falhar, a versão anterior volta a ser executada.
 
-- `http://localhost:8080/`
-- `http://localhost:8080/dashboards/`
-- `http://localhost:8080/solucoes/automacao-processos.html`
+| Comando | Uso |
+|---|---|
+| `python3 scripts/local_runtime.py status` | Mostra o commit em execução |
+| `python3 scripts/local_runtime.py verify` | Repete a verificação |
+| `python3 scripts/local_runtime.py rollback <sha>` | Volta a uma imagem já construída |
+| `python3 scripts/local_runtime.py down` | Remove o contêiner e a rede; as imagens ficam |
+
+O contêiner reinicia com o Docker até o `down`. Se `SITE_PORT` foi usada no
+deploy, informe o mesmo valor nos demais comandos.
+
+Para conferir teclado, celular, console de API e ferramentas em um Chrome
+headless, com Node 22 ou superior:
+
+```bash
+node scripts/browser_check.mjs http://127.0.0.1:8088
+```
+
+Para editar HTML e CSS sem Docker, use
+`python3 -m http.server 8080 --bind 127.0.0.1`. Esse servidor não reproduz as
+rotas da publicação.
 
 ## Build público
 
@@ -37,42 +61,19 @@ das páginas públicas reais.
 
 ## Validações locais
 
-Validação estrutural de navegação e links:
-
 ```bash
-python3 scripts/validate_site_structure.py
+npm run check
 ```
 
-Smoke de qualidade (SEO/A11y básico):
-
-```bash
-python3 scripts/quality_smoke.py
-```
-
-Smoke de segurança (DOM sinks e payloads serverless):
-
-```bash
-python3 scripts/security_smoke.py
-```
-
-Budgets estáticos:
-
-```bash
-python3 scripts/budget_check.py
-```
-
-Baseline de ativos estáticos:
-
-```bash
-python3 scripts/collect_perf_baseline.py
-```
+Executa estrutura, catálogo, SEO e acessibilidade básica, segurança, budgets,
+testes e build. A lista está em `scripts/check.py`.
 
 ## Qualidade automatizada (CI)
 
-- Workflows: `.github/workflows/quality-smoke.yml` e
-  `.github/workflows/lighthouse-observe.yml`
-- Dependabot semanal para GitHub Actions (`.github/dependabot.yml`), com no
-  máximo 3 PRs abertos.
+- Workflows: `quality-smoke.yml` (gates), `container-smoke.yml` (contêiner) e
+  `lighthouse-observe.yml` (Lighthouse), em `.github/workflows/`
+- Dependabot semanal para GitHub Actions e imagens Docker
+  (`.github/dependabot.yml`).
 - Configs:
   - `.lighthouserc.collect.json`
   - `.lighthouserc.observe.json`

@@ -7,12 +7,12 @@ Checklist objetivo para validar consistencia de navegacao, UX/UI e conteudo apos
 Rodar no repo:
 
 ```bash
-python3 scripts/validate_site_structure.py
+npm run check
 ```
 
 Esperado:
 
-- `OK: estrutura validada (menus, links e secao Sobre)`
+- `falhas=0`
 - `scripts/diagnostic.js` <= 12 KB
 - `scripts/roi-simulator.js` <= 6 KB
 
@@ -65,9 +65,8 @@ Sem `tabindex="-1"` o Enter muda o hash, mas o foco fica no link e o proximo Tab
 `python3 scripts/validate_site_structure.py` e `python3 -m unittest discover -s scripts -p 'test_*.py'` rejeitam destinos nao focaveis;
 `python3 scripts/build_product_catalog.py --check` rejeita paginas de produto sem `main#conteudo` focavel.
 
-Paginas com skip link (15): `/`, `/dashboards/`, `/solucoes/openalex-enrichment.html`,
-`/solucoes/wikidata-entity-graph.html`, `/solucoes/worldbank-risk-pricing.html`, `/produtos/` e as 9 paginas
-`/produtos/*.html`.
+Todas as rotas do sitemap têm skip link. `node scripts/browser_check.mjs` repete os passos 1 a 3 abaixo em cada rota,
+em 360 px e 1280 px, no site em Docker.
 
 Roteiro em navegador real (Chromium e Firefox; desktop, 360x800, 390x844 e com `prefers-reduced-motion: reduce`
 emulado no DevTools ou no sistema). Servir com `python3 -m http.server 8080 --bind 127.0.0.1` e, em cada pagina:

@@ -1,8 +1,10 @@
 # Mini-relatorio IA (Opcional) com Guardrails
 
-Este repositorio permanece estatico em GitHub Pages.
-Se a geracao de mini-relatorio por IA for habilitada, deve usar endpoint externo
-com fallback local ja implementado no front.
+> Status: não implementado no site. A decisão pendente está em
+> `openspec/changes/publish-report-endpoint/proposal.md`. Este documento registra o contrato proposto.
+
+O site é estático. Se a geração de mini-relatório por IA for habilitada, deve usar
+endpoint externo e manter o resultado local de `/ferramentas/` como alternativa.
 
 ## Requisitos obrigatorios
 
