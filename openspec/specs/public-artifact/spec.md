@@ -27,6 +27,16 @@ O build SHALL publicar scripts por lista explícita de arquivos. Dados internos,
 - THEN não existem `data/`, `docs/`, `serverless/`, `openspec/`, `dashboards/data/` nem `dashboards/script.js`
 - AND `dist/scripts/` contém somente os módulos da allowlist
 
+### Requirement: Conexões mínimas
+
+Uma página SHALL liberar em `connect-src` somente os hosts que usa.
+
+#### Scenario: Página sem console de API
+
+- GIVEN uma página não tem console de API
+- WHEN é publicada
+- THEN sua CSP não contém `onrender.com` nem `formspree.io`
+
 ### Requirement: Cabeçalhos de segurança
 
 O build SHALL gerar `dist/_headers` com `nosniff`, política de referência, política de permissões e proteção contra incorporação por terceiros.

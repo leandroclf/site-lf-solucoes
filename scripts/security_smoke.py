@@ -35,6 +35,7 @@ def main() -> int:
         "scripts/api-sandbox.js": ("btn.innerHTML", "paramsEl.innerHTML"),
         "scripts/diagnostic.js": (".innerHTML",),
         "scripts/roi-simulator.js": (".innerHTML",),
+        "scripts/contact-brief.js": (".innerHTML", "fetch("),
     }
     for relative, patterns in forbidden.items():
         content = read(relative)
@@ -42,7 +43,7 @@ def main() -> int:
             if pattern in content:
                 errors.append(f"{relative}: unsafe DOM sink remains: {pattern}")
 
-    for relative in ("scripts/diagnostic.js", "scripts/roi-simulator.js"):
+    for relative in ("scripts/diagnostic.js", "scripts/roi-simulator.js", "scripts/contact-brief.js"):
         content = read(relative)
         if "localStorage.setItem" in content:
             errors.append(f"{relative}: sensitive form data must not be persisted with localStorage")

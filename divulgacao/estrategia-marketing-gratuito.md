@@ -1,151 +1,53 @@
-# Estratégia de Divulgação Gratuita — LF Soluções
+# Divulgação sem custo
 
-## 1. Google Search Console (prioridade máxima)
+O objetivo é levar pessoas a `/contato/` com um problema concreto. As afirmações seguem `openspec/specs/public-claims/spec.md`: nada de tempo de resposta, disponibilidade ou resultado sem medição.
 
-**Por quê:** Indexa o domínio `lfsolucoes.etc.br` no Google em 1-3 dias.
+## 1. Google Search Console
 
-**Passos:**
-1. Acesse search.google.com/search-console
-2. Clique "Adicionar propriedade" → URL prefix → `https://lfsolucoes.etc.br`
-3. Verificação via HTML tag: copie a meta tag gerada e me envie — eu adiciono ao site
-4. Após verificar, clique "Solicitar indexação" na URL principal
-5. Envie o sitemap: `https://lfsolucoes.etc.br/sitemap.xml`
+1. Em search.google.com/search-console, adicione `https://lfsolucoes.etc.br`.
+2. Verifique a propriedade por DNS ou pela meta tag.
+3. Envie `https://lfsolucoes.etc.br/sitemap.xml`.
 
----
+## 2. LinkedIn
 
-## 2. LinkedIn — Posts semanais
+Uma publicação por semana, sempre com um problema e um próximo passo.
 
-**Cadência:** 1 post por semana, sexta-feira manhã (maior engajamento B2B).
+### Como contratar
 
-### Post de lançamento (copie e adapte):
-
----
-🚀 Acabei de lançar 3 APIs públicas e gratuitas para empresas B2B:
-
-📊 **WorldBank Risk Pricing** — score de risco por país + cotação automática
-🔗 **Wikidata Entity Graph** — correspondência semântica de entidades para CRMs
-🔬 **OpenAlex Enrichment** — enriquecimento de leads com dados acadêmicos
-
-Todas com sandbox interativo para testar direto no browser, sem código.
-
-Se você trabalha com vendas B2B internacional, precificação de contratos ou qualificação de leads — vale 5 minutos para experimentar.
-
-👉 [lfsolucoes.etc.br](https://lfsolucoes.etc.br)
-
-#AutomaçãoB2B #InteligênciaArtificial #APIPublica #DataDriven #Vendas
-
----
-
-### Post 2 — Diagnóstico gratuito:
-
----
-Você sabe qual é o maior gargalo de automação da sua empresa?
-
-Em 2 minutos, nosso diagnóstico gratuito identifica:
-✅ Processos críticos ainda manuais
-✅ Gaps de qualidade de dados
-✅ Próximas 4 ações com maior ROI
-
-Sem cadastro. Sem e-mail. Resultado imediato.
-
-👉 lfsolucoes.etc.br → Diagnóstico Gratuito
-
-#ProcessosB2B #Automação #GestãoEmpresarial
-
----
-
-### Post 3 — Caso de uso (WorldBank):
-
----
-Como precificar contratos com empresas de países diferentes sem depender de planilhas?
-
-Nossa API de Risk Pricing faz isso em milissegundos:
-• Score de risco por país (dados WorldBank)
-• Bandas de precificação automáticas
-• Cotação com margem ajustada por risco
-
-Testei agora mesmo no sandbox — resultado em < 200ms.
-
-API pública, gratuita, sem autenticação.
-
-👉 lfsolucoes.etc.br/solucoes/worldbank-risk-pricing.html
-
----
-
-## 3. Product Hunt
-
-**Página de lançamento sugerida:**
-
-**Nome:** LF Soluções B2B APIs
-**Tagline:** 3 free APIs for B2B automation — risk scoring, entity matching & lead enrichment
-**Descrição:**
-> Three production-ready APIs built for B2B companies:
-> - **WorldBank Risk Pricing** — country risk scores + automatic pricing quotes
-> - **Wikidata Entity Graph** — semantic entity matching for CRMs and ERPs
-> - **OpenAlex Enrichment** — lead enrichment with academic and commercial data
+> Um projeto de automação não precisa começar grande.
 >
-> All APIs have interactive sandboxes. No authentication required. Free forever.
+> Primeiro, mapeamos como o trabalho acontece hoje. Depois, testamos um único fluxo com critérios combinados. Só então ele entra na rotina.
+>
+> Colocamos no site o que você recebe em cada etapa, o que precisa fornecer e o que altera o valor: lfsolucoes.etc.br/como-contratar
 
-**Topics:** APIs, B2B, Data, SaaS Tools, Productivity
+### Calculadora
 
-**Quando lançar:** Terça-feira 12h01 PST (melhor horário para Product Hunt)
+> Quanto custa a tarefa que sua equipe repete toda semana?
+>
+> Horas por mês × custo por hora. Parece simples, mas pouca gente faz a conta antes de decidir o que automatizar.
+>
+> Fizemos uma calculadora que usa só os seus números e não guarda nada: lfsolucoes.etc.br/ferramentas
 
----
+### Demonstração
 
-## 4. Comunidades e grupos
+> Dá para comparar países com um único indicador? Só como ponto de partida.
+>
+> Publicamos uma demonstração que consulta o prêmio de risco sobre empréstimos do Banco Mundial e avisa quando o país não tem o dado. A primeira resposta pode demorar, porque o serviço hiberna: lfsolucoes.etc.br/solucoes/worldbank-risk-pricing
 
-**WhatsApp/Telegram:**
-- Grupos de empreendedores B2B e SaaS
-- Grupos de vendas e prospecção
-- Mensagem curta: "Criei um diagnóstico gratuito de automação + 3 APIs públicas para B2B. Link: lfsolucoes.etc.br — feedback bem-vindo!"
+## 3. Comunidades
 
-**Reddit:**
-- r/brasil_empreendedorismo
-- r/brdev (para as APIs técnicas)
-- Post técnico sobre como construiu as APIs com dados públicos
+Responda a dúvidas reais sobre integração e automação e só indique uma página quando ela ajudar. Leia as regras de cada grupo antes de publicar links.
 
-**Grupos LinkedIn:**
-- "Automação de Processos - Brasil"
-- "Vendas B2B Brasil"
-- "Gestão Empresarial e Inovação"
+## 4. Conteúdo
 
----
+1. Por onde começar a automação em uma empresa pequena
+2. O que perguntar antes de integrar dois sistemas
+3. Como medir se um processo melhorou
 
-## 5. UptimeRobot — Monitoramento gratuito
+## 5. O que acompanhar
 
-**Setup (5 minutos em uptimerobot.com):**
+Até a fase 4 do roadmap, conte à mão, por semana: conversas iniciadas, conversas qualificadas e propostas enviadas.
 
-Criar 3 monitores HTTP:
-| Nome | URL | Intervalo |
-|---|---|---|
-| WorldBank API | https://lf-worldbank-risk-pricing.onrender.com/health | 5 min |
-| Wikidata API | https://lf-wikidata-entity-graph.onrender.com/health | 5 min |
-| OpenAlex API | https://lf-openalex-enrichment-mvp.onrender.com/health | 5 min |
+## Adiado
 
-**Benefício duplo:** alerta por e-mail se cair + os pings a cada 5min mantêm os serviços Render "aquecidos" (evita hibernação de 30s).
-
----
-
-## 6. SEO de conteúdo (médio prazo)
-
-**3 artigos prioritários para o blog/LinkedIn:**
-
-1. "Como calcular risco de crédito em contratos B2B internacionais com dados públicos"
-2. "Enriquecimento de leads: como usar dados acadêmicos para qualificar prospects B2B"
-3. "Automação de processos em PMEs: por onde começar sem gastar muito"
-
-**Palavras-chave alvo:**
-- automação B2B brasil
-- precificação risco de crédito API
-- enriquecimento de leads gratuito
-- diagnóstico automação empresarial
-
----
-
-## Checklist de execução
-
-- [ ] Google Search Console — adicionar propriedade e enviar sitemap
-- [ ] UptimeRobot — criar 3 monitores
-- [ ] LinkedIn — publicar post de lançamento
-- [ ] Product Hunt — agendar lançamento para terça-feira
-- [ ] Grupos WhatsApp/Telegram — compartilhar link do diagnóstico
+Product Hunt e marketplaces de API dependem de `openspec/changes/complete-data-products`.

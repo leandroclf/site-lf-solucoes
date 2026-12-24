@@ -11,6 +11,10 @@ artefato gerado em `dist/` (ver `wrangler.jsonc`).
 - `solucoes/` - páginas de ofertas
 - `dashboards/` - painel operacional
 - `ferramentas/` - diagnóstico e calculadora de esforço
+- `como-contratar/` - etapas, entregáveis e o que altera o valor
+- `contato/` - preparo da mensagem no navegador, sem envio nem gravação
+- `docs/comercial/` - evidências das descrições dos produtos
+- `.privado/` - material interno de venda, fora do Git
 - `openspec/` - roadmap, especificações e mudanças
 - `docs/` - runbooks e checklists de qualidade
 - `scripts/` - validadores e utilitários locais

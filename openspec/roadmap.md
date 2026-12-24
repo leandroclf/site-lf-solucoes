@@ -1,10 +1,62 @@
 # Roadmap de evolução
 
-Base do planejamento: `a985c0a` (`origin/main` em 2026-12-24). Especificações vigentes em `openspec/specs/`; mudanças em `openspec/changes/`.
+Objetivo: um comprador entende o que a LF Soluções entrega, confere as afirmações e inicia uma conversa com contexto.
 
-## Ciclo atual
+Especificações vigentes em `openspec/specs/`; mudanças em `openspec/changes/`. Cada merge em `main` publica no Cloudflare.
 
-Critério de conclusão: todas as tarefas abaixo com evidência em `tasks.md` e o site verificado em Docker local no SHA entregue.
+## Etapas
+
+| Fase | Resultado | Entrada | Saída | Estado |
+|---|---|---|---|---|
+| 1. Base | Site publicado sem falhas e executável em Docker | Nenhuma | PR integrado e produção conferida | Concluída (PR #37, `0a97efd`) |
+| 2. Oferta verificável | Textos fiéis, contratação explicada, contato com contexto | Fase 1 | Critério abaixo | Em andamento |
+| 3. Confiança | Identidade formal, faixas de valor e casos | Insumos do mantenedor | Três mudanças publicadas | Aguarda insumos |
+| 4. Captação | Contatos registrados, analytics confiável e CSP restrita | Fase 3 (política de privacidade) | Contato registrado de ponta a ponta | Aguarda decisões |
+| 5. Produtos | APIs que cumprem o que anunciavam; catálogo sincronizado | Decisão de investimento | Aceite de cada produto | Aguarda decisões |
+
+As fases 3 e 5 são independentes entre si. A fase 4 depende da política de privacidade da fase 3.
+
+## Fase 2: oferta verificável
+
+Critério de conclusão: todas as tarefas com evidência em `tasks.md`, `npm run check` e `browser_check.mjs` sem falhas, revisão independente aprovada no SHA final, PR integrado e produção conferida.
+
+| Ordem | Mudança | Resultado | Como conferir |
+|---|---|---|---|
+| 1 | [`align-public-claims`](changes/align-public-claims/proposal.md) | O site afirma só o que existe | `scripts/test_public_claims.py` |
+| 2 | [`repair-api-demos`](changes/repair-api-demos/proposal.md) | Demonstração explica a espera; nenhum link privado | `test_api_sandbox.mjs` e `browser_check.mjs` |
+| 3 | [`define-engagement-model`](changes/define-engagement-model/proposal.md) | `/como-contratar/` | `scripts/test_commercial_offer.py` |
+| 4 | [`guide-first-contact`](changes/guide-first-contact/proposal.md) | `/contato/` com briefing | `test_contact_brief.mjs` e `browser_check.mjs` |
+| 5 | [`prepare-sales-kit`](changes/prepare-sales-kit/proposal.md) | Qualificação, proposta e demonstração, fora do repositório público | Leitura do material em `.privado/` |
+| 6 | [`harden-restore-path`](changes/harden-restore-path/proposal.md) | Pendências da revisão anterior | `test_local_runtime.py` e `test_decision_tools.mjs` |
+| 7 | [`trim-page-allowances`](changes/trim-page-allowances/proposal.md) | Permissões mínimas e CNPJ em todas as páginas | `test_public_claims.py` e `browser_check.mjs` |
+
+As sete mudanças vão em um PR, com commits por área: cada merge publica em produção, e as páginas novas dependem dos textos corrigidos.
+
+A ordem 1 vem antes porque as páginas novas levam o visitante às páginas corrigidas.
+
+## Fases 3 a 5: o que falta para começar
+
+| Fase | Mudança | Insumo necessário |
+|---|---|---|
+| 3 | [`publish-company-identity`](changes/publish-company-identity/proposal.md) | Razão social, e-mail no domínio e política de privacidade aprovada |
+| 3 | [`publish-pricing`](changes/publish-pricing/proposal.md) | Faixa de valor por etapa e validade |
+| 3 | [`publish-client-cases`](changes/publish-client-cases/proposal.md) | Um projeto entregue, autorização e número medido |
+| 4 | [`capture-qualified-leads`](changes/capture-qualified-leads/proposal.md) | Responsável pelo atendimento, base legal, retenção e destino dos dados (LGPD) |
+| 4 | [`harden-content-security-policy`](changes/harden-content-security-policy/proposal.md) | Serviços externos em uso e validação do Plausible em produção; revisão própria |
+| 4 | [`publish-report-endpoint`](changes/publish-report-endpoint/proposal.md) | Provedor de IA, orçamento, retenção e limite distribuído |
+| 5 | [`complete-data-products`](changes/complete-data-products/proposal.md) | Decisão de investir e custo de hospedagem ativa |
+| 5 | [`automate-portfolio-sync`](changes/automate-portfolio-sync/proposal.md) | GitHub App com acesso aos dois repositórios (issue product-platform#60) |
+
+## Ações externas pendentes
+
+| Ação | Responsável | Motivo |
+|---|---|---|
+| Decidir os PRs #24 (Escape no menu) e #25 (LF Academy) | Mantenedor | Têm branch própria; `script.js` segue sem alteração para não conflitar com o #24 |
+| Entrevistas de ICP e JTBD (`docs/issue-008-funil-cliente-jtbd.md`) | Mantenedor | Depende de clientes reais e orienta as fases 3 e 4 |
+| Definir entregáveis além dos já publicados | Mantenedor | `/como-contratar/` só reúne o que o site já anunciava |
+| Contar conversas qualificadas por semana e definir a meta | Mantenedor | `/contato/`, `/ferramentas/` e o catálogo não carregam analytics; até a fase 4, a contagem é manual |
+
+## Histórico: fase 1
 
 | Ordem | Mudança | Resultado |
 |---|---|---|
@@ -14,24 +66,6 @@ Critério de conclusão: todas as tarefas abaixo com evidência em `tasks.md` e 
 | 4 | [`fix-public-copy-accents`](changes/fix-public-copy-accents/proposal.md) | Corrigir a acentuação do conteúdo público |
 | 5 | [`add-local-container-runtime`](changes/add-local-container-runtime/proposal.md) | Executar o site em Docker local |
 | 6 | [`consolidate-quality-gates`](changes/consolidate-quality-gates/proposal.md) | Unificar gates e corrigir documentação defasada |
-
-## Especificado e bloqueado
-
-| Mudança | Condição para iniciar |
-|---|---|
-| [`harden-content-security-policy`](changes/harden-content-security-policy/proposal.md) | Confirmar quais serviços externos seguem em uso e validar o Plausible em produção. É mudança em fronteira de confiança e pede revisão própria. |
-| [`automate-portfolio-sync`](changes/automate-portfolio-sync/proposal.md) | Criar e autorizar um GitHub App com acesso aos dois repositórios (issue product-platform#60). |
-| [`publish-report-endpoint`](changes/publish-report-endpoint/proposal.md) | Escolher provedor de IA, orçamento e política de retenção, e definir onde o limite distribuído será mantido. |
-| [`capture-qualified-leads`](changes/capture-qualified-leads/proposal.md) | Definir responsável pelo atendimento, base legal, prazo de retenção e destino dos dados (LGPD). |
-
-## Ações externas pendentes
-
-| Ação | Responsável | Motivo |
-|---|---|---|
-| Integrar a branch deste ciclo e publicar no Cloudflare | Mantenedor | Merge e publicação exigem pedido explícito |
-| Decidir os PRs #24 (Escape no menu) e #25 (LF Academy) | Mantenedor | Já têm branch própria; este ciclo não altera `script.js` para não conflitar com o #24 |
-| Confirmar que as APIs em `onrender.com` respondem aos consoles | Mantenedor | Serviços externos, fora do runtime local |
-| Entrevistas de ICP e JTBD (`docs/issue-008-funil-cliente-jtbd.md`) | Mantenedor | Depende de clientes reais |
 
 ## Fora do plano
 

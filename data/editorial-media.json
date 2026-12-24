@@ -30,7 +30,7 @@
       ],
       [
         "Dados",
-        "Quando a informação chega incompleta, veja as opções de pesquisa e enriquecimento."
+        "Quando a informação chega incompleta, veja as opções para medir e comparar registros."
       ]
     ]
   },
@@ -140,19 +140,19 @@
     "video": "whatsapp"
   },
   "openalex-enrichment": {
-    "title": "Onde os metadados entram",
+    "title": "Do registro à fila de preenchimento",
     "steps": [
       [
-        "Registro",
-        "Comece pelo registro que precisa de contexto acadêmico."
-      ],
-      [
-        "Consulta",
-        "Use os dados disponíveis no OpenAlex para acrescentar metadados."
+        "Registros",
+        "Envie os registros e os campos que considera obrigatórios."
       ],
       [
         "Cobertura",
-        "Compare o que faltava antes e depois da consulta."
+        "Veja a proporção de campos preenchidos."
+      ],
+      [
+        "Prioridade",
+        "Comece pelos registros com mais lacunas."
       ]
     ]
   },
@@ -177,16 +177,16 @@
     "title": "Do país ao indicador",
     "steps": [
       [
-        "Mercado",
-        "Escolha os países e os períodos que quer comparar."
+        "Países",
+        "Informe os códigos dos países que quer comparar."
       ],
       [
-        "Séries",
-        "Reúna os indicadores socioeconômicos disponíveis."
+        "Indicador",
+        "Consulte o prêmio de risco sobre empréstimos e o ano do dado."
       ],
       [
         "Leitura",
-        "Use os dados como contexto para a análise, sem tratá-los como uma decisão de preço."
+        "Use o valor como contexto para a análise, sem tratá-lo como uma decisão de preço."
       ]
     ]
   },
@@ -199,7 +199,7 @@
       ],
       [
         "Dados e documentos",
-        "Conheça aplicações de pesquisa, enriquecimento e leitura de documentos."
+        "Conheça aplicações para conferir bases, comparar nomes e ler documentos."
       ],
       [
         "Usos específicos",
@@ -277,36 +277,36 @@
     ]
   },
   "lf-openalex-enrichment-mvp": {
-    "title": "Como acrescentar contexto acadêmico",
+    "title": "Como medir uma base",
     "steps": [
       [
-        "Registro",
-        "Selecione o registro que precisa de metadados."
+        "Campos",
+        "Defina quais informações cada registro precisa ter."
       ],
       [
-        "Fonte",
-        "Use o OpenAlex para consultar dados acadêmicos."
+        "Medição",
+        "Confira o que está preenchido em cada um."
       ],
       [
-        "Análise",
-        "Use os sinais de pesquisa para contextualizar o registro."
+        "Ordem",
+        "Use as lacunas para decidir o que completar primeiro."
       ]
     ]
   },
   "lf-worldbank-risk-pricing": {
-    "title": "Como comparar mercados",
+    "title": "Como ler o indicador",
     "steps": [
       [
         "País",
-        "Escolha o mercado que quer analisar."
+        "Informe o código do país."
       ],
       [
-        "Indicadores",
-        "Compare as séries públicas disponíveis."
+        "Valor e ano",
+        "Confira o indicador e o ano a que ele se refere."
       ],
       [
-        "Contexto",
-        "Acrescente informações regionais à análise de risco."
+        "Ajuste",
+        "Informe uma nota de 0 a 100 e veja o ajuste de preço do exemplo."
       ]
     ]
   },
@@ -410,6 +410,40 @@
       [
         "Priorizar",
         "Leve as respostas para a conversa e escolha o primeiro fluxo."
+      ]
+    ]
+  },
+  "como-contratar": {
+    "title": "Da conversa à operação",
+    "steps": [
+      [
+        "Mapear",
+        "Registre como o trabalho acontece hoje e escolha o primeiro fluxo."
+      ],
+      [
+        "Testar",
+        "Confira o resultado com os critérios combinados."
+      ],
+      [
+        "Operar",
+        "Leve o fluxo para a rotina, com alertas e instruções."
+      ]
+    ]
+  },
+  "contato": {
+    "title": "Três respostas que adiantam a conversa",
+    "steps": [
+      [
+        "Hoje",
+        "Descreva o que alguém faz à mão e onde o trabalho para."
+      ],
+      [
+        "Sistemas",
+        "Liste as ferramentas que participam."
+      ],
+      [
+        "Volume",
+        "Diga quantas vezes isso acontece por dia ou por mês."
       ]
     ]
   }

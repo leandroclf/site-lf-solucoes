@@ -13,6 +13,8 @@ HTML_FILES = sorted(
     list(ROOT.glob("*.html"))
     + list(ROOT.glob("sobre/*.html"))
     + list(ROOT.glob("ferramentas/*.html"))
+    + list(ROOT.glob("como-contratar/*.html"))
+    + list(ROOT.glob("contato/*.html"))
     + list(ROOT.glob("solucoes/*.html"))
     + list(ROOT.glob("produtos/*.html"))
     + list(ROOT.glob("dashboards/*.html"))

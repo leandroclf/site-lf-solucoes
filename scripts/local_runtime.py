@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Deploy, verify and roll back the site in local Docker."""
 import argparse
+import contextlib
 from functools import partial
 from http.client import HTTPConnection, HTTPException
 import json
 import os
 from pathlib import Path
+import signal
 import subprocess
 import sys
 import tarfile
@@ -38,8 +40,8 @@ def inspect(kind, name, template):
     return result.stdout.strip() if result.returncode == 0 else None
 
 
-def compose(revision, *args, port=8088, context=ROOT):
-    return run("docker", "compose", *args, env={**os.environ, "RELEASE_SHA": revision,
+def compose(revision, *args, port=8088, context=ROOT, **options):
+    return run("docker", "compose", *args, **options, env={**os.environ, "RELEASE_SHA": revision,
                                                 "SITE_PORT": str(port), "BUILD_CONTEXT": str(context)})
 
 
@@ -73,7 +75,7 @@ def tag_verified(revision):
 
 def restore_tag(revision):
     """A rebuild may have moved the commit tag; point it back to the verified image."""
-    run("docker", "tag", VERIFIED, f"{IMAGE}:{revision}")
+    run("docker", "tag", VERIFIED, f"{IMAGE}:{revision}", start_new_session=True)
 
 
 def export_source(revision, folder):
@@ -187,9 +189,22 @@ def healthy(revision, port):
     return status == 200 and json.loads(body)["revision"] == revision
 
 
-def serve(revision, port, check):
+@contextlib.contextmanager
+def uninterrupted():
+    """Ctrl+C must not turn a restore of a healthy release into a shutdown."""
+    handler = signal.signal(signal.SIGINT, signal.SIG_IGN)
     try:
-        compose(revision, "up", "-d", "--no-build", "--wait", "--wait-timeout", "60", port=port)
+        yield
+    finally:
+        signal.signal(signal.SIGINT, handler)
+
+
+def serve(revision, port, check, restoring=False):
+    try:
+        if restoring:
+            restore_tag(revision)
+        # A new session keeps the terminal's Ctrl+C from reaching docker.
+        compose(revision, "up", "-d", "--no-build", "--wait", "--wait-timeout", "60", port=port, start_new_session=restoring)
         return check(revision, port)
     except (subprocess.CalledProcessError, OSError, ValueError, KeyError, HTTPException,
             ET.ParseError, tarfile.TarError, KeyboardInterrupt) as error:
@@ -204,13 +219,13 @@ def start(revision, port):
         tag_verified(revision)
         print(f"OK: {revision} em http://127.0.0.1:{port}/")
         return 0
-    if previous:
-        restore_tag(previous)
-        # It already passed the full check; newer rules must not take a healthy release down.
-        if serve(previous, previous_port, healthy):
-            print(f"FALHA: {revision} rejeitada; {previous} restaurada", file=sys.stderr)
-            return 1
-    compose(previous or revision, "down")
+    with uninterrupted():
+        if previous:
+            # It already passed the full check; newer rules must not take a healthy release down.
+            if serve(previous, previous_port, healthy, restoring=True):
+                print(f"FALHA: {revision} rejeitada; {previous} restaurada", file=sys.stderr)
+                return 1
+        compose(previous or revision, "down", start_new_session=True)
     print(f"FALHA: {revision} rejeitada; o site foi parado por falta de versão verificada", file=sys.stderr)
     return 1
 

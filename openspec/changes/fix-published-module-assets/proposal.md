@@ -6,7 +6,7 @@
 
 ## Status
 
-Implementada e verificada em Docker local; integração e publicação pendentes. O pedido de 2026-12-24 autorizou planejar e implementar neste ciclo, com deploy em Docker local.
+Integrada e publicada em 2026-12-24 (PR #37, `0a97efd`). O pedido de 2026-12-24 autorizou planejar e implementar neste ciclo, com deploy em Docker local.
 
 ## Problem
 

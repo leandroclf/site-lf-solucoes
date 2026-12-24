@@ -46,6 +46,9 @@ def load_catalog():
         link = p.get("product_url")
         if link is not None and (not isinstance(link, str) or not link.startswith("https://")):
             raise ValueError("External product link must be reviewed HTTPS or null")
+        demo = p.get("demo_url")
+        if demo is not None and not re.fullmatch(r"/solucoes/[a-z0-9-]+\.html", demo):
+            raise ValueError("Demo link must point to a solution page")
     if len(ids) != len(products) or not ids:
         raise ValueError("Missing or duplicated product")
     return sorted(products, key=lambda p: (p["wave"], p["title"].casefold()))
@@ -67,9 +70,9 @@ def base_html(title, description, canonical, content):
 </head><body class="editorial-page"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="header"><div class="container nav">
 <a class="brand" href="../index.html" aria-label="LF Soluções — página inicial"><img class="brand-lockup" src="../assets/lf-logo-horizontal.svg" alt="LF Soluções"></a>
-<nav aria-label="Navegação do portfólio" class="catalog-nav"><a href="../index.html">Empresa</a><a href="./">Produtos</a><a href="../solucoes/">Soluções</a><a href="../dashboards/#planejamento">Planejamento</a><a href="../index.html#contato">Contato</a></nav>
+<nav aria-label="Navegação do portfólio" class="catalog-nav"><a href="../index.html">Empresa</a><a href="./">Produtos</a><a href="../solucoes/">Soluções</a><a href="../dashboards/#planejamento">Planejamento</a><a href="../contato/">Contato</a></nav>
 </div></header><main id="conteudo" tabindex="-1">{content}</main>
-<footer class="footer"><div class="container"><strong>LF Soluções</strong><span> · Tecnologia que gera valor.</span><p>Consulte a página de cada produto para saber como acessar ou conversar com a equipe.</p></div></footer></body></html>
+<footer class="footer"><div class="container"><strong>LF Soluções</strong><span> · Tecnologia que gera valor.</span><p>Consulte a página de cada produto para saber como acessar ou conversar com a equipe.</p><p>CNPJ 29.274.997/0001-50</p></div></footer></body></html>
 '''
 
 
@@ -103,8 +106,11 @@ def detail_page(p):
     if p["product_url"]:
         link = f'<a class="btn btn-primary" rel="noopener noreferrer" href="{escape(p["product_url"], quote=True)}">Acessar produto</a>'
     else:
-        link = '<a class="btn btn-primary" href="../index.html#contato">Pedir informações ou demonstração</a>'
+        link = f'<a class="btn btn-primary" href="../contato/?assunto={p["slug"]}">Pedir informações ou demonstração</a>'
+    if p.get("demo_url"):
+        link = f'<a class="btn btn-primary" href="..{escape(p["demo_url"], quote=True)}#demo">Testar a demonstração</a>' + link.replace("btn-primary", "btn-secondary")
     availability = ("Acesse pelo botão acima." if p["product_url"]
+                    else "Há uma demonstração aberta da API neste site. O serviço hiberna sem uso, e a primeira resposta pode levar mais de um minuto." if p.get("demo_url")
                     else "Sem acesso público listado. Fale com a equipe para saber se há demonstração disponível.")
     content = f'''<section class="hero catalog-hero"><div class="container">
 <p class="eyebrow">{escape(p["category"])}</p><h1>{escape(p["title"])}</h1>
@@ -141,6 +147,12 @@ def has_focusable_main(html):
     return len(targets) == 1 and (targets[0].get("tabindex") or "").strip() == "-1"
 
 
+def button_links(html):
+    """Destinations of the action buttons, regardless of attribute order."""
+    tags = re.findall(r"<a\b[^>]*>", html)
+    return [re.search(r'href="([^"]*)"', tag)[1] for tag in tags if re.search(r'class="[^"]*\bbtn\b', tag)]
+
+
 def expected_files():
     products = load_catalog()
     pages = {OUTPUT / "index.html": catalog_page(products)}
@@ -165,13 +177,17 @@ def main():
                 for fragment in ('<html lang="pt-BR">', '<h1>', '<link rel="canonical"'):
                     if fragment not in current:
                         issues.append(str(file.relative_to(ROOT)) + " missing " + fragment)
+                if button_links(current) != button_links(content):
+                    issues.append(str(file.relative_to(ROOT)) + " stale buttons")
+                if panel(file.stem if file.stem != "index" else "produtos") not in current:
+                    issues.append(str(file.relative_to(ROOT)) + " stale editorial panel")
                 # The skip link target must be focusable; attribute order/quoting may be refined by hand.
                 if not has_focusable_main(current):
                     issues.append(str(file.relative_to(ROOT)) + ' missing focusable <main id="conteudo" tabindex="-1">')
                 slug = file.stem
                 if slug != "index":
                     product = next(p for p in load_catalog() if p["slug"] == slug)
-                    for fragment in (escape(product["title"]), escape(product["summary"])):
+                    for fragment in (escape(product["title"]), escape(product["summary"]), escape(product["highlights"])):
                         if fragment not in current:
                             issues.append(slug + " stale public content")
                 else:
