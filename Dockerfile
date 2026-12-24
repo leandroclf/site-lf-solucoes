@@ -5,7 +5,7 @@ ARG REVISION
 RUN python3 scripts/build_cloudflare_pages.py \
     && python3 scripts/build_nginx_config.py dist nginx.conf "$REVISION"
 
-FROM nginx:1.30.4@sha256:d5792f71a9496b833bc08ea834a758c46e2b6a6306c10f4be926f38a656cdc1c
+FROM nginx:1.31.0@sha256:800e7c98538c6bf725f5177e841aa720ae0ed1c378bbea368b6330bfe18a36b3
 ARG REVISION
 LABEL org.opencontainers.image.title="site-lf-solucoes" \
       org.opencontainers.image.revision="$REVISION"
