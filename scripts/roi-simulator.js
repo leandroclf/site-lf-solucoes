@@ -31,6 +31,11 @@ export function computeEffort({ horas, custoHora, reducao, investimento }) {
 const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const decimal = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
 
+export function formatMonths(value) {
+  const months = Math.round(value * 10) / 10;
+  return `${decimal.format(months)} ${months < 2 ? "mês" : "meses"}`;
+}
+
 function start(form) {
   const result = document.getElementById("roi-result");
   const error = document.getElementById("roi-error");
@@ -61,7 +66,7 @@ function start(form) {
     document.getElementById("roi-payback").textContent =
       output.mesesRetorno === null
         ? "Informe uma redução e um investimento maiores que zero para calcular."
-        : `${decimal.format(output.mesesRetorno)} meses`;
+        : formatMonths(output.mesesRetorno);
     result.hidden = false;
     result.focus();
   });

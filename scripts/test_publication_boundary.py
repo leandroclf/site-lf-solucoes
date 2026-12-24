@@ -34,6 +34,11 @@ class PublicationBoundary(unittest.TestCase):
                     self.assertTrue((self.root / path.lstrip("/")).is_file(), "módulo ausente em dist")
         self.assertGreaterEqual(found, 3)
 
+    def test_docker_context_carries_every_public_source(self):
+        allowed = set((site.ROOT / ".dockerignore").read_text(encoding="utf-8").splitlines())
+        sources = [*site.PUBLIC_SCRIPTS, *(f"{name}/" for name in site.STATIC_DIRS if name != "dashboards")]
+        self.assertEqual([source for source in sources if f"!{source}" not in allowed], [])
+
     def test_every_page_declares_its_icon(self):
         for page in self.root.rglob("*.html"):
             with self.subTest(page=page.relative_to(self.root).as_posix()):

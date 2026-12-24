@@ -3,7 +3,9 @@ import contextlib
 from email.message import Message
 import io
 import json
+import os
 from pathlib import Path
+import signal
 import subprocess
 import tempfile
 import unittest
@@ -54,6 +56,34 @@ class Start(unittest.TestCase):
         self.assertEqual(calls[-1], (OLD, "down"))
         code, calls = self.run_start(OLD, {NEW: False}, broken_up=(OLD,))
         self.assertEqual(calls[-1], (OLD, "down"))
+
+
+    def test_failure_to_restore_the_tag_stops_the_rejected_release(self):
+        calls = []
+        def broken(_):
+            raise subprocess.CalledProcessError(1, ["docker", "tag"])
+
+        with patch.object(runtime, "compose", lambda revision, *args, **_: calls.append((revision, args[0]))), \
+                patch.object(runtime, "verified_revision", lambda: OLD), patch.object(runtime, "current_port", lambda: 8088), \
+                patch.object(runtime, "restore_tag", broken), patch.object(runtime, "verify", lambda *_: False), \
+                contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(runtime.start(NEW, 8088), 1)
+        self.assertEqual(calls, [(NEW, "up"), (OLD, "down")])
+
+    def test_interrupting_the_restore_does_not_stop_the_verified_release(self):
+        def interrupted(*_):
+            os.kill(os.getpid(), signal.SIGINT)
+            return True
+
+        calls = []
+        before = signal.getsignal(signal.SIGINT)
+        with patch.object(runtime, "compose", lambda revision, *args, **options: calls.append((revision, args[0], options.get("start_new_session")))), \
+                patch.object(runtime, "verified_revision", lambda: OLD), patch.object(runtime, "current_port", lambda: 8088), \
+                patch.object(runtime, "restore_tag", lambda _: None), patch.object(runtime, "verify", lambda *_: False), \
+                patch.object(runtime, "healthy", interrupted), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(runtime.start(NEW, 8088), 1)
+        self.assertEqual(calls, [(NEW, "up", False), (OLD, "up", True)])
+        self.assertIs(signal.getsignal(signal.SIGINT), before)
 
 
 class Port(unittest.TestCase):
@@ -124,6 +154,8 @@ class CheckHttp(unittest.TestCase):
 
         cases = {
             "conteúdo diferente": lambda path, a: (a[0], a[1], b"x") if path == "/produtos/" else a,
+            "/styles.css": lambda path, a: (a[0], a[1], b"x") if path == "/styles.css" else a,
+            "página 404 diferente": lambda path, a: (a[0], a[1], b"x") if path == "/rota-inexistente" else a,
             "X-Content-Type-Options": without_header,
             "esperado 404": lambda path, a: (200, a[1], b"{}") if path == "/data/product-catalog.json" else a,
             "302": lambda path, a: (302, *a[1:]) if a[0] == 301 else a,

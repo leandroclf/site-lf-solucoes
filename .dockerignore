@@ -8,6 +8,8 @@
 !assets/
 !dashboards/index.html
 !dashboards/*.css
+!como-contratar/
+!contato/
 !ferramentas/
 !produtos/
 !sobre/
@@ -15,6 +17,7 @@
 !scripts/build_cloudflare_pages.py
 !scripts/build_nginx_config.py
 !scripts/api-sandbox.js
+!scripts/contact-brief.js
 !scripts/diagnostic.js
 !scripts/roi-simulator.js
 **/.DS_Store
