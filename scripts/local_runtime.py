@@ -182,10 +182,15 @@ def verify(revision, port):
     return not problems
 
 
-def serve(revision, port):
+def healthy(revision, port):
+    status, _, body = fetch(port, "/healthz")
+    return status == 200 and json.loads(body)["revision"] == revision
+
+
+def serve(revision, port, check):
     try:
         compose(revision, "up", "-d", "--no-build", "--wait", "--wait-timeout", "60", port=port)
-        return verify(revision, port)
+        return check(revision, port)
     except (subprocess.CalledProcessError, OSError, ValueError, KeyError, HTTPException,
             ET.ParseError, tarfile.TarError) as error:
         print("-", error, file=sys.stderr)
@@ -195,13 +200,14 @@ def serve(revision, port):
 def start(revision, port):
     """Keep a release only if it passes; otherwise return to the last verified one."""
     previous, previous_port = verified_revision(), current_port() or port
-    if serve(revision, port):
+    if serve(revision, port, verify):
         tag_verified(revision)
         print(f"OK: {revision} em http://127.0.0.1:{port}/")
         return 0
     if previous:
         restore_tag(previous)
-        if serve(previous, previous_port):
+        # It already passed the full check; newer rules must not take a healthy release down.
+        if serve(previous, previous_port, healthy):
             print(f"FALHA: {revision} rejeitada; {previous} restaurada", file=sys.stderr)
             return 1
     compose(previous or revision, "down")

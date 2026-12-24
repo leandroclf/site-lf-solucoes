@@ -11,4 +11,4 @@
 - [x] 5. Deploy do commit final e verificação
   - Evidência: Deploy de `5d79f1f` verificado por HTTP e com 169 verificações em navegador, sem falhas. O commit final é informado em `/healthz`.
 - [x] 6. Rollback exercitado entre duas versões
-  - Evidência: Rollback entre `8395084` e `39a0172` nos dois sentidos. Versões com redirecionamento errado e nginx inválido foram rejeitadas e a anterior voltou; sem versão verificada, o site foi parado.
+  - Evidência: Rollback entre `5d79f1f` e a versão seguinte nos dois sentidos. Versões com redirecionamento errado e nginx inválido foram rejeitadas e a anterior voltou; sem versão verificada, o site foi parado.
