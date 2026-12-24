@@ -15,6 +15,11 @@ const browser = spawn(chrome, ["--headless=new", "--remote-debugging-port=0", `-
   "--no-first-run", "--no-default-browser-check", "--disable-background-networking", ...flags, "about:blank"],
   { stdio: ["ignore", "ignore", "pipe"] });
 
+const exited = new Promise((resolve) => {
+  browser.once("exit", (code) => resolve(`Chrome encerrou com código ${code}`));
+  browser.once("error", (error) => resolve(`Chrome não iniciou: ${error.message}`));
+});
+
 const failures = [];
 let passed = 0;
 const check = (ok, name, detail = "") => {
@@ -31,7 +36,7 @@ try {
       const match = log.match(/DevTools listening on (ws:\S+)/);
       if (match) { clearTimeout(timer); resolve(match[1]); }
     });
-    browser.on("error", reject);
+    exited.then((reason) => { clearTimeout(timer); reject(new Error(reason)); });
   });
   const socket = new WebSocket(endpoint);
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
@@ -156,6 +161,7 @@ try {
   await type("#roi-reducao", "150");
   await click("#roi-form [type=submit]");
   check(await evaluate("document.activeElement.id === 'roi-reducao' && !document.getElementById('roi-error').hidden"), "calculadora aponta valor inválido");
+  check(await evaluate("getComputedStyle(document.getElementById('roi-error')).color === 'rgb(163, 38, 27)'"), "erro da calculadora em vermelho");
   await evaluate("document.getElementById('roi-reducao').value = ''");
   await type("#roi-reducao", "50");
   await type("#roi-investimento", "1-");
@@ -187,9 +193,8 @@ try {
   await capture("contato");
   socket.close();
 } finally {
-  const closed = new Promise((resolve) => browser.once("exit", resolve));
   browser.kill();
-  await closed;
+  await exited;
   await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 }
 

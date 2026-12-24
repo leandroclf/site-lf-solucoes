@@ -192,8 +192,8 @@ def serve(revision, port, check):
         compose(revision, "up", "-d", "--no-build", "--wait", "--wait-timeout", "60", port=port)
         return check(revision, port)
     except (subprocess.CalledProcessError, OSError, ValueError, KeyError, HTTPException,
-            ET.ParseError, tarfile.TarError) as error:
-        print("-", error, file=sys.stderr)
+            ET.ParseError, tarfile.TarError, KeyboardInterrupt) as error:
+        print("-", str(error) or type(error).__name__, file=sys.stderr)
         return False
 
 

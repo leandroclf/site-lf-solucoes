@@ -204,7 +204,8 @@
 .result-list div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding-block: .6rem; border-bottom: 1px solid var(--field-line); }
 .result-list dt { color: var(--field-muted); }
 .result-list dd { margin: 0; color: var(--field-ink); font-weight: 700; }
-.form-error { margin: 0; color: #a3261b; font-weight: 600; }
+.form-error { margin: 0; color: #a3261b !important; font-weight: 600; }
+.section-alt p.form-error { color: #a3261b !important; }
 .form-error[hidden], .result-panel[hidden] { display: none; }
 .form-field input[aria-invalid="true"] { border-color: #a3261b !important; }
 .field-contact p a { color: inherit; }
