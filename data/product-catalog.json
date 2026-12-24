@@ -55,26 +55,28 @@
       "slug": "lf-worldbank-risk-pricing",
       "title": "World Bank Risk Pricing",
       "category": "Dados e risco",
-      "summary": "Compare países com indicadores econômicos e séries públicas para apoiar análises de risco.",
-      "highlights": "Use indicadores econômicos para acrescentar contexto regional à análise de risco.",
+      "summary": "Consulte um indicador de risco do Banco Mundial por país e teste um ajuste de preço com a nota que você informar.",
+      "highlights": "A API usa o prêmio de risco sobre empréstimos e informa quando o país não tem valor. O ajuste de preço é um exemplo e não substitui uma avaliação de crédito.",
       "runtime": "python-server",
       "wave": 2,
       "visibility": "public",
       "detail_url": "/produtos/lf-worldbank-risk-pricing.html",
-      "product_url": null
+      "product_url": null,
+      "demo_url": "/solucoes/worldbank-risk-pricing.html"
     },
     {
       "id": "lf-openalex-enrichment-mvp",
       "slug": "lf-openalex-enrichment-mvp",
       "title": "OpenAlex Enrichment",
-      "category": "Enriquecimento de dados",
-      "summary": "Acrescente metadados acadêmicos do OpenAlex a registros e análises.",
-      "highlights": "Consulte os metadados e use sinais de pesquisa para contextualizar os registros.",
+      "category": "Qualidade de dados",
+      "summary": "Veja quais campos faltam em uma base de registros e o que completar primeiro. A versão atual não consulta o OpenAlex.",
+      "highlights": "Meça a cobertura dos campos, classifique contas por uma nota informada e ordene a fila de preenchimento.",
       "runtime": "python-server",
       "wave": 2,
       "visibility": "public",
       "detail_url": "/produtos/lf-openalex-enrichment-mvp.html",
-      "product_url": null
+      "product_url": null,
+      "demo_url": "/solucoes/openalex-enrichment.html"
     },
     {
       "id": "lf-wikidata-entity-graph",
@@ -87,7 +89,8 @@
       "wave": 2,
       "visibility": "public",
       "detail_url": "/produtos/lf-wikidata-entity-graph.html",
-      "product_url": null
+      "product_url": null,
+      "demo_url": "/solucoes/wikidata-entity-graph.html"
     },
     {
       "id": "agentic-travel-engine",

@@ -5,7 +5,8 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = [page for folder in (".", "sobre", "solucoes", "produtos", "dashboards", "ferramentas")
+PAGES = [page for folder in (".", "sobre", "solucoes", "produtos", "dashboards", "ferramentas",
+                                "como-contratar", "contato")
          for page in sorted((ROOT / folder).glob("*.html"))]
 UNACCENTED = set("""
 acao aderencia area analitica aplicacao aprovacao ativacao atualizacao automacoes

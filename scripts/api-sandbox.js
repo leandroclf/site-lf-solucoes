@@ -12,6 +12,21 @@ export async function readResponseText(response) {
   }
 }
 
+const SLOW_AFTER = 5_000;
+const TIME_LIMIT = 120_000;
+
+export async function sendRequest(url, options, { controller, onSlow, slowAfter = SLOW_AFTER, limit = TIME_LIMIT, fetchImpl = fetch }) {
+  const slow = setTimeout(onSlow, slowAfter);
+  const timer = setTimeout(() => controller.abort(new DOMException('Tempo esgotado', 'TimeoutError')), limit);
+  try {
+    const response = await fetchImpl(url, { ...options, signal: controller.signal });
+    return { status: response.status, ok: response.ok, text: await readResponseText(response) };
+  } finally {
+    clearTimeout(slow);
+    clearTimeout(timer);
+  }
+}
+
 export class ApiSandbox {
   constructor(container, { baseUrl, endpoints }) {
     this.container = container;
@@ -41,6 +56,9 @@ export class ApiSandbox {
           <div class="sandbox-params" id="sb-params-wrap" hidden>
             <p class="sandbox-label">Parâmetros da consulta</p>
             <div id="sb-params"></div>
+          </div>
+          <div class="sandbox-wait" role="status">
+            <span id="sb-wait"></span><span id="sb-elapsed" aria-hidden="true"></span>
           </div>
           <div class="sandbox-response" id="sb-response" hidden>
             <div class="sandbox-response-header" role="status">
@@ -81,7 +99,19 @@ export class ApiSandbox {
     });
   }
 
+  _finish() {
+    clearInterval(this.counter);
+    this.pending = null;
+    document.getElementById('sb-wait').textContent = '';
+    document.getElementById('sb-elapsed').textContent = '';
+    const btn = document.getElementById('sb-send');
+    btn.textContent = 'Enviar';
+    btn.disabled = false;
+  }
+
   _selectEndpoint(ep) {
+    this.pending?.abort();
+    this._finish();
     this.selected = ep;
 
     // Highlight nav
@@ -167,28 +197,43 @@ export class ApiSandbox {
         JSON.parse(opts.body); // validate
       } catch {
         this._showError('JSON inválido no body da requisição.');
-        btn.textContent = 'Enviar'; btn.disabled = false;
+        this._finish();
         return;
       }
     }
 
+    const controller = new AbortController();
+    this.pending = controller;
+    document.getElementById('sb-response').hidden = true;
+    document.getElementById('sb-error').hidden = true;
+
     const t0 = performance.now();
+    const onSlow = () => {
+      // O contador fica fora da leitura de tela para não ser anunciado a cada segundo.
+      document.getElementById('sb-wait').textContent = 'O serviço pode estar iniciando. Isso pode levar mais de um minuto.';
+      this.counter = setInterval(() => {
+        document.getElementById('sb-elapsed').textContent = ` ${Math.round((performance.now() - t0) / 1000)} s`;
+      }, 1000);
+    };
     try {
-      const res = await fetch(url, opts);
+      const res = await sendRequest(url, opts, { controller, onSlow });
+      if (this.pending !== controller) return;
       const ms = Math.round(performance.now() - t0);
-      const text = await readResponseText(res);
 
       document.getElementById('sb-status').textContent = res.status;
       document.getElementById('sb-status').className = `sb-status ${res.ok ? 'sb-status-ok' : 'sb-status-err'}`;
       document.getElementById('sb-time').textContent = `${ms}ms`;
-      document.getElementById('sb-output').textContent = text;
+      document.getElementById('sb-output').textContent = res.text;
       document.getElementById('sb-response').hidden = false;
       document.getElementById('sb-error').hidden = true;
     } catch (err) {
-      this._showError(`Falha na requisição: ${err.message}\n\nVerifique se a API está online ou se há bloqueio de CORS.`);
+      if (this.pending !== controller) return;
+      this._showError(err.name === 'TimeoutError'
+        ? 'O serviço não respondeu em dois minutos. Tente de novo ou peça uma demonstração pelo contato.'
+        : `Não foi possível chamar a API (${err.message}). Tente de novo em alguns minutos.`);
     }
 
-    btn.textContent = 'Enviar'; btn.disabled = false;
+    this._finish();
   }
 
   _showError(msg) {

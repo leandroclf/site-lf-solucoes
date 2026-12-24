@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Contato | LF Soluções</title>
+  <link rel="canonical" href="https://lfsolucoes.etc.br/contato/">
+  <meta name="description" content="Conte o que acontece hoje na sua operação e leve a mensagem pronta para o WhatsApp ou o e-mail.">
+  <meta property="og:image" content="https://lfsolucoes.etc.br/assets/logo-lf-oficial.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lfsolucoes.etc.br/assets/logo-lf-oficial.jpg">
+  <link rel="icon" href="../assets/lf-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../brand-system.css">
+  <link rel="stylesheet" href="../contrast-fix.css">
+  <link rel="stylesheet" href="../site-editorial.css">
+</head>
+<body class="editorial-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="header"><div class="container nav">
+    <a href="../index.html#inicio" class="brand"><img src="../assets/lf-logo-horizontal.svg" class="brand-lockup" alt="LF Soluções"></a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-menu">☰</button>
+    <nav id="main-menu" class="menu" aria-label="Menu principal"><a href="../index.html#servicos">Capacidades</a><a href="../solucoes/">Soluções</a><a href="../produtos/">Produtos</a><a href="../index.html#mini-cases">Como atuamos</a><a href="../index.html#sobre">Empresa</a><a href="../index.html#faq">FAQ</a><a href="../dashboards/">Dashboards</a><a href="../index.html#contato" class="btn btn-outline">Conversar</a></nav>
+  </div></header>
+  <main id="conteudo" tabindex="-1">
+    <section class="hero"><div class="container">
+      <p class="eyebrow">Contato</p>
+      <h1>Conte o que acontece hoje</h1>
+      <p class="hero-copy">Responda ao que souber. A mensagem é montada no seu navegador, você revisa e escolhe como enviar. Esta página não envia nem guarda o que você escreve.</p>
+      <div class="hero-cta"><a class="btn btn-ghost" href="#contato-direto">Prefiro falar direto</a></div>
+    </div></section>
+<!-- media:begin -->
+<section class="media-story" id="exemplo-visual" aria-labelledby="titulo-exemplo-visual">
+  <div class="media-wrap">
+    <div class="media-intro"><p class="field-label">Exemplo ilustrativo</p><h2 id="titulo-exemplo-visual">Três respostas que adiantam a conversa</h2></div>
+    <div class="media-layout">
+      <figure><img src="../assets/media/contato.svg" width="960" height="540" loading="lazy" decoding="async" alt="Diagrama das três etapas: hoje, sistemas, volume."></figure>
+      <div class="media-chapters" aria-label="Explore as etapas"><details name="capitulos-contato"><summary><span class="media-number" aria-hidden="true">01</span> Hoje</summary><p>Descreva o que alguém faz à mão e onde o trabalho para.</p></details><details name="capitulos-contato"><summary><span class="media-number" aria-hidden="true">02</span> Sistemas</summary><p>Liste as ferramentas que participam.</p></details><details name="capitulos-contato"><summary><span class="media-number" aria-hidden="true">03</span> Volume</summary><p>Diga quantas vezes isso acontece por dia ou por mês.</p></details></div>
+    </div>
+  </div>
+</section>
+<!-- media:end -->
+    <section class="section" id="briefing"><div class="container interactive-grid">
+      <div>
+        <h2>Prepare a mensagem</h2>
+        <p>Não inclua senhas, documentos nem dados de clientes. Para saber como o projeto funciona, veja <a href="../como-contratar/">como contratar</a>.</p>
+      </div>
+      <div>
+        <form id="brief-form" class="form-grid" aria-label="Preparar a mensagem" novalidate hidden>
+          <div class="form-field">
+            <label for="brief-assunto">Assunto</label>
+            <select id="brief-assunto" name="assunto" required>
+              <option value="">Selecione</option>
+              <optgroup label="Projetos"><option value="automacao-processos">Automação de processos</option><option value="integrations-apis">Integrações e APIs</option><option value="business-intelligence">Dados e indicadores</option><option value="ia-aplicada-servicos">IA aplicada</option><option value="ai-assistants">Assistentes de IA</option><option value="whatsapp-automation">Automação no WhatsApp</option></optgroup>
+              <optgroup label="Produtos"><option value="vehicle-tracking">Yukz — Rastreamento Veicular</option><option value="bussola-financeira">Bússola Financeira</option><option value="ai-docs">AI Docs</option><option value="lf-worldbank-risk-pricing">World Bank Risk Pricing</option><option value="lf-openalex-enrichment-mvp">OpenAlex Enrichment</option><option value="lf-wikidata-entity-graph">Entity Graph</option><option value="agentic-travel-engine">Agentic Travel Engine</option><option value="fivem-server-monitor-pro">FiveM Server Monitor Pro</option><option value="professional-english-coach">Professional English Coach</option></optgroup>
+              <option value="outro">Outro assunto</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="brief-hoje">O que acontece hoje</label>
+            <textarea id="brief-hoje" name="hoje" rows="5" maxlength="1000" required aria-describedby="brief-hoje-ajuda"></textarea>
+            <small id="brief-hoje-ajuda">Exemplo: alguém copia os pedidos da loja para o ERP todos os dias.</small>
+          </div>
+          <div class="form-field">
+            <label for="brief-sistemas">Sistemas envolvidos (opcional)</label>
+            <input id="brief-sistemas" name="sistemas" type="text" maxlength="200" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label for="brief-volume">Volume ou frequência (opcional)</label>
+            <input id="brief-volume" name="volume" type="text" maxlength="200" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label for="brief-momento">Momento (opcional)</label>
+            <select id="brief-momento" name="momento">
+              <option value="">Prefiro não dizer</option>
+              <option>Estou pesquisando</option>
+              <option>Quero resolver neste trimestre</option>
+              <option>É urgente para a operação</option>
+            </select>
+          </div>
+          <p id="brief-error" class="form-error" role="alert" hidden></p>
+          <div class="field-actions"><button class="btn btn-primary" type="submit">Montar a mensagem</button></div>
+        </form>
+        <div id="brief-result" class="result-panel" role="region" aria-labelledby="brief-title" hidden>
+          <h3 id="brief-title">Sua mensagem</h3>
+          <div class="form-field">
+            <label for="brief-message">Revise antes de enviar</label>
+            <textarea id="brief-message" rows="9"></textarea>
+          </div>
+          <div class="field-actions"><a id="brief-whatsapp" class="btn btn-primary" href="https://wa.me/5561992491132" target="_blank" rel="noopener noreferrer">Abrir no WhatsApp</a><a id="brief-email" class="btn btn-secondary" href="mailto:leandroclf@hotmail.com">Abrir no e-mail</a><button id="brief-copy" class="btn btn-secondary" type="button">Copiar</button></div>
+          <p id="brief-copied" class="result-meta" role="status"></p>
+        </div>
+      </div>
+    </div></section>
+    <section class="section section-alt" id="contato-direto"><div class="container">
+      <h2>Falar direto</h2>
+      <p class="section-copy">Se preferir, escreva sem preencher o formulário.</p>
+      <div class="field-actions"><a class="btn btn-primary" href="https://wa.me/5561992491132" target="_blank" rel="noopener noreferrer">WhatsApp: (61) 99249-1132</a><a class="btn btn-secondary" href="mailto:leandroclf@hotmail.com">leandroclf@hotmail.com</a></div>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="container"><strong>LF Soluções</strong><span> · Tecnologia que gera valor.</span><p>CNPJ 29.274.997/0001-50</p></div></footer>
+  <script src="../script.js" defer></script>
+  <script type="module" src="../scripts/contact-brief.js"></script>
+</body>
+</html>

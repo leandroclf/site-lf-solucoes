@@ -94,8 +94,48 @@ try {
       return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
     for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 });
   };
+  // Folha construída por script: funciona também nas páginas cuja CSP recusa estilos inline.
+  const showEverything = (extra = "") => evaluate(`(() => { const sheet = new CSSStyleSheet();
+    sheet.replaceSync("* { content-visibility: visible !important; transition: none !important } ${extra}");
+    document.adoptedStyleSheets = [sheet]; return new Promise((r) => setTimeout(r, 100)); })()`);
+  // Menor contraste do texto visível em relação ao fundo composto. Imagens de fundo ficam fora do cálculo.
+  const lowContrast = () => evaluate(`(() => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+    const seen = new Map();
+    const rgb = (value) => { if (!seen.has(value)) seen.set(value, read(value)); return seen.get(value); };
+    const read = (value) => { canvas.clearRect(0, 0, 1, 1); canvas.fillStyle = value; canvas.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = canvas.getImageData(0, 0, 1, 1).data; return [r, g, b, a / 255]; };
+    const over = ([r, g, b, a], under) => [r, g, b].map((c, i) => c * a + under[i] * (1 - a));
+    const light = (color) => color.map((c) => c / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+      .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+    const found = new Set();
+    const walker = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const element = walker.currentNode.parentElement;
+      if (!walker.currentNode.data.trim() || element.closest("script, style, noscript, option, optgroup") || !element.checkVisibility()) continue;
+      const layers = [];
+      let image = false;
+      for (let node = element; node; node = node.parentElement) {
+        const style = getComputedStyle(node);
+        const color = rgb(style.backgroundColor);
+        layers.unshift(color);
+        if (color[3] === 1) break;
+        image ||= style.backgroundImage !== "none";
+      }
+      if (image) continue;
+      const style = getComputedStyle(element);
+      const back = layers.reduce((under, color) => over(color, under), [255, 255, 255]);
+      const [a, b] = [light(over(rgb(style.color), back)), light(back)].sort((x, y) => y - x);
+      const size = parseFloat(style.fontSize);
+      const large = size >= 24 || (size >= 18.66 && style.fontWeight >= 700);
+      const ratio = (a + 0.05) / (b + 0.05);
+      if (ratio < (large ? 3 : 4.5)) found.add(ratio.toFixed(2) + " " + walker.currentNode.data.trim().slice(0, 40));
+    }
+    return [...found];
+  })()`);
   const capture = async (name, fullPage = false) => {
     if (!shots) return;
+    if (fullPage) await showEverything(".header { position: static !important }");
     const { data } = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: fullPage,
       ...(fullPage ? { clip: { x: 0, y: 0, scale: 1, ...(await evaluate("({ width: innerWidth, height: document.documentElement.scrollHeight })")) } } : {}) });
     await writeFile(join(shots, `${name}.png`), data, "base64");
@@ -118,6 +158,9 @@ try {
         await key("Enter", 13);
         check(await evaluate("document.activeElement.tagName === 'MAIN'"), `${label} skip link leva ao conteúdo`);
       } else check(false, `${label} skip link é o primeiro foco`);
+      await showEverything();
+      const low = await lowContrast();
+      check(low.length === 0, `${label} texto legível`, low.slice(0, 8).join(" | "));
     }
   }
 
@@ -125,24 +168,65 @@ try {
     await open(route);
     check(await evaluate("document.querySelectorAll('.sb-nav-btn').length") > 1, `${route} exibe o console de API`);
     check(await evaluate("[...document.querySelectorAll('.sandbox textarea, .sandbox input')].every((e) => e.labels.length === 1)"), `${route} console com rótulos`);
-    const contrast = await evaluate(`(() => {
-      const rgb = (value) => value.match(/[\\d.]+/g).map(Number);
-      const over = ([r, g, b, a = 1], under) => [r, g, b].map((c, i) => c * a + under[i] * (1 - a));
-      const light = (color) => color.map((c) => c / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
-        .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
-      return Math.min(...[...document.querySelectorAll(".sb-badge, .sb-method, .sb-nav-label, .sb-url")].map((element) => {
-        const layers = [];
-        for (let node = element; node; node = node.parentElement) layers.unshift(rgb(getComputedStyle(node).backgroundColor));
-        const back = layers.reduce((under, layer) => over(layer, under), [255, 255, 255]);
-        const [a, b] = [light(over(rgb(getComputedStyle(element).color), back)), light(back)].sort((x, y) => y - x);
-        return (a + 0.05) / (b + 0.05);
-      }));
-    })()`);
-    check(contrast >= 4.5, `${route} console com contraste legível`, contrast.toFixed(2));
     await click(".sb-send");
     await evaluate("new Promise((r) => setTimeout(r, 300))");
     check(await evaluate("!document.getElementById('sb-error').hidden && !document.getElementById('sb-send').disabled"), `${route} console informa API indisponível`);
+    check(!errors.some((text) => text.includes("Content Security Policy")), `${route} CSP permite a própria API`, errors.join(" | "));
   }
+
+  // Resposta lenta simulada: o aviso aparece, a troca de endpoint cancela e a resposta tardia ainda é exibida.
+  await evaluate(`window.fetch = (_, { signal }) => new Promise((resolve, reject) => {
+    signal.addEventListener("abort", () => reject(signal.reason));
+    window.answer = () => resolve(new Response('{"status":"ok"}'));
+  })`);
+  const waitText = () => evaluate("document.getElementById('sb-wait').textContent");
+  await click(".sb-send");
+  check(await waitText() === "", "console não avisa antes da hora");
+  await evaluate("new Promise((r) => setTimeout(r, 5300))");
+  check((await waitText()).includes("pode estar iniciando"), "console explica a espera");
+  await click(".sb-nav-btn:nth-child(2)");
+  check(await waitText() === "" && await evaluate("!document.getElementById('sb-send').disabled && document.getElementById('sb-error').hidden"), "trocar de endpoint cancela a espera");
+  await click(".sb-nav-btn:nth-child(1)");
+  await click(".sb-send");
+  await evaluate("new Promise((r) => setTimeout(r, 5300))");
+  await evaluate("window.answer(); new Promise((r) => setTimeout(r, 100))");
+  check(await evaluate("!document.getElementById('sb-response').hidden && document.getElementById('sb-output').textContent.includes('ok')") && await waitText() === "", "console mostra a resposta que chega depois do aviso");
+  await evaluate("window.fetch = () => new Promise((resolve) => { window.answer = () => resolve(new Response('atrasada')); })");
+  await click(".sb-send");
+  await click(".sb-nav-btn:nth-child(2)");
+  await evaluate("window.answer(); new Promise((r) => setTimeout(r, 100))");
+  check(await evaluate("!document.getElementById('sb-output').textContent.includes('atrasada')"), "resposta do endpoint anterior é descartada");
+
+  await open("/solucoes/whatsapp-automation");
+  await evaluate("document.querySelector('.hero .btn-primary').click(); new Promise((r) => setTimeout(r, 50))").catch(() => {});
+  await evaluate("new Promise((r) => setTimeout(r, 600))").catch(() => {});
+  check(await evaluate("location.pathname === '/contato/' && document.getElementById('brief-assunto').value === 'whatsapp-automation'"), "botão da solução leva o assunto ao contato");
+  await open("/contato/?assunto=inexistente");
+  requests = [];
+  check(await evaluate("!document.getElementById('brief-form').hidden && document.getElementById('brief-assunto').value === ''"), "assunto desconhecido é ignorado");
+  await click("#brief-form [type=submit]");
+  check(await evaluate("document.activeElement.id === 'brief-assunto' && !document.getElementById('brief-error').hidden"), "contato aponta o campo que falta");
+  await evaluate("document.getElementById('brief-assunto').value = 'integrations-apis'");
+  await click("#brief-hoje");
+  await send("Input.insertText", { text: "Copiamos pedidos & notas para o ERP <b>à mão</b>." });
+  await evaluate("document.querySelector('#brief-form [type=submit]').focus({ preventScroll: true })");
+  await key("Enter", 13);
+  check(await evaluate("document.activeElement.id === 'brief-result'"), "contato move o foco à mensagem");
+  check((await evaluate("document.getElementById('brief-message').value")).includes("Assunto: Integrações e APIs\nO que acontece hoje: Copiamos pedidos & notas para o ERP <b>à mão</b>."), "mensagem leva as respostas");
+  await click("#brief-message");
+  await send("Input.insertText", { text: " Revisado." });
+  check(await evaluate("new URL(document.getElementById('brief-whatsapp').href).searchParams.get('text').includes('Revisado.') && document.getElementById('brief-email').href.includes('Revisado.')"), "links acompanham a revisão");
+  await click("#brief-sistemas");
+  await send("Input.insertText", { text: "ERP" });
+  check(await evaluate("document.getElementById('brief-result').hidden"), "mudar uma resposta recolhe a mensagem desatualizada");
+  await evaluate("document.querySelector('#brief-form [type=submit]').click()");
+  check(requests.length === 0, "contato não faz requisições", requests.join(" "));
+  check(await evaluate("localStorage.length === 0 && sessionStorage.length === 0"), "contato não grava dados");
+  await capture("contato-desktop", true);
+  await open("/como-contratar/");
+  await capture("como-contratar-desktop", true);
+  await open("/solucoes/worldbank-risk-pricing");
+  await capture("worldbank-desktop", true);
 
   await open("/ferramentas/");
   requests = [];
@@ -185,6 +269,10 @@ try {
   check(await evaluate("document.querySelector('.menu-toggle').getAttribute('aria-expanded') === 'true' && document.getElementById('main-menu').getClientRects().length > 0"), "menu abre no celular");
   await open("/ferramentas/");
   await capture("ferramentas-celular", true);
+  await open("/contato/");
+  await capture("contato-celular", true);
+  await open("/como-contratar/");
+  await capture("como-contratar-celular", true);
   await viewport(1280, 900);
   await open("/solucoes/openalex-enrichment");
   await evaluate("document.querySelector('.sandbox').scrollIntoView({ block: 'center', behavior: 'instant' })");

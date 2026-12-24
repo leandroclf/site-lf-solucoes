@@ -204,6 +204,19 @@
 .result-list div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding-block: .6rem; border-bottom: 1px solid var(--field-line); }
 .result-list dt { color: var(--field-muted); }
 .result-list dd { margin: 0; color: var(--field-ink); font-weight: 700; }
+.timeline p { color: var(--field-muted) !important; }
+.endpoint-table { overflow-x: auto; border-block: 1px solid var(--field-line); }
+.endpoint-table table { width: 100%; border-collapse: collapse; color: var(--field-ink); font-size: .9rem; }
+.endpoint-table :is(th, td) { padding: .6rem .75rem .6rem 0; border-bottom: 1px solid var(--field-line); text-align: left; }
+.endpoint-table th, .endpoint-table td:first-child { color: var(--field-muted); font-weight: 600; }
+.sandbox-wait { color: var(--field-ink); font-weight: 600; }
+.sandbox-wait:has(#sb-wait:empty) { display: none; }
+.form-grid[hidden] { display: none; }
+.form-field textarea { width: 100%; box-sizing: border-box; padding: .7rem .8rem; border: 1px solid var(--field-line); border-radius: 4px; background: #fff; color: var(--field-ink); font: inherit; resize: vertical; }
+.form-field small { color: var(--field-muted); }
+.form-field :is(select, textarea)[aria-invalid="true"] { border-color: #a3261b !important; }
+.stage h4 { margin: 1rem 0 .25rem; color: var(--field-ink); font-size: .95rem; }
+.stage ul, .plain-list { margin: 0; padding-left: 1.1rem; display: grid; gap: .4rem; }
 .form-error { margin: 0; color: #a3261b !important; font-weight: 600; }
 .section-alt p.form-error { color: #a3261b !important; }
 .form-error[hidden], .result-panel[hidden] { display: none; }
