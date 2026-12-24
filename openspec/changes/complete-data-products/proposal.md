@@ -20,5 +20,6 @@ Mantenedor decide se investe nesses produtos. O trabalho ocorre nos repositório
 
 - Consulta real à fonte, com teste de contrato.
 - Metodologia do score documentada e revisada.
+- CORS liberado para o site na API do World Bank e resposta ao preflight na do OpenAlex.
 - Primeira resposta em até 2 s, medida por uma semana.
 - Só então o texto do site volta a citar a capacidade.

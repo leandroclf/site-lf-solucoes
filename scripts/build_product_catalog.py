@@ -108,9 +108,9 @@ def detail_page(p):
     else:
         link = f'<a class="btn btn-primary" href="../contato/?assunto={p["slug"]}">Pedir informações ou demonstração</a>'
     if p.get("demo_url"):
-        link = f'<a class="btn btn-primary" href="..{escape(p["demo_url"], quote=True)}#demo">Testar a demonstração</a>' + link.replace("btn-primary", "btn-secondary")
+        link = f'<a class="btn btn-primary" href="..{escape(p["demo_url"], quote=True)}#demo">Ver a demonstração</a>' + link.replace("btn-primary", "btn-secondary")
     availability = ("Acesse pelo botão acima." if p["product_url"]
-                    else "Há uma demonstração aberta da API neste site. O serviço hiberna sem uso, e a primeira resposta pode levar mais de um minuto." if p.get("demo_url")
+                    else "Há uma demonstração aberta da API. O serviço hiberna sem uso, e a primeira resposta pode levar mais de um minuto." if p.get("demo_url")
                     else "Sem acesso público listado. Fale com a equipe para saber se há demonstração disponível.")
     content = f'''<section class="hero catalog-hero"><div class="container">
 <p class="eyebrow">{escape(p["category"])}</p><h1>{escape(p["title"])}</h1>

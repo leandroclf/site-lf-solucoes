@@ -28,9 +28,10 @@ export async function sendRequest(url, options, { controller, onSlow, slowAfter 
 }
 
 export class ApiSandbox {
-  constructor(container, { baseUrl, endpoints }) {
+  constructor(container, { baseUrl, endpoints, contentType = 'application/json' }) {
     this.container = container;
     this.baseUrl = baseUrl;
+    this.contentType = contentType;
     this.endpoints = endpoints;
     this.selected = endpoints[0];
     this._render();
@@ -193,7 +194,7 @@ export class ApiSandbox {
     if (ep.body) {
       try {
         opts.body = document.getElementById('sb-body').value;
-        opts.headers['Content-Type'] = 'application/json';
+        opts.headers['Content-Type'] = this.contentType;
         JSON.parse(opts.body); // validate
       } catch {
         this._showError('JSON inválido no body da requisição.');

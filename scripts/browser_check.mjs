@@ -164,7 +164,7 @@ try {
     }
   }
 
-  for (const route of ["/solucoes/openalex-enrichment", "/solucoes/wikidata-entity-graph", "/solucoes/worldbank-risk-pricing"]) {
+  for (const route of ["/solucoes/openalex-enrichment", "/solucoes/wikidata-entity-graph"]) {
     await open(route);
     check(await evaluate("document.querySelectorAll('.sb-nav-btn').length") > 1, `${route} exibe o console de API`);
     check(await evaluate("[...document.querySelectorAll('.sandbox textarea, .sandbox input')].every((e) => e.labels.length === 1)"), `${route} console com rótulos`);
@@ -196,6 +196,14 @@ try {
   await click(".sb-nav-btn:nth-child(2)");
   await evaluate("window.answer(); new Promise((r) => setTimeout(r, 100))");
   check(await evaluate("!document.getElementById('sb-output').textContent.includes('atrasada')"), "resposta do endpoint anterior é descartada");
+
+  // A API do OpenAlex recusa o preflight: o envio precisa ser uma requisição simples.
+  await open("/solucoes/openalex-enrichment");
+  await evaluate("window.fetch = async (_, { headers }) => new Response(headers['Content-Type'])");
+  await click(".sb-nav-btn:nth-child(3)");
+  await click(".sb-send");
+  await evaluate("new Promise((r) => setTimeout(r, 100))");
+  check(await evaluate("document.getElementById('sb-output').textContent") === "text/plain", "console do OpenAlex dispensa preflight");
 
   await open("/solucoes/whatsapp-automation");
   await evaluate("document.querySelector('.hero .btn-primary').click(); new Promise((r) => setTimeout(r, 50))").catch(() => {});

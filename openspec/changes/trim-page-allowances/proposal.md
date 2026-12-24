@@ -6,7 +6,7 @@
 
 ## Status
 
-Implementada na branch `feat/oferta-comercial`; aguarda revisão independente e integração. O pedido de 2026-12-24 autorizou planejar, implementar, integrar e publicar este ciclo.
+Concluída. Integrada e publicada pelo PR #39 (`a4b0499`), após revisão independente. O pedido de 2026-12-24 autorizou planejar, implementar, integrar e publicar este ciclo.
 
 ## Problem
 
