@@ -22,4 +22,4 @@ Quem compra confere as afirmações na primeira demonstração. Em 2026-12-24, o
 
 ## Impact
 
-Textos de seis páginas de soluções, duas fichas do catálogo, metadados, JSON-LD, mídia editorial e material em `divulgacao/`. Rotas, nomes de produtos e layout não mudam.
+Textos das nove páginas de soluções, da home e da equipe, três fichas do catálogo, metadados, JSON-LD e mídia editorial. As fichas das APIs passam a apontar para a demonstração. Rotas, nomes de produtos e layout não mudam. `divulgacao/` fica em `prepare-sales-kit`.

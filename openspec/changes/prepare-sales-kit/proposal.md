@@ -10,7 +10,7 @@ Em implementação. O pedido de 2026-12-24 autorizou planejar, implementar, inte
 
 ## Problem
 
-Não há roteiro para qualificar um contato nem modelo de proposta. O material em `divulgacao/` promete resposta em menos de 200 ms e APIs "production-ready", o que a medição de 2026-12-24 desmente.
+Não há roteiro para qualificar um contato nem modelo de proposta. O material em `divulgacao/` promete resposta em menos de 200 ms e APIs "production-ready". `rapidapi-listings.md` traz endpoints que não existem e planos pagos com SLA de 99,5%, marcados como prontos para publicar.
 
 ## Specification
 

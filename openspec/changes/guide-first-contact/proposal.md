@@ -18,4 +18,4 @@ Os botões abrem o WhatsApp sem contexto ou levam à âncora da home. A primeira
 
 ## Impact
 
-Nova rota `/contato/`, módulo `scripts/contact-brief.js`, botões das páginas de soluções e do gerador do catálogo.
+Nova rota `/contato/`, módulo `scripts/contact-brief.js`, botões da home, das soluções, das ferramentas e do gerador do catálogo.

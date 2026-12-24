@@ -28,6 +28,9 @@ Critério de conclusão: todas as tarefas com evidência em `tasks.md`, `npm run
 | 4 | [`guide-first-contact`](changes/guide-first-contact/proposal.md) | `/contato/` com briefing | `test_contact_brief.mjs` e `browser_check.mjs` |
 | 5 | [`prepare-sales-kit`](changes/prepare-sales-kit/proposal.md) | Qualificação, proposta e demonstração | `scripts/test_commercial_offer.py` |
 | 6 | [`harden-restore-path`](changes/harden-restore-path/proposal.md) | Pendências da revisão anterior | `test_local_runtime.py` e `test_decision_tools.mjs` |
+| 7 | [`trim-page-allowances`](changes/trim-page-allowances/proposal.md) | Permissões mínimas e CNPJ em todas as páginas | `test_public_claims.py` e `browser_check.mjs` |
+
+As sete mudanças vão em um PR, com commits separados: cada merge publica em produção, e as páginas novas dependem dos textos corrigidos.
 
 A ordem 1 vem antes porque as páginas novas levam o visitante às páginas corrigidas.
 
@@ -50,7 +53,8 @@ A ordem 1 vem antes porque as páginas novas levam o visitante às páginas corr
 |---|---|---|
 | Decidir os PRs #24 (Escape no menu) e #25 (LF Academy) | Mantenedor | Têm branch própria; `script.js` segue sem alteração para não conflitar com o #24 |
 | Entrevistas de ICP e JTBD (`docs/issue-008-funil-cliente-jtbd.md`) | Mantenedor | Depende de clientes reais e orienta as fases 3 e 4 |
-| Revisar o texto comercial de `/como-contratar/` | Mantenedor | As etapas detalham o que a home já anunciava; ajustes são de negócio |
+| Definir entregáveis além dos já publicados | Mantenedor | `/como-contratar/` só reúne o que o site já anunciava |
+| Contar conversas qualificadas por semana e definir a meta | Mantenedor | `/contato/`, `/ferramentas/` e o catálogo não carregam analytics; até a fase 4, a contagem é manual |
 
 ## Histórico: fase 1
 

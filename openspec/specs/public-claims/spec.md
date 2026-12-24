@@ -16,6 +16,16 @@ Uma página SHALL descrever somente o que o produto faz na versão disponível. 
 - WHEN a página do produto é publicada
 - THEN o texto, os metadados e o JSON-LD não afirmam a consulta
 
+### Requirement: Evidência por produto
+
+Cada produto do catálogo SHALL ter a fonte da descrição e a data da consulta em `docs/comercial/evidencias-produtos.md`.
+
+#### Scenario: Produto novo
+
+- GIVEN um produto entra no catálogo
+- WHEN os testes executam
+- THEN falham se ele não estiver na tabela de evidências
+
 ### Requirement: Resultado com origem
 
 Percentual, tempo de resposta, disponibilidade ou ganho SHALL ter medição identificada. Sem medição, o texto SHALL dizer o que medir.

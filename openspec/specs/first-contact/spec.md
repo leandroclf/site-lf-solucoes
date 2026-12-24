@@ -19,7 +19,7 @@ Define como o visitante apresenta o problema à LF Soluções.
 
 ### Requirement: Assunto pela origem
 
-Um link com `?assunto=<id>` SHALL pré-selecionar o tema. Um valor desconhecido SHALL ser ignorado.
+Um link com `?assunto=<id>` SHALL pré-selecionar o tema. Um valor desconhecido SHALL ser ignorado. Todo assunto usado em um link do site SHALL existir no formulário.
 
 #### Scenario: Vindo de uma solução
 
