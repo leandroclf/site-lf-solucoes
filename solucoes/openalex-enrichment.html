@@ -198,7 +198,7 @@
       <section class="section" id="demo">
         <div class="container">
           <h2>Teste uma requisição à API</h2>
-          <p class="section-copy">A demonstração usa um serviço público que hiberna sem uso. A primeira resposta pode levar mais de um minuto. Não envie dados reais de clientes.</p>
+          <p class="section-copy">A demonstração usa um serviço público que hiberna sem uso. A primeira resposta pode levar mais de um minuto. O campo <code>source</code> da resposta traz o nome do projeto, não uma consulta ao OpenAlex. Não envie dados reais de clientes.</p>
           <div id="oa-sandbox"></div>
         </div>
       </section>
@@ -211,7 +211,7 @@
               <thead><tr><th scope="col">Método</th><th scope="col">Endpoint</th><th scope="col">Descrição</th></tr></thead>
               <tbody>
                 <tr><td>GET</td><td><code>/health</code></td><td>Situação da API</td></tr>
-                <tr><td>GET</td><td><code>/sample</code></td><td>Exemplo de requisição</td></tr>
+                <tr><td>GET</td><td><code>/sample</code></td><td>Exemplo de resposta</td></tr>
                 <tr><td>POST</td><td><code>/enrich</code></td><td>Medir a cobertura de um lote</td></tr>
                 <tr><td>POST</td><td><code>/v1/value-score</code></td><td>Classificar uma conta pela nota</td></tr>
                 <tr><td>POST</td><td><code>/v1/leads/prioritize</code></td><td>Ordenar registros por lacuna</td></tr>
@@ -257,6 +257,8 @@
       import { ApiSandbox } from '../scripts/api-sandbox.js';
       new ApiSandbox(document.getElementById('oa-sandbox'), {
         baseUrl: 'https://lf-openalex-enrichment-mvp.onrender.com',
+        // A API não responde ao preflight; text/plain mantém a requisição simples.
+        contentType: 'text/plain',
         endpoints: [
           {
             id: 'health', method: 'GET', label: 'Health Check', path: '/health',

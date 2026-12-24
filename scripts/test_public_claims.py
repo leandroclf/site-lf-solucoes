@@ -33,7 +33,6 @@ FALSE_CLAIMS = {
 API_HOSTS = {
     "solucoes/openalex-enrichment.html": "https://lf-openalex-enrichment-mvp.onrender.com",
     "solucoes/wikidata-entity-graph.html": "https://lf-wikidata-entity-graph.onrender.com",
-    "solucoes/worldbank-risk-pricing.html": "https://lf-worldbank-risk-pricing.onrender.com",
 }
 
 
@@ -88,6 +87,10 @@ class Allowances(PublicArtifact):
             hosts = re.findall(r"https://[\w.*-]*(?:onrender\.com|formspree\.io)", policy[1]) if policy else []
             return hosts if hosts != ([API_HOSTS[name]] if name in API_HOSTS else []) else []
         self.report(check)
+
+    def test_console_only_on_pages_with_an_approved_api(self):
+        with_console = {name for name, markup in self.pages.items() if "new ApiSandbox(" in markup}
+        self.assertEqual(with_console, set(API_HOSTS))
 
     def test_company_registration_is_on_every_page(self):
         self.report(lambda name, markup: [] if "29.274.997/0001-50" in markup or name == "404.html" else ["CNPJ ausente"])

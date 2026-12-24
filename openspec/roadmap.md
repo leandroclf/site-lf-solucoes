@@ -9,7 +9,7 @@ Especificações vigentes em `openspec/specs/`; mudanças em `openspec/changes/`
 | Fase | Resultado | Entrada | Saída | Estado |
 |---|---|---|---|---|
 | 1. Base | Site publicado sem falhas e executável em Docker | Nenhuma | PR integrado e produção conferida | Concluída (PR #37, `0a97efd`) |
-| 2. Oferta verificável | Textos fiéis, contratação explicada, contato com contexto | Fase 1 | Critério abaixo | Em andamento |
+| 2. Oferta verificável | Textos fiéis, contratação explicada, contato com contexto | Fase 1 | Critério abaixo | Publicada (PR #39, `a4b0499`); a correção das demonstrações conclui a fase ao ser integrada e conferida em produção |
 | 3. Confiança | Identidade formal, faixas de valor e casos | Insumos do mantenedor | Três mudanças publicadas | Aguarda insumos |
 | 4. Captação | Contatos registrados, analytics confiável e CSP restrita | Fase 3 (política de privacidade) | Contato registrado de ponta a ponta | Aguarda decisões |
 | 5. Produtos | APIs que cumprem o que anunciavam; catálogo sincronizado | Decisão de investimento | Aceite de cada produto | Aguarda decisões |
@@ -23,7 +23,7 @@ Critério de conclusão: todas as tarefas com evidência em `tasks.md`, `npm run
 | Ordem | Mudança | Resultado | Como conferir |
 |---|---|---|---|
 | 1 | [`align-public-claims`](changes/align-public-claims/proposal.md) | O site afirma só o que existe | `scripts/test_public_claims.py` |
-| 2 | [`repair-api-demos`](changes/repair-api-demos/proposal.md) | Demonstração explica a espera; nenhum link privado | `test_api_sandbox.mjs` e `browser_check.mjs` |
+| 2 | [`repair-api-demos`](changes/repair-api-demos/proposal.md) | Demonstração que responde no navegador ou no terminal; nenhum link privado | `test_api_sandbox.mjs` e `browser_check.mjs` |
 | 3 | [`define-engagement-model`](changes/define-engagement-model/proposal.md) | `/como-contratar/` | `scripts/test_commercial_offer.py` |
 | 4 | [`guide-first-contact`](changes/guide-first-contact/proposal.md) | `/contato/` com briefing | `test_contact_brief.mjs` e `browser_check.mjs` |
 | 5 | [`prepare-sales-kit`](changes/prepare-sales-kit/proposal.md) | Qualificação, proposta e demonstração, fora do repositório público | Leitura do material em `.privado/` |
@@ -54,6 +54,9 @@ A ordem 1 vem antes porque as páginas novas levam o visitante às páginas corr
 | Decidir os PRs #24 (Escape no menu) e #25 (LF Academy) | Mantenedor | Têm branch própria; `script.js` segue sem alteração para não conflitar com o #24 |
 | Entrevistas de ICP e JTBD (`docs/issue-008-funil-cliente-jtbd.md`) | Mantenedor | Depende de clientes reais e orienta as fases 3 e 4 |
 | Definir entregáveis além dos já publicados | Mantenedor | `/como-contratar/` só reúne o que o site já anunciava |
+| Habilitar CORS nas APIs do World Bank e do OpenAlex | Mantenedor | Sem isso, a página do World Bank só traz exemplos de terminal |
+| Guardar cópia de `.privado/comercial/` | Mantenedor | O material interno existe só na máquina local |
+| Revisar os caminhos locais em `dashboards/data/autonomy-state.json` | Mantenedor | O repositório é público; o arquivo não vai para o site |
 | Contar conversas qualificadas por semana e definir a meta | Mantenedor | `/contato/`, `/ferramentas/` e o catálogo não carregam analytics; até a fase 4, a contagem é manual |
 
 ## Histórico: fase 1

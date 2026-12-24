@@ -32,7 +32,7 @@ class PublicationBoundary(unittest.TestCase):
                 with self.subTest(source=route, target=target):
                     path = urljoin(site.public_route(route), target)
                     self.assertTrue((self.root / path.lstrip("/")).is_file(), "módulo ausente em dist")
-        self.assertGreaterEqual(found, 3)
+        self.assertGreaterEqual(found, 2)
 
     def test_docker_context_carries_every_public_source(self):
         allowed = set((site.ROOT / ".dockerignore").read_text(encoding="utf-8").splitlines())

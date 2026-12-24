@@ -49,6 +49,9 @@ headless, com Node 22 ou superior:
 node scripts/browser_check.mjs http://127.0.0.1:8088
 ```
 
+Essa verificação bloqueia serviços externos. Depois de publicar uma mudança nas
+demonstrações, envie também cada endpoint dos consoles nas páginas publicadas.
+
 Para editar HTML e CSS sem Docker, use
 `python3 -m http.server 8080 --bind 127.0.0.1`. Esse servidor não reproduz as
 rotas da publicação.

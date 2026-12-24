@@ -26,3 +26,13 @@ O console SHALL descartar a resposta de um endpoint que deixou de ser o selecion
 - GIVEN uma requisição está em andamento
 - WHEN o visitante seleciona outro endpoint
 - THEN a requisição é cancelada e o botão de envio volta a funcionar
+
+### Requirement: Console só onde funciona
+
+Uma página SHALL oferecer o console apenas se a API aceitar chamadas vindas do site. Nos demais casos, SHALL trazer um exemplo de terminal com a resposta obtida.
+
+#### Scenario: API sem CORS
+
+- GIVEN a API não envia `Access-Control-Allow-Origin`
+- WHEN o visitante abre a página
+- THEN encontra o comando e a resposta, sem um console que sempre falha

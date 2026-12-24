@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://plausible.io; connect-src 'self' https://plausible.io https://lf-worldbank-risk-pricing.onrender.com; form-action 'self' https://wa.me" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://plausible.io; connect-src 'self' https://plausible.io; form-action 'self' https://wa.me" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>World Bank Risk Pricing | LF Soluções</title>
     <meta name="description" content="Consulte um indicador de risco do Banco Mundial por país e teste um ajuste de preço com a nota que você informar." />
@@ -197,9 +197,16 @@
       </section>
       <section class="section" id="demo">
         <div class="container">
-          <h2>Teste uma requisição à API</h2>
-          <p class="section-copy">A demonstração usa um serviço público que hiberna sem uso. A primeira resposta pode levar mais de um minuto. As notas dos exemplos são fictícias. Não envie dados reais de clientes.</p>
-          <div id="wb-sandbox"></div>
+          <h2>Teste a API pelo terminal</h2>
+          <p class="section-copy">Esta API ainda não aceita chamadas feitas pelo navegador. O serviço hiberna sem uso, e a primeira resposta pode levar mais de um minuto.</p>
+          <h3>Indicador de um país</h3>
+          <pre class="sb-pre" tabindex="0">curl "https://lf-worldbank-risk-pricing.onrender.com/v1/risk-score?country_code=BR"</pre>
+          <p class="section-copy">Em 24/12/2026, a resposta trouxe <code>risk_score</code> 30,76, com dado de 2025. Para <code>AR</code>, a API informou que não havia valor.</p>
+          <h3>Ajuste de preço com uma nota fictícia</h3>
+          <pre class="sb-pre" tabindex="0">curl -H "Content-Type: application/json" \
+  -d '{"countryCode":"BR","riskScore":62,"basePrice":1000,"currency":"USD"}' \
+  https://lf-worldbank-risk-pricing.onrender.com/v1/pricing/quote</pre>
+          <p class="section-copy">A nota 62 fica na faixa de 3%, e o preço de 1.000 passa a 1.030.</p>
         </div>
       </section>
       <section class="section section-alt" id="integracao">
@@ -252,42 +259,5 @@
     </footer>
 
     <script src="../script.js" defer></script>
-  
-    <script type="module">
-      import { ApiSandbox } from '../scripts/api-sandbox.js';
-      new ApiSandbox(document.getElementById('wb-sandbox'), {
-        baseUrl: 'https://lf-worldbank-risk-pricing.onrender.com',
-        endpoints: [
-          {
-            id: 'health', method: 'GET', label: 'Health Check', path: '/health',
-          },
-          {
-            id: 'sample', method: 'GET', label: 'Sample Payload', path: '/sample',
-          },
-          {
-            id: 'risk-score', method: 'GET', label: 'Risk Score', path: '/v1/risk-score',
-            params: [
-              { name: 'country_code', required: true, default: 'BR', placeholder: 'BR', description: 'Código ISO-2 do país' }
-            ]
-          },
-          {
-            id: 'risk-batch', method: 'POST', label: 'Batch Risk Scores', path: '/v1/risk-score/batch',
-            body: { country_codes: ['BR', 'US', 'DE', 'IN', 'NG'] }
-          },
-          {
-            id: 'pricing-quote', method: 'POST', label: 'Pricing Quote', path: '/v1/pricing/quote',
-            body: { countryCode: 'BR', riskScore: 62, basePrice: 1000, currency: 'USD' }
-          },
-          {
-            id: 'pricing-bands', method: 'POST', label: 'Pricing Bands', path: '/v1/pricing/bands',
-            body: { entries: [
-              { countryCode: 'BR', riskScore: 62, basePrice: 1000 },
-              { countryCode: 'US', riskScore: 22, basePrice: 1000 },
-              { countryCode: 'NG', riskScore: 78, basePrice: 1000 }
-            ]}
-          }
-        ]
-      });
-    </script>
   </body>
 </html>
