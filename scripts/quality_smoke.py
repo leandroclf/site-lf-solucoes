@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HTML_FILES = sorted(
     list(ROOT.glob("*.html"))
     + list(ROOT.glob("sobre/*.html"))
+    + list(ROOT.glob("ferramentas/*.html"))
     + list(ROOT.glob("solucoes/*.html"))
     + list(ROOT.glob("produtos/*.html"))
     + list(ROOT.glob("dashboards/*.html"))

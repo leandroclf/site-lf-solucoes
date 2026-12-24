@@ -23,7 +23,7 @@ catalog_spec.loader.exec_module(catalog)
 FOCUSABLE = ' tabindex="-1"'
 
 NODE = shutil.which('node')
-PAGE_DIRS = (ROOT, ROOT / 'solucoes', ROOT / 'produtos', ROOT / 'dashboards', ROOT / 'sobre')
+PAGE_DIRS = (ROOT, ROOT / 'solucoes', ROOT / 'produtos', ROOT / 'dashboards', ROOT / 'sobre', ROOT / 'ferramentas')
 
 # Minimal DOM stub: enough for script.js bootstrap and the dashboard anchor handler.
 HARNESS = r"""

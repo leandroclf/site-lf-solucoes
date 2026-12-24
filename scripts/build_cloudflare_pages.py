@@ -12,9 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "dist"
 TOP_LEVEL = ("index.html", "404.html", "styles.css", "brand-system.css",
              "contrast-fix.css", "site-editorial.css", "script.js", "robots.txt")
-STATIC_DIRS = ("assets", "produtos", "solucoes", "dashboards", "sobre")
+STATIC_DIRS = ("assets", "produtos", "solucoes", "dashboards", "sobre", "ferramentas")
 # Browser modules imported by public pages. The rest of scripts/ is internal.
-PUBLIC_SCRIPTS = ("scripts/api-sandbox.js",)
+PUBLIC_SCRIPTS = ("scripts/api-sandbox.js", "scripts/diagnostic.js", "scripts/roi-simulator.js")
 SECURITY_HEADERS = {
     "Content-Security-Policy": "frame-ancestors 'self'",
     "Permissions-Policy": "camera=(), geolocation=(), microphone=(), payment=()",

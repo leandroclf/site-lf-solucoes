@@ -1,99 +1,74 @@
-const FORM = document.getElementById("roi-form");
-const RESULT = document.getElementById("roi-result");
-const RANGES = document.getElementById("roi-ranges");
-const PAYBACK = document.getElementById("roi-payback");
-const RESET_BTN = document.getElementById("roi-reset");
-const STORAGE_KEY = "lf_roi_simulator_state_v1";
+const LIMITS = {
+  horas: { min: 0.1, max: 100_000 },
+  custoHora: { min: 0.01, max: 100_000 },
+  reducao: { min: 0, max: 100 },
+  investimento: { min: 0, max: 1_000_000_000, optional: true },
+};
 
-if (!FORM || !RESULT || !RANGES || !PAYBACK || !RESET_BTN) {
-  throw new Error("Modulo de ROI nao encontrou elementos obrigatorios no DOM.");
-}
-
-function track(eventName, payload = {}) {
-  if (typeof window.LFSiteTrack === "function") {
-    window.LFSiteTrack(eventName, payload);
+export function parseEffort(raw) {
+  const values = {};
+  const invalid = [];
+  for (const [name, { min, max, optional }] of Object.entries(LIMITS)) {
+    const text = String(raw[name] ?? "").trim();
+    const value = text === "" ? (optional ? 0 : NaN) : Number(text);
+    if (value >= min && value <= max) values[name] = value;
+    else invalid.push(name);
   }
+  return { values, invalid };
 }
 
-function parseNumber(name) {
-  const value = Number(FORM.elements.namedItem(name).value);
-  return Number.isFinite(value) ? value : 0;
-}
-
-function currency(value) {
-  return new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-    maximumFractionDigits: 0,
-  }).format(Math.max(0, value));
-}
-
-function computeROI(input) {
-  const conversaoAtual = input.conversao / 100;
-  const vendasAtuais = input.leads * conversaoAtual;
-  const receitaAtual = vendasAtuais * input.ticket;
-  const custoRetrabalho = input.retrabalho * input.custoHora;
-
-  const conservative = receitaAtual * 0.08 + custoRetrabalho * 0.25;
-  const probable = receitaAtual * 0.14 + custoRetrabalho * 0.4;
-  const aggressive = receitaAtual * 0.21 + custoRetrabalho * 0.55;
-
+export function computeEffort({ horas, custoHora, reducao, investimento }) {
+  const custoMensal = horas * custoHora;
+  const economiaMensal = (custoMensal * reducao) / 100;
   return {
-    conservative,
-    probable,
-    aggressive,
+    custoMensal,
+    economiaMensal,
+    horasLiberadas: (horas * reducao) / 100,
+    mesesRetorno: economiaMensal > 0 && investimento > 0 ? investimento / economiaMensal : null,
   };
 }
 
-function renderResult(output) {
-  RESULT.hidden = false;
-  RANGES.innerHTML = "";
+const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+const decimal = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
 
-  const lines = [
-    ["Conservador", output.conservative],
-    ["Provavel", output.probable],
-    ["Agressivo", output.aggressive],
-  ];
+function start(form) {
+  const result = document.getElementById("roi-result");
+  const error = document.getElementById("roi-error");
+  result.tabIndex = -1;
 
-  lines.forEach(([label, value]) => {
-    const li = document.createElement("li");
-    const strong = document.createElement("strong");
-    strong.textContent = `${label}:`;
-    li.append(strong, ` ${currency(value)} / mes`);
-    RANGES.appendChild(li);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const { values, invalid } = parseEffort(Object.fromEntries(new FormData(form)));
+    for (const input of form.querySelectorAll("input")) {
+      input.setAttribute("aria-invalid", String(invalid.includes(input.name)));
+    }
+    error.hidden = invalid.length === 0;
+    if (invalid.length) {
+      result.hidden = true;
+      const field = form.elements.namedItem(invalid[0]);
+      error.textContent = `Confira o campo "${field.labels[0].textContent}".`;
+      field.focus();
+      return;
+    }
+
+    const output = computeEffort(values);
+    document.getElementById("roi-current").textContent = currency.format(output.custoMensal);
+    document.getElementById("roi-saving").textContent =
+      `${currency.format(output.economiaMensal)} e ${decimal.format(output.horasLiberadas)} h por mês`;
+    document.getElementById("roi-payback").textContent =
+      output.mesesRetorno === null
+        ? "Informe uma redução e um investimento maiores que zero para calcular."
+        : `${decimal.format(output.mesesRetorno)} meses`;
+    result.hidden = false;
+    result.focus();
   });
 
-  const monthlyReference = Math.max(output.probable, 1);
-  const setupEstimate = 15000;
-  const payback = setupEstimate / monthlyReference;
-  PAYBACK.textContent = `Payback estimado com cenario provavel: ${payback.toFixed(1)} meses (referencia de setup ${currency(setupEstimate)}).`;
+  form.addEventListener("reset", () => {
+    result.hidden = true;
+    error.hidden = true;
+    for (const input of form.querySelectorAll("input")) input.removeAttribute("aria-invalid");
+  });
 }
 
-FORM.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  const input = {
-    leads: parseNumber("leads"),
-    conversao: parseNumber("conversao"),
-    ticket: parseNumber("ticket"),
-    retrabalho: parseNumber("retrabalho"),
-    custoHora: parseNumber("custoHora"),
-  };
-
-  const output = computeROI(input);
-  renderResult(output);
-  track("roi_calculated", {
-    leads: input.leads,
-    conversao: input.conversao,
-  });
-});
-
-RESET_BTN.addEventListener("click", () => {
-  FORM.reset();
-  RESULT.hidden = true;
-  localStorage.removeItem(STORAGE_KEY);
-  track("roi_reset");
-});
-
-// Dados comerciais do simulador não são persistidos no navegador.
-localStorage.removeItem(STORAGE_KEY);
+const form = globalThis.document?.getElementById("roi-form");
+if (form) start(form);

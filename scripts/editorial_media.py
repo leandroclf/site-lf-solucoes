@@ -80,6 +80,7 @@ def artwork(key, story):
 NON_CATALOG = {
     "inicio": ROOT / "index.html", "solucoes": ROOT / "solucoes/index.html",
     "nossa-equipe": ROOT / "sobre/nossa-equipe.html", "dashboards": ROOT / "dashboards/index.html",
+    "ferramentas": ROOT / "ferramentas/index.html",
     **{p.stem: p for p in (ROOT / "solucoes").glob("*.html") if p.stem != "index"},
 }
 
