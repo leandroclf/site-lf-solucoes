@@ -56,7 +56,7 @@ O deploy SHALL recusar árvore com alterações e identificar imagem e resposta 
 
 ### Requirement: Retorno à versão anterior
 
-O operador SHALL conseguir voltar a uma imagem já construída sem novo build. Falha na verificação SHALL restaurar a versão que estava em execução.
+O operador SHALL conseguir voltar a uma imagem já construída sem novo build. Falha na verificação SHALL restaurar a última versão verificada ou, se não houver, parar o site.
 
 #### Scenario: Rollback
 
@@ -64,3 +64,9 @@ O operador SHALL conseguir voltar a uma imagem já construída sem novo build. F
 - WHEN `rollback <sha>` é executado
 - THEN `/healthz` informa o SHA solicitado
 - AND a verificação completa passa
+
+#### Scenario: Primeira versão reprovada
+
+- GIVEN nenhuma versão foi verificada
+- WHEN o deploy não passa na verificação
+- THEN o contêiner é removido e o comando termina com erro

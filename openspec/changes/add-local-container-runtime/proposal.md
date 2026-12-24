@@ -6,7 +6,7 @@
 
 ## Status
 
-Em implementação. O pedido de 2026-12-24 autorizou planejar e implementar neste ciclo, com deploy em Docker local.
+Implementada e verificada em Docker local; integração e publicação pendentes. O pedido de 2026-12-24 autorizou planejar e implementar neste ciclo, com deploy em Docker local.
 
 ## Problem
 

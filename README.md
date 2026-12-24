@@ -26,7 +26,7 @@ npm run docker:deploy
 O comando exige uma árvore sem alterações pendentes. Ele constrói a imagem do
 commit atual, sobe o contêiner e compara cada rota com o build desse commit. O
 site fica em `http://127.0.0.1:8088/`; use `SITE_PORT` para trocar a porta. Se a
-verificação falhar, a versão anterior volta a ser executada.
+verificação falhar, a última versão aprovada volta; sem ela, o site é parado.
 
 | Comando | Uso |
 |---|---|
@@ -35,8 +35,8 @@ verificação falhar, a versão anterior volta a ser executada.
 | `python3 scripts/local_runtime.py rollback <sha>` | Volta a uma imagem já construída |
 | `python3 scripts/local_runtime.py down` | Remove o contêiner e a rede; as imagens ficam |
 
-O contêiner reinicia com o Docker até o `down`. Se `SITE_PORT` foi usada no
-deploy, informe o mesmo valor nos demais comandos.
+O contêiner reinicia com o Docker até o `down`. Depois de um deploy com
+`SITE_PORT`, os demais comandos usam a porta em execução.
 
 Para conferir teclado, celular, console de API e ferramentas em um Chrome
 headless, com Node 22 ou superior:
