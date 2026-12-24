@@ -2,6 +2,16 @@
  * API Sandbox — componente reutilizável para testar endpoints REST no browser.
  * Uso: new ApiSandbox(containerEl, config)
  */
+export async function readResponseText(response) {
+  // O corpo só pode ser lido uma vez; gateways podem responder HTML em caso de erro.
+  const text = await response.text();
+  try {
+    return JSON.stringify(JSON.parse(text), null, 2);
+  } catch {
+    return text;
+  }
+}
+
 export class ApiSandbox {
   constructor(container, { baseUrl, endpoints }) {
     this.container = container;
@@ -16,7 +26,7 @@ export class ApiSandbox {
       <div class="sandbox">
         <div class="sandbox-sidebar">
           <p class="sandbox-label">Endpoints</p>
-          <nav class="sandbox-nav" id="sb-nav"></nav>
+          <div class="sandbox-nav" id="sb-nav" role="group" aria-label="Endpoints disponíveis"></div>
         </div>
         <div class="sandbox-main">
           <div class="sandbox-request-bar">
@@ -25,22 +35,22 @@ export class ApiSandbox {
             <button class="btn btn-primary sb-send" id="sb-send">Enviar</button>
           </div>
           <div class="sandbox-body" id="sb-body-wrap" hidden>
-            <p class="sandbox-label">Request Body (JSON)</p>
+            <label class="sandbox-label" for="sb-body">Corpo da requisição (JSON)</label>
             <textarea class="sb-textarea" id="sb-body" rows="6" spellcheck="false"></textarea>
           </div>
           <div class="sandbox-params" id="sb-params-wrap" hidden>
-            <p class="sandbox-label">Query Params</p>
+            <p class="sandbox-label">Parâmetros da consulta</p>
             <div id="sb-params"></div>
           </div>
           <div class="sandbox-response" id="sb-response" hidden>
-            <div class="sandbox-response-header">
+            <div class="sandbox-response-header" role="status">
               <p class="sandbox-label">Resposta</p>
               <span class="sb-status" id="sb-status"></span>
               <span class="sb-time" id="sb-time"></span>
             </div>
             <pre class="sb-pre" id="sb-output"></pre>
           </div>
-          <div class="sandbox-error" id="sb-error" hidden>
+          <div class="sandbox-error" id="sb-error" role="alert" hidden>
             <p class="sandbox-label" style="color:var(--warning)">Erro</p>
             <pre class="sb-pre" id="sb-error-msg"></pre>
           </div>
@@ -56,6 +66,7 @@ export class ApiSandbox {
     const nav = document.getElementById('sb-nav');
     this.endpoints.forEach(ep => {
       const btn = document.createElement('button');
+      btn.type = 'button';
       btn.className = 'sb-nav-btn';
       btn.dataset.id = ep.id;
       const badge = document.createElement('span');
@@ -74,7 +85,11 @@ export class ApiSandbox {
     this.selected = ep;
 
     // Highlight nav
-    document.querySelectorAll('.sb-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.id === ep.id));
+    document.querySelectorAll('.sb-nav-btn').forEach(b => {
+      const active = b.dataset.id === ep.id;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
 
     // Method + URL
     document.getElementById('sb-method').textContent = ep.method;
@@ -106,6 +121,8 @@ export class ApiSandbox {
         label.textContent = `${p.name || ''}${p.required ? ' *' : ''}`;
         const input = document.createElement('input');
         input.className = 'sb-param-input';
+        input.id = `sb-param-${p.name || ''}`;
+        label.htmlFor = input.id;
         input.dataset.param = p.name || '';
         input.type = ['text', 'number', 'email', 'url'].includes(p.type) ? p.type : 'text';
         input.value = p.default ?? '';
@@ -159,9 +176,7 @@ export class ApiSandbox {
     try {
       const res = await fetch(url, opts);
       const ms = Math.round(performance.now() - t0);
-      let text;
-      try { text = JSON.stringify(await res.json(), null, 2); }
-      catch { text = await res.text(); }
+      const text = await readResponseText(res);
 
       document.getElementById('sb-status').textContent = res.status;
       document.getElementById('sb-status').className = `sb-status ${res.ok ? 'sb-status-ok' : 'sb-status-err'}`;
