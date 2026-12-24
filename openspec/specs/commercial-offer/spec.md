@@ -40,7 +40,7 @@ A regra vale para todas as páginas, o JSON-LD e o material em `divulgacao/`.
 
 ### Requirement: Material de venda coerente
 
-O modelo de proposta SHALL usar as mesmas etapas da página e marcar entre colchetes o que falta decidir.
+O modelo de proposta SHALL usar as mesmas etapas da página e marcar entre colchetes o que falta decidir. Roteiros e modelos SHALL NOT entrar neste repositório, que é público.
 
 #### Scenario: Proposta em branco
 

@@ -5,4 +5,4 @@
 - [x] 2. Geração de `_headers`
   - Evidência: `SECURITY_HEADERS` no build.
 - [x] 3. Conferência dos cabeçalhos no contêiner
-  - Evidência: `local_runtime.py verify` confere os cabeçalhos em páginas e respostas 404. A aplicação no Cloudflare só pode ser conferida após a publicação.
+  - Evidência: `local_runtime.py verify` confere os cabeçalhos em páginas e respostas 404. Em produção, `/ferramentas/` respondeu com os cinco cabeçalhos após o PR #37.

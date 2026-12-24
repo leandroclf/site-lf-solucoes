@@ -3,3 +3,6 @@ __pycache__/
 .lighthouseci/
 node_modules/
 .DS_Store
+
+# Material interno: este repositório é público.
+.privado/

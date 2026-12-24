@@ -26,11 +26,11 @@ Critério de conclusão: todas as tarefas com evidência em `tasks.md`, `npm run
 | 2 | [`repair-api-demos`](changes/repair-api-demos/proposal.md) | Demonstração explica a espera; nenhum link privado | `test_api_sandbox.mjs` e `browser_check.mjs` |
 | 3 | [`define-engagement-model`](changes/define-engagement-model/proposal.md) | `/como-contratar/` | `scripts/test_commercial_offer.py` |
 | 4 | [`guide-first-contact`](changes/guide-first-contact/proposal.md) | `/contato/` com briefing | `test_contact_brief.mjs` e `browser_check.mjs` |
-| 5 | [`prepare-sales-kit`](changes/prepare-sales-kit/proposal.md) | Qualificação, proposta e demonstração | `scripts/test_commercial_offer.py` |
+| 5 | [`prepare-sales-kit`](changes/prepare-sales-kit/proposal.md) | Qualificação, proposta e demonstração, fora do repositório público | Leitura do material em `.privado/` |
 | 6 | [`harden-restore-path`](changes/harden-restore-path/proposal.md) | Pendências da revisão anterior | `test_local_runtime.py` e `test_decision_tools.mjs` |
 | 7 | [`trim-page-allowances`](changes/trim-page-allowances/proposal.md) | Permissões mínimas e CNPJ em todas as páginas | `test_public_claims.py` e `browser_check.mjs` |
 
-As sete mudanças vão em um PR, com commits separados: cada merge publica em produção, e as páginas novas dependem dos textos corrigidos.
+As sete mudanças vão em um PR, com commits por área: cada merge publica em produção, e as páginas novas dependem dos textos corrigidos.
 
 A ordem 1 vem antes porque as páginas novas levam o visitante às páginas corrigidas.
 

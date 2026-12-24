@@ -6,7 +6,7 @@
 
 ## Status
 
-Em implementação. O pedido de 2026-12-24 autorizou planejar, implementar, integrar e publicar este ciclo.
+Implementada na branch `feat/oferta-comercial`; aguarda revisão independente e integração. O pedido de 2026-12-24 autorizou planejar, implementar, integrar e publicar este ciclo.
 
 ## Problem
 
