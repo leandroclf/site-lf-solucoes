@@ -1,0 +1,5 @@
+dist/
+__pycache__/
+.lighthouseci/
+node_modules/
+.DS_Store

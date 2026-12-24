@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Diagnóstico e calculadora de esforço | LF Soluções</title>
+  <link rel="canonical" href="https://lfsolucoes.etc.br/ferramentas/">
+  <meta name="description" content="Identifique por onde começar uma automação e calcule o custo mensal do trabalho manual com os seus próprios números.">
+  <meta property="og:image" content="https://lfsolucoes.etc.br/assets/logo-lf-oficial.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lfsolucoes.etc.br/assets/logo-lf-oficial.jpg">
+  <link rel="icon" href="../assets/lf-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../brand-system.css">
+  <link rel="stylesheet" href="../contrast-fix.css">
+  <link rel="stylesheet" href="../site-editorial.css">
+</head>
+<body class="editorial-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="header"><div class="container nav">
+    <a href="../index.html#inicio" class="brand"><img src="../assets/lf-logo-horizontal.svg" class="brand-lockup" alt="LF Soluções"></a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-menu">☰</button>
+    <nav id="main-menu" class="menu" aria-label="Menu principal"><a href="../index.html#servicos">Capacidades</a><a href="../solucoes/">Soluções</a><a href="../produtos/">Produtos</a><a href="../index.html#mini-cases">Como atuamos</a><a href="../index.html#sobre">Empresa</a><a href="../index.html#faq">FAQ</a><a href="../dashboards/">Dashboards</a><a href="../index.html#contato" class="btn btn-outline">Conversar</a></nav>
+  </div></header>
+  <main id="conteudo" tabindex="-1">
+    <section class="hero"><div class="container">
+      <p class="eyebrow">Ferramentas</p>
+      <h1>Descubra por onde começar</h1>
+      <p class="hero-copy">Responda a cinco perguntas ou calcule quanto custa uma tarefa manual. As contas são feitas no seu navegador e as respostas não são salvas.</p>
+      <div class="hero-cta"><a class="btn btn-primary" href="#diagnostico">Fazer o diagnóstico</a><a class="btn btn-ghost" href="#calculadora">Calcular o esforço</a></div>
+      <noscript><p class="hero-copy">Estas ferramentas precisam de JavaScript. Se preferir, <a href="../index.html#contato">fale com a equipe</a>.</p></noscript>
+    </div></section>
+<!-- media:begin -->
+<section class="media-story" id="exemplo-visual" aria-labelledby="titulo-exemplo-visual">
+  <div class="media-wrap">
+    <div class="media-intro"><p class="field-label">Exemplo ilustrativo</p><h2 id="titulo-exemplo-visual">Do problema à primeira conversa</h2></div>
+    <div class="media-layout">
+      <figure><img src="../assets/media/ferramentas.svg" width="960" height="540" loading="lazy" decoding="async" alt="Diagrama das três etapas: responder, calcular, priorizar."></figure>
+      <div class="media-chapters" aria-label="Explore as etapas"><details name="capitulos-ferramentas"><summary><span class="media-number" aria-hidden="true">01</span> Responder</summary><p>Conte como a rotina funciona hoje e qual resultado a equipe procura.</p></details><details name="capitulos-ferramentas"><summary><span class="media-number" aria-hidden="true">02</span> Calcular</summary><p>Use as horas e os custos da sua operação para dimensionar o esforço.</p></details><details name="capitulos-ferramentas"><summary><span class="media-number" aria-hidden="true">03</span> Priorizar</summary><p>Leve as respostas para a conversa e escolha o primeiro fluxo.</p></details></div>
+    </div>
+  </div>
+</section>
+<!-- media:end -->
+    <section class="section" id="diagnostico"><div class="container interactive-grid">
+      <div>
+        <h2>Diagnóstico rápido</h2>
+        <p>As recomendações seguem regras fixas para cada resposta. Elas ajudam a preparar a conversa, mas não substituem a análise do processo.</p>
+      </div>
+      <div>
+        <form id="diagnostic-form" class="form-grid" aria-label="Diagnóstico rápido">
+            <div class="form-field">
+              <label for="diag-setor">Setor</label>
+              <select id="diag-setor" name="setor" required>
+                <option value="">Selecione</option>
+                <option value="servicos">Serviços</option>
+                <option value="varejo">Varejo</option>
+                <option value="saude">Saúde</option>
+                <option value="educacao">Educação</option>
+                <option value="industria">Indústria</option>
+                <option value="outro">Outro</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="diag-objetivo">Objetivo</label>
+              <select id="diag-objetivo" name="objetivo" required>
+                <option value="">Selecione</option>
+                <option value="reduzir-custos">Reduzir custo operacional</option>
+                <option value="acelerar-vendas">Acelerar vendas</option>
+                <option value="melhorar-atendimento">Melhorar atendimento</option>
+                <option value="governanca-dados">Organizar os dados</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="diag-canal">Canal principal</label>
+              <select id="diag-canal" name="canal" required>
+                <option value="">Selecione</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="email">E-mail</option>
+                <option value="telefone">Telefone</option>
+                <option value="crm">CRM ou formulário</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="diag-maturidade">Automação atual</label>
+              <select id="diag-maturidade" name="maturidade" required>
+                <option value="">Selecione</option>
+                <option value="baixa">Processos manuais</option>
+                <option value="media">Automação parcial</option>
+                <option value="alta">Fluxos integrados</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="diag-dados">Confiança nos dados</label>
+              <select id="diag-dados" name="dados" required>
+                <option value="">Selecione</option>
+                <option value="baixa">Baixa</option>
+                <option value="media">Média</option>
+                <option value="alta">Alta</option>
+              </select>
+            </div>
+            <div class="field-actions"><button class="btn btn-primary" type="submit">Ver recomendações</button><button class="btn btn-secondary" type="reset">Limpar</button></div>
+        </form>
+        <div id="diagnostic-result" class="result-panel" role="region" aria-labelledby="diagnostic-title" hidden>
+          <h3 id="diagnostic-title">Por onde começar</h3>
+          <div class="chip-row" id="diagnostic-tags"></div>
+          <strong>Pontos de atenção</strong>
+          <ul id="diagnostic-gaps"></ul>
+          <strong>Próximos passos</strong>
+          <ul id="diagnostic-actions"></ul>
+          <p class="result-meta">Ao abrir o WhatsApp, a mensagem já leva as respostas acima. Você pode editá-la antes de enviar.</p>
+          <p><a id="diagnostic-whatsapp" class="btn btn-primary" href="https://wa.me/5561992491132" target="_blank" rel="noopener noreferrer">Conversar sobre o resultado</a></p>
+        </div>
+      </div>
+    </div></section>
+    <section class="section section-alt" id="calculadora"><div class="container interactive-grid">
+      <div>
+        <h2>Calculadora de esforço manual</h2>
+        <p>Use os números da sua operação. A redução esperada é uma hipótese sua, não uma promessa de resultado.</p>
+      </div>
+      <div>
+        <form id="roi-form" class="form-grid" aria-label="Calculadora de esforço manual" novalidate>
+            <div class="form-field">
+              <label for="roi-horas">Horas gastas por mês</label>
+              <input id="roi-horas" name="horas" type="number" inputmode="decimal" step="any" min="0.1" required>
+            </div>
+            <div class="form-field">
+              <label for="roi-custo-hora">Custo por hora (R$)</label>
+              <input id="roi-custo-hora" name="custoHora" type="number" inputmode="decimal" step="any" min="0.01" required>
+            </div>
+            <div class="form-field">
+              <label for="roi-reducao">Redução esperada (%)</label>
+              <input id="roi-reducao" name="reducao" type="number" inputmode="decimal" step="any" min="0" max="100" required>
+            </div>
+            <div class="form-field">
+              <label for="roi-investimento">Investimento previsto (R$, opcional)</label>
+              <input id="roi-investimento" name="investimento" type="number" inputmode="decimal" step="any" min="0">
+            </div>
+            <p id="roi-error" class="form-error" role="alert" hidden></p>
+            <div class="field-actions"><button class="btn btn-primary" type="submit">Calcular</button><button class="btn btn-secondary" type="reset">Limpar</button></div>
+        </form>
+        <div id="roi-result" class="result-panel" role="region" aria-labelledby="roi-title" hidden>
+          <h3 id="roi-title">Resultado do cálculo</h3>
+          <dl class="result-list">
+            <div><dt>Custo mensal atual</dt><dd id="roi-current"></dd></div>
+            <div><dt>Economia com a sua hipótese</dt><dd id="roi-saving"></dd></div>
+            <div><dt>Prazo de retorno do investimento</dt><dd id="roi-payback"></dd></div>
+          </dl>
+          <p class="result-meta">Custo = horas × custo por hora. Prazo = investimento ÷ economia mensal. Manutenção e impostos não entram na conta.</p>
+        </div>
+      </div>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="container"><strong>LF Soluções</strong><span> · Tecnologia que gera valor.</span></div></footer>
+  <script src="../script.js" defer></script>
+  <script type="module" src="../scripts/diagnostic.js"></script>
+  <script type="module" src="../scripts/roi-simulator.js"></script>
+</body>
+</html>

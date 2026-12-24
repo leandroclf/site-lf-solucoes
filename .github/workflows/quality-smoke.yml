@@ -25,27 +25,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate structure
-        run: python3 scripts/validate_site_structure.py
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
 
-      - name: Build Cloudflare Pages public artifact
+      - name: Run all gates
+        run: python3 scripts/check.py
+
+      - name: Confirm the public artifact boundary
         run: |
-          python3 scripts/verify_public_catalog.py --local
-          python3 scripts/build_cloudflare_pages.py
           test -f dist/index.html
           test -f dist/produtos/index.html
           test ! -e dist/data
           test ! -e dist/.github
           test ! -e dist/serverless
-
-      - name: Quality smoke (SEO/A11y basic)
-        run: python3 scripts/quality_smoke.py
-
-      - name: Security smoke (DOM sinks and serverless inputs)
-        run: python3 scripts/security_smoke.py
-
-      - name: Python regression tests
-        run: python3 -m unittest discover -s scripts -p 'test_*.py'
-
-      - name: Budget check
-        run: python3 scripts/budget_check.py

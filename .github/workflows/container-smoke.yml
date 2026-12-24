@@ -1,0 +1,43 @@
+name: Container Smoke
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: container-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  container-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Build, start and verify the container
+        run: python3 scripts/local_runtime.py deploy
+
+      - name: Check the running site in a browser
+        env:
+          CHROME_FLAGS: --no-sandbox
+        run: node scripts/browser_check.mjs
+
+      - name: Remove the container
+        if: always()
+        run: python3 scripts/local_runtime.py down

@@ -33,8 +33,8 @@ def main() -> int:
 
     forbidden = {
         "scripts/api-sandbox.js": ("btn.innerHTML", "paramsEl.innerHTML"),
-        "scripts/diagnostic.js": ("header.innerHTML",),
-        "scripts/roi-simulator.js": ("li.innerHTML",),
+        "scripts/diagnostic.js": (".innerHTML",),
+        "scripts/roi-simulator.js": (".innerHTML",),
     }
     for relative, patterns in forbidden.items():
         content = read(relative)

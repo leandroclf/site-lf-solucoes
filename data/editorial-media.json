@@ -395,5 +395,22 @@
       ]
     ],
     "video": "planejamento"
+  },
+  "ferramentas": {
+    "title": "Do problema à primeira conversa",
+    "steps": [
+      [
+        "Responder",
+        "Conte como a rotina funciona hoje e qual resultado a equipe procura."
+      ],
+      [
+        "Calcular",
+        "Use as horas e os custos da sua operação para dimensionar o esforço."
+      ],
+      [
+        "Priorizar",
+        "Leve as respostas para a conversa e escolha o primeiro fluxo."
+      ]
+    ]
   }
 }

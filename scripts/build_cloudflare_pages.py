@@ -12,7 +12,16 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "dist"
 TOP_LEVEL = ("index.html", "404.html", "styles.css", "brand-system.css",
              "contrast-fix.css", "site-editorial.css", "script.js", "robots.txt")
-STATIC_DIRS = ("assets", "produtos", "solucoes", "dashboards", "sobre")
+STATIC_DIRS = ("assets", "produtos", "solucoes", "dashboards", "sobre", "ferramentas")
+# Browser modules imported by public pages. The rest of scripts/ is internal.
+PUBLIC_SCRIPTS = ("scripts/api-sandbox.js", "scripts/diagnostic.js", "scripts/roi-simulator.js")
+SECURITY_HEADERS = {
+    "Content-Security-Policy": "frame-ancestors 'self'",
+    "Permissions-Policy": "camera=(), geolocation=(), microphone=(), payment=()",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+}
 PUBLIC_DASHBOARD = {"index.html", "styles.css", "styles-base.css"}
 ORIGIN = "https://lfsolucoes.etc.br"
 ALLOWED = {".html", ".css", ".js", ".svg", ".png", ".jpg", ".jpeg",
@@ -109,11 +118,13 @@ def build():
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
     OUTPUT.mkdir()
-    for name in TOP_LEVEL:
+    for name in (*TOP_LEVEL, *PUBLIC_SCRIPTS):
         source = ROOT / name
         if not source.is_file() or source.is_symlink():
             raise ValueError(f"required file missing or linked: {name}")
-        shutil.copy2(source, OUTPUT / name)
+        target = OUTPUT / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
     for dirname in STATIC_DIRS:
         directory = ROOT / dirname
         if not directory.is_dir() or directory.is_symlink():
@@ -136,6 +147,10 @@ def build():
     if not catalog.is_file():
         raise ValueError("catalog was not included in public output")
     publish_routes()
+    (OUTPUT / "_headers").write_text(
+        "/*\n" + "".join(f"  {name}: {value}\n" for name, value in SECURITY_HEADERS.items()),
+        encoding="utf-8",
+    )
     print("Static public site ready:", OUTPUT)
 
 if __name__ == "__main__":

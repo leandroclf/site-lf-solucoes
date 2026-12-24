@@ -15,6 +15,7 @@ FILES = [
     ROOT / "index.html",
     ROOT / "dashboards" / "index.html",
     ROOT / "sobre" / "nossa-equipe.html",
+    ROOT / "ferramentas" / "index.html",
     *sorted((ROOT / "solucoes").glob("*.html")),
 ]
 
