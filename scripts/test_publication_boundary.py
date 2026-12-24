@@ -34,6 +34,12 @@ class PublicationBoundary(unittest.TestCase):
                     self.assertTrue((self.root / path.lstrip("/")).is_file(), "módulo ausente em dist")
         self.assertGreaterEqual(found, 3)
 
+    def test_every_page_declares_its_icon(self):
+        for page in self.root.rglob("*.html"):
+            with self.subTest(page=page.relative_to(self.root).as_posix()):
+                markup = page.read_text(encoding="utf-8")
+                self.assertIsNotNone(re.search(r'<link rel="icon"[^>]* href="[^"]*/assets/[^"]+[.]svg"', markup), "página sem ícone")
+
     def test_only_allowlisted_scripts_are_published(self):
         published = {p.relative_to(self.root).as_posix() for p in (self.root / "scripts").rglob("*") if p.is_file()}
         self.assertEqual(published, set(site.PUBLIC_SCRIPTS))

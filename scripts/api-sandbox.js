@@ -51,7 +51,7 @@ export class ApiSandbox {
             <pre class="sb-pre" id="sb-output"></pre>
           </div>
           <div class="sandbox-error" id="sb-error" role="alert" hidden>
-            <p class="sandbox-label" style="color:var(--warning)">Erro</p>
+            <p class="sandbox-label">Erro</p>
             <pre class="sb-pre" id="sb-error-msg"></pre>
           </div>
         </div>

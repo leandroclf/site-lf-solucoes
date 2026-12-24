@@ -197,6 +197,7 @@
 
 .editorial-page .interactive-grid { gap: clamp(1rem, 5vw, 5rem); align-items: start; }
 .editorial-page .interactive-grid > * { min-width: 0; }
+.editorial-page .interactive-grid h2 + p { color: var(--field-muted); }
 .editorial-page .result-panel { border-radius: 4px; }
 .editorial-page .result-panel h3 { margin: 0; color: var(--field-ink); }
 .result-list { margin: 0; }

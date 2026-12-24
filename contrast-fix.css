@@ -183,3 +183,10 @@
 .section:not(.cta) h4,
 .section:not(.cta) strong { color: var(--brand-navy); }
 .section:not(.cta) li { color: var(--brand-muted); }
+
+/* API console labels on light surfaces. */
+.sb-badge-get, .sb-method-get, .sb-status-ok { background: #E3F5EC !important; color: #0B5B3B !important; }
+.sb-badge-post, .sb-method-post { background: #ECE8FB !important; color: #4A3796 !important; }
+.sb-badge-put { background: #FBF0D9 !important; color: #744A00 !important; }
+.sb-badge-delete, .sb-status-err { background: #FBE6E4 !important; color: #8F2018 !important; }
+.sandbox-error .sandbox-label { color: #8F2018 !important; }
