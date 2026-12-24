@@ -14,7 +14,8 @@ class NginxConfig(unittest.TestCase):
 
     def test_redirects_match_the_original_request_path_only(self):
         self.assertIn("map $request_uri $alias_target {", self.config)
-        rules = dict(re.findall(r'^\s+"~([^"]+)" "([^"]+)";$', self.config, flags=re.M))
+        block = self.config.split("map $request_uri $alias_target {")[1].split("}")[0]
+        rules = dict(re.findall(r'^\s+"~([^"]+)" "([^"]+)";$', block, flags=re.M))
         self.assertEqual(len(rules), 3)
         pattern = next(rule for rule, target in rules.items() if target == "/produtos/ai-docs")
         self.assertRegex("/produtos/ai-docs.html", pattern)
@@ -23,6 +24,15 @@ class NginxConfig(unittest.TestCase):
         self.assertNotRegex("/produtos/ai-docs.html/extra", pattern)
         self.assertIn("return 301 $alias_target$is_args$args;", self.config)
         self.assertIn("absolute_redirect off;", self.config)
+
+    def test_implicit_index_paths_follow_workers_html_handling(self):
+        self.assertIn("return 307 $index_target$is_args$args;", self.config)
+        block = self.config.split("map $request_uri $index_target {")[1].split("}")[0]
+        rules = [(re.compile(rule), target) for rule, target in re.findall(r'"~([^"]+)" "([^"]+)";', block)]
+        for path, expected in (("/index", "/"), ("/produtos/ai-docs/index", "/produtos/ai-docs"),
+                               ("/produtos/ai-docs/index.html?x=1", "/produtos/ai-docs"), ("/indexado", None)):
+            with self.subTest(path=path):
+                self.assertEqual(next((t for r, t in rules if r.search(path)), None), expected)
 
     def test_headers_are_sent_on_error_responses_too(self):
         self.assertIn('add_header X-Content-Type-Options "nosniff" always;', self.config)

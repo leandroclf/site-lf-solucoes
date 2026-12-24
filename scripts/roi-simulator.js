@@ -38,8 +38,11 @@ function start(form) {
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const { values, invalid } = parseEffort(Object.fromEntries(new FormData(form)));
-    for (const input of form.querySelectorAll("input")) {
+    const inputs = [...form.querySelectorAll("input")];
+    // Texto que o navegador não converte em número chega vazio; badInput distingue os dois casos.
+    const raw = inputs.map((input) => [input.name, input.validity.badInput ? "inválido" : input.value]);
+    const { values, invalid } = parseEffort(Object.fromEntries(raw));
+    for (const input of inputs) {
       input.setAttribute("aria-invalid", String(invalid.includes(input.name)));
     }
     error.hidden = invalid.length === 0;

@@ -41,7 +41,7 @@ export function getDiagnostic(answers) {
 
 export function whatsappLink(tags) {
   const text = `Olá! Fiz o diagnóstico no site da LF Soluções. ${tags.join(", ")}. Gostaria de conversar sobre as recomendações.`;
-  return `https://wa.me/5561992491132?${new URLSearchParams({ text })}`;
+  return `https://wa.me/5561992491132?text=${encodeURIComponent(text)}`;
 }
 
 function listItems(items) {

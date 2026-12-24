@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Deploy, verify and roll back the site in local Docker."""
 import argparse
-from http.client import HTTPConnection
+from functools import partial
+from http.client import HTTPConnection, HTTPException
 import json
 import os
 from pathlib import Path
@@ -14,7 +15,8 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE = "site-lf-solucoes/release"
-PORT = int(os.environ.get("SITE_PORT", "8088"))
+VERIFIED = f"{IMAGE}:verified"
+REVISION_LABEL = '{{index .Config.Labels "org.opencontainers.image.revision"}}'
 INTERNAL = ("/data/product-catalog.json", "/docs/BRAND_SYSTEM.md", "/serverless/proposal-value-worker.js",
             "/openspec/roadmap.md", "/dashboards/script.js", "/dashboards/data/kanban.json",
             "/scripts/local_runtime.py", "/package.json", "/Dockerfile", "/nginx.conf",
@@ -29,8 +31,16 @@ def output(*command):
     return run(*command, stdout=subprocess.PIPE).stdout.strip()
 
 
-def compose(revision, *args, **kwargs):
-    return run("docker", "compose", *args, env={**os.environ, "RELEASE_SHA": revision}, **kwargs)
+def inspect(kind, name, template):
+    """Return the rendered template, or None when the object does not exist."""
+    result = subprocess.run(["docker", kind, "inspect", "-f", template, name], cwd=ROOT, text=True,
+                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    return result.stdout.strip() if result.returncode == 0 else None
+
+
+def compose(revision, *args, port=8088, context=ROOT):
+    return run("docker", "compose", *args, env={**os.environ, "RELEASE_SHA": revision,
+                                                "SITE_PORT": str(port), "BUILD_CONTEXT": str(context)})
 
 
 def container():
@@ -40,28 +50,49 @@ def container():
 
 def running_revision():
     current = container()
-    if not current:
-        return None
-    return output("docker", "inspect", "-f", '{{index .Config.Labels "org.opencontainers.image.revision"}}', current)
+    return inspect("container", current, REVISION_LABEL) if current else None
 
 
-def has_image(revision):
-    return subprocess.run(["docker", "image", "inspect", f"{IMAGE}:{revision}"], cwd=ROOT,
-                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+def current_port():
+    current = container()
+    bindings = inspect("container", current, '{{json (index .HostConfig.PortBindings "8080/tcp")}}') if current else None
+    return int(json.loads(bindings)[0]["HostPort"]) if bindings else None
 
 
-def expected_artifact(revision, folder):
-    """Build dist/ from the deployed commit, not from the working tree."""
+def target_port():
+    return int(os.environ.get("SITE_PORT") or current_port() or 8088)
+
+
+def verified_revision():
+    return inspect("image", VERIFIED, REVISION_LABEL)
+
+
+def tag_verified(revision):
+    run("docker", "tag", f"{IMAGE}:{revision}", VERIFIED)
+
+
+def restore_tag(revision):
+    """A rebuild may have moved the commit tag; point it back to the verified image."""
+    run("docker", "tag", VERIFIED, f"{IMAGE}:{revision}")
+
+
+def export_source(revision, folder):
+    """Extract the commit, so ignored or untracked files never reach the image."""
     archive = folder / "source.tar"
     run("git", "archive", "--format=tar", "-o", str(archive), revision)
     with tarfile.open(archive) as tar:
         tar.extractall(folder / "source", filter="data")
-    run(sys.executable, "-B", str(folder / "source/scripts/build_cloudflare_pages.py"), stdout=subprocess.DEVNULL)
-    return folder / "source/dist"
+    return folder / "source"
 
 
-def get(path):
-    connection = HTTPConnection("127.0.0.1", PORT, timeout=5)
+def expected_artifact(revision, folder):
+    source = export_source(revision, folder)
+    run(sys.executable, "-B", str(source / "scripts/build_cloudflare_pages.py"), stdout=subprocess.DEVNULL)
+    return source / "dist"
+
+
+def fetch(port, path):
+    connection = HTTPConnection("127.0.0.1", port, timeout=5)
     try:
         connection.request("GET", path)
         response = connection.getresponse()
@@ -70,8 +101,9 @@ def get(path):
         connection.close()
 
 
-def check_http(dist, revision):
+def check_http(dist, revision, port):
     problems = []
+    get = partial(fetch, port)
 
     def expect(condition, message):
         if not condition:
@@ -110,6 +142,11 @@ def check_http(dist, revision):
         expect((status, headers.get("Location")) == (int(code), target + "?origem=teste"),
                f"{source}: {status} {headers.get('Location')}")
 
+    for path, target in (("/index", "/"), ("/solucoes/index", "/solucoes/"),
+                         ("/sobre/nossa-equipe/index", "/sobre/nossa-equipe")):
+        status, headers, _ = get(path)
+        expect((status, headers.get("Location")) == (307, target), f"{path}: {status} {headers.get('Location')}")
+
     for path in (*INTERNAL, "/rota-inexistente", "/produtos/rota/inexistente"):
         status, headers, body = get(path)
         expect(status in (400, 404), f"{path}: resposta {status}, esperado 404")
@@ -137,31 +174,38 @@ def check_isolation():
     return [f"contêiner: {name}" for name, ok in checks.items() if not ok]
 
 
-def verify(revision):
+def verify(revision, port):
     with tempfile.TemporaryDirectory() as tmp:
-        problems = check_http(expected_artifact(revision, Path(tmp)), revision) + check_isolation()
+        problems = check_http(expected_artifact(revision, Path(tmp)), revision, port) + check_isolation()
     for problem in problems:
         print("-", problem, file=sys.stderr)
     return not problems
 
 
-def start(revision):
-    """Start and verify a revision; on failure, put the previous one back."""
-    previous = running_revision()
+def serve(revision, port):
     try:
-        compose(revision, "up", "-d", "--no-build", "--wait", "--wait-timeout", "60")
-        ok = verify(revision)
-    except (subprocess.CalledProcessError, OSError, ValueError) as error:
+        compose(revision, "up", "-d", "--no-build", "--wait", "--wait-timeout", "60", port=port)
+        return verify(revision, port)
+    except (subprocess.CalledProcessError, OSError, ValueError, KeyError, HTTPException,
+            ET.ParseError, tarfile.TarError) as error:
         print("-", error, file=sys.stderr)
-        ok = False
-    if ok:
-        print(f"OK: {revision} em http://127.0.0.1:{PORT}/")
+        return False
+
+
+def start(revision, port):
+    """Keep a release only if it passes; otherwise return to the last verified one."""
+    previous, previous_port = verified_revision(), current_port() or port
+    if serve(revision, port):
+        tag_verified(revision)
+        print(f"OK: {revision} em http://127.0.0.1:{port}/")
         return 0
-    if previous and previous != revision and has_image(previous):
-        compose(previous, "up", "-d", "--no-build", "--wait", "--wait-timeout", "60")
-        print(f"FALHA: {revision} rejeitada; {previous} restaurada", file=sys.stderr)
-    else:
-        print(f"FALHA: {revision} não passou na verificação; não há versão anterior para restaurar", file=sys.stderr)
+    if previous:
+        restore_tag(previous)
+        if serve(previous, previous_port):
+            print(f"FALHA: {revision} rejeitada; {previous} restaurada", file=sys.stderr)
+            return 1
+    compose(previous or revision, "down")
+    print(f"FALHA: {revision} rejeitada; o site foi parado por falta de versão verificada", file=sys.stderr)
     return 1
 
 
@@ -178,25 +222,26 @@ def main():
             print("DEPLOY_BLOCKED: há alterações não commitadas", file=sys.stderr)
             return 2
         revision = output("git", "rev-parse", "HEAD")
-        compose(revision, "build")
-        return start(revision)
+        with tempfile.TemporaryDirectory() as tmp:
+            compose(revision, "build", context=export_source(revision, Path(tmp)))
+        return start(revision, target_port())
     if args.command == "rollback":
         revision = output("git", "rev-parse", "--verify", args.revision + "^{commit}")
-        if not has_image(revision):
+        if inspect("image", f"{IMAGE}:{revision}", "{{.Id}}") is None:
             print(f"ROLLBACK_BLOCKED: imagem {revision} não existe", file=sys.stderr)
             return 2
-        return start(revision)
+        return start(revision, target_port())
+    if args.command == "down":
+        compose("removal", "down")
+        return 0
 
     revision = running_revision()
     if not revision:
         print("O site não está em execução.")
-        return 0 if args.command == "down" else 1
+        return 1
     if args.command == "verify":
-        return 0 if verify(revision) else 1
-    if args.command == "status":
-        print(f"{revision} em http://127.0.0.1:{PORT}/")
-        return 0
-    compose(revision, "down")
+        return 0 if verify(revision, current_port()) else 1
+    print(f"{revision} em http://127.0.0.1:{current_port()}/")
     return 0
 
 

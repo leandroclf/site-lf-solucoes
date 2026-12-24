@@ -40,6 +40,12 @@ http {
 __REDIRECTS__
     }
 
+    # Same answer as Workers' auto-trailing-slash for /folder/index and /file/index.
+    map $request_uri $index_target {
+        default "";
+__INDEXES__
+    }
+
     server {
         listen 8080;
         root /srv/site;
@@ -49,6 +55,9 @@ __HEADERS__
 
         if ($alias_target) {
             return 301 $alias_target$is_args$args;
+        }
+        if ($index_target) {
+            return 307 $index_target$is_args$args;
         }
 
         location = /healthz {
@@ -89,15 +98,27 @@ def parse_headers(text):
     return [match.groups() for match in matches]
 
 
+def index_paths(redirects):
+    for source, target in redirects:
+        if source.endswith("/index.html"):
+            yield source.removesuffix(".html"), target
+        elif source.endswith(".html"):
+            yield target + "/index", target
+            yield target + "/index.html", target
+
+
+def map_rules(pairs):
+    return "\n".join(f'        "~^{source.replace(".", "[.]")}(?:[?]|$)" "{target}";' for source, target in pairs)
+
+
 def render(redirects, headers, revision):
     if not REVISION.fullmatch(revision):
         raise ValueError("revision must be a full commit SHA")
-    rules = "\n".join(
-        f'        "~^{source.replace(".", "[.]")}(?:[?]|$)" "{target}";'
-        for source, target in parse_redirects(redirects))
+    aliases = parse_redirects(redirects)
     declared = "\n".join(
         f'        add_header {name} "{value}" always;' for name, value in parse_headers(headers))
-    return (TEMPLATE.replace("__REDIRECTS__", rules).replace("__HEADERS__", declared)
+    return (TEMPLATE.replace("__REDIRECTS__", map_rules(aliases))
+            .replace("__INDEXES__", map_rules(index_paths(aliases))).replace("__HEADERS__", declared)
             .replace("__REVISION__", revision))
 
 

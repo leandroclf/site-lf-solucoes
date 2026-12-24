@@ -7,10 +7,12 @@ import { join } from "node:path";
 
 const base = (process.argv[2] ?? "http://127.0.0.1:8088").replace(/\/$/, "");
 const shots = process.argv[3];
-const chrome = process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const chrome = process.env.CHROME_PATH
+  ?? (process.platform === "darwin" ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : "google-chrome");
+const flags = (process.env.CHROME_FLAGS ?? "").split(" ").filter(Boolean);
 const profile = await mkdtemp(join(tmpdir(), "lf-browser-"));
 const browser = spawn(chrome, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
-  "--no-first-run", "--no-default-browser-check", "--disable-background-networking", "about:blank"],
+  "--no-first-run", "--no-default-browser-check", "--disable-background-networking", ...flags, "about:blank"],
   { stdio: ["ignore", "ignore", "pipe"] });
 
 const failures = [];
@@ -156,6 +158,10 @@ try {
   check(await evaluate("document.activeElement.id === 'roi-reducao' && !document.getElementById('roi-error').hidden"), "calculadora aponta valor inválido");
   await evaluate("document.getElementById('roi-reducao').value = ''");
   await type("#roi-reducao", "50");
+  await type("#roi-investimento", "1-");
+  await key("Enter", 13);
+  check(await evaluate("document.activeElement.id === 'roi-investimento' && !document.getElementById('roi-error').hidden"), "calculadora aponta investimento que não é número");
+  await evaluate("document.getElementById('roi-investimento').value = ''");
   await type("#roi-investimento", "10800");
   await key("Enter", 13);
   const totals = await evaluate("['roi-current', 'roi-saving', 'roi-payback'].map((id) => document.getElementById(id).textContent.replace(/\\s/g, ' '))");
