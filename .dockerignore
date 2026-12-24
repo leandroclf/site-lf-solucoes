@@ -1,0 +1,21 @@
+# Somente o necessário para gerar dist/.
+*
+!404.html
+!index.html
+!robots.txt
+!script.js
+!*.css
+!assets/
+!dashboards/index.html
+!dashboards/*.css
+!ferramentas/
+!produtos/
+!sobre/
+!solucoes/
+!scripts/build_cloudflare_pages.py
+!scripts/build_nginx_config.py
+!scripts/api-sandbox.js
+!scripts/diagnostic.js
+!scripts/roi-simulator.js
+**/.DS_Store
+**/__pycache__
