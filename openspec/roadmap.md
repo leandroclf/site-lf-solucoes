@@ -9,12 +9,12 @@ Especificações vigentes em `openspec/specs/`; mudanças em `openspec/changes/`
 | Fase | Resultado | Entrada | Saída | Estado |
 |---|---|---|---|---|
 | 1. Base | Site publicado sem falhas e executável em Docker | Nenhuma | PR integrado e produção conferida | Concluída (PR #37, `0a97efd`) |
-| 2. Oferta verificável | Textos fiéis, contratação explicada, contato com contexto | Fase 1 | Critério abaixo | Publicada (PR #39, `a4b0499`); a correção das demonstrações conclui a fase ao ser integrada e conferida em produção |
+| 2. Oferta verificável | Textos fiéis, contratação explicada, contato com contexto | Fase 1 | Critério abaixo | Concluída (PRs #39, `a4b0499`, e #40, `49d4806`) |
 | 3. Confiança | Identidade formal, faixas de valor e casos | Insumos do mantenedor | Três mudanças publicadas | Aguarda insumos |
-| 4. Captação | Contatos registrados, analytics confiável e CSP restrita | Fase 3 (política de privacidade) | Contato registrado de ponta a ponta | Aguarda decisões |
+| 4. Captação | Contatos registrados, analytics confiável e CSP restrita | Fase 3 (política de privacidade) | Contato registrado de ponta a ponta | CSP implementada, aguarda integração; o restante aguarda decisões |
 | 5. Produtos | APIs que cumprem o que anunciavam; catálogo sincronizado | Decisão de investimento | Aceite de cada produto | Aguarda decisões |
 
-As fases 3 e 5 são independentes entre si. A fase 4 depende da política de privacidade da fase 3.
+As fases 3 e 5 são independentes entre si. Na fase 4, a CSP e o analytics não dependem da política de privacidade; o registro de contatos depende.
 
 ## Fase 2: oferta verificável
 
@@ -42,7 +42,8 @@ A ordem 1 vem antes porque as páginas novas levam o visitante às páginas corr
 | 3 | [`publish-pricing`](changes/publish-pricing/proposal.md) | Faixa de valor por etapa e validade |
 | 3 | [`publish-client-cases`](changes/publish-client-cases/proposal.md) | Um projeto entregue, autorização e número medido |
 | 4 | [`capture-qualified-leads`](changes/capture-qualified-leads/proposal.md) | Responsável pelo atendimento, base legal, retenção e destino dos dados (LGPD) |
-| 4 | [`harden-content-security-policy`](changes/harden-content-security-policy/proposal.md) | Serviços externos em uso e validação do Plausible em produção; revisão própria |
+| 4 | [`harden-content-security-policy`](changes/harden-content-security-policy/proposal.md) | Nenhum; implementada, aguarda pedido de integração |
+| 4 | [`restore-analytics`](changes/restore-analytics/proposal.md) | Novo ID do site no Plausible ou decisão de retirá-lo |
 | 4 | [`publish-report-endpoint`](changes/publish-report-endpoint/proposal.md) | Provedor de IA, orçamento, retenção e limite distribuído |
 | 5 | [`complete-data-products`](changes/complete-data-products/proposal.md) | Decisão de investir e custo de hospedagem ativa |
 | 5 | [`automate-portfolio-sync`](changes/automate-portfolio-sync/proposal.md) | GitHub App com acesso aos dois repositórios (issue product-platform#60) |
@@ -57,6 +58,7 @@ A ordem 1 vem antes porque as páginas novas levam o visitante às páginas corr
 | Habilitar CORS nas APIs do World Bank e do OpenAlex | Mantenedor | Sem isso, a página do World Bank só traz exemplos de terminal |
 | Guardar cópia de `.privado/comercial/` | Mantenedor | O material interno existe só na máquina local |
 | Revisar os caminhos locais em `dashboards/data/autonomy-state.json` | Mantenedor | O repositório é público; o arquivo não vai para o site |
+| Decidir sobre o Plausible: novo ID ou retirada | Mantenedor | O script atual responde 404; nenhuma visita é registrada |
 | Contar conversas qualificadas por semana e definir a meta | Mantenedor | `/contato/`, `/ferramentas/` e o catálogo não carregam analytics; até a fase 4, a contagem é manual |
 
 ## Histórico: fase 1

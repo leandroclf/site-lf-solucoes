@@ -152,6 +152,7 @@ try {
       const overflow = await evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth");
       check(overflow <= 0, `${label} sem rolagem horizontal`, `${overflow}px`);
       check(errors.length === 0, `${label} sem erros`, errors.join(" | "));
+      check(await evaluate("!document.querySelector('script[src^=\"https://plausible.io/\"]') || typeof window.plausible?.o === 'object'"), `${label} deixa o analytics iniciado`);
       await key("Tab", 9);
       const first = await evaluate("document.activeElement.classList.contains('skip-link')");
       if (first) {

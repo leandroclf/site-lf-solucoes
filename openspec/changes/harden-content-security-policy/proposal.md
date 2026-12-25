@@ -6,19 +6,18 @@
 
 ## Status
 
-Bloqueada por decisão ou acesso externo. Não implementada.
+Implementada na branch `fix/csp-sem-scripts-inline`. A integração depende de pedido do mantenedor, porque cada merge publica em produção.
 
 ## Problem
 
-As páginas permitem `script-src 'unsafe-inline'` e `connect-src https://*.onrender.com`; a home também permite `formspree.io`, sem formulário que o use.
+Doze páginas permitem `script-src 'unsafe-inline'`, e nove delas têm código no HTML: a inicialização do Plausible e a configuração dos dois consoles de API. Com essa permissão, a CSP não barra um script injetado na página. O painel e a página da equipe também liberam `plausible.io` sem usá-lo.
 
-## Unblock condition
+## Specification
 
-Confirmar quais serviços externos seguem em uso e validar o Plausible em produção. É mudança em fronteira de confiança e pede revisão própria.
+`openspec/specs/public-artifact/spec.md`
 
-## Acceptance
+## Impact
 
-- Scripts inline movidos para arquivos.
-- `connect-src` limitado aos três hosts dos consoles.
-- Nenhum `unsafe-inline` em `script-src`.
-- Analytics recebendo eventos em produção.
+CSP das doze páginas e três arquivos novos em `scripts/`. A home passa a chamar `plausible.init()`, como as páginas de solução. `style-src` mantém `'unsafe-inline'`: o painel local e a página da equipe usam atributos `style`.
+
+A conta do Plausible é tratada em `restore-analytics`.

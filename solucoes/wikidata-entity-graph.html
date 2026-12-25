@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://plausible.io; connect-src 'self' https://plausible.io https://lf-wikidata-entity-graph.onrender.com; form-action 'self' https://wa.me" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://plausible.io; connect-src 'self' https://plausible.io https://lf-wikidata-entity-graph.onrender.com; form-action 'self' https://wa.me" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Wikidata Entity Graph | LF Soluções</title>
     <meta name="description" content="Normalize nomes e compare candidatos enviados na requisição. A versão atual não consulta o Wikidata." />
@@ -46,10 +46,7 @@
 </script>
       <!-- Privacy-friendly analytics by Plausible -->
     <script async src="https://plausible.io/js/pa-MOtbONuH-MkApw3r9KPRQ.js"></script>
-    <script>
-      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-      plausible.init()
-    </script>
+    <script src="../scripts/analytics.js" defer></script>
   </head>
   <body class="editorial-page">
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
@@ -252,43 +249,6 @@
 
     <script src="../script.js" defer></script>
   
-    <script type="module">
-      import { ApiSandbox } from '../scripts/api-sandbox.js';
-      new ApiSandbox(document.getElementById('wd-sandbox'), {
-        baseUrl: 'https://lf-wikidata-entity-graph.onrender.com',
-        endpoints: [
-          {
-            id: 'health', method: 'GET', label: 'Health Check', path: '/health',
-          },
-          {
-            id: 'sample', method: 'GET', label: 'Sample Payload', path: '/sample',
-          },
-          {
-            id: 'metrics', method: 'GET', label: 'Metrics', path: '/v1/entities/metrics',
-          },
-          {
-            id: 'match', method: 'POST', label: 'Entity Match', path: '/v1/entities/match',
-            body: {
-              entity_name: 'Apple Inc',
-              candidates: [
-                { label: 'Apple Inc.', id: 'Q312', score: 0.95 },
-                { label: 'Apple Records', id: 'Q193704', score: 0.3 }
-              ],
-              confidence_threshold: 0.7
-            }
-          },
-          {
-            id: 'pipeline', method: 'POST', label: 'Pipeline Batch', path: '/v1/entities/pipeline',
-            body: {
-              records: [
-                { id: 'r1', name: 'Microsoft Corporation', source: 'crm' },
-                { id: 'r2', name: 'Google LLC', source: 'crm' }
-              ],
-              confidence_threshold: 0.7
-            }
-          }
-        ]
-      });
-    </script>
+    <script type="module" src="../scripts/console-wikidata.js"></script>
   </body>
 </html>
