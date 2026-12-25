@@ -16,7 +16,10 @@
 !solucoes/
 !scripts/build_cloudflare_pages.py
 !scripts/build_nginx_config.py
+!scripts/analytics.js
 !scripts/api-sandbox.js
+!scripts/console-openalex.js
+!scripts/console-wikidata.js
 !scripts/contact-brief.js
 !scripts/diagnostic.js
 !scripts/roi-simulator.js

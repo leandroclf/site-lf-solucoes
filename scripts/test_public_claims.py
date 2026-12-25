@@ -89,8 +89,41 @@ class Allowances(PublicArtifact):
         self.report(check)
 
     def test_console_only_on_pages_with_an_approved_api(self):
-        with_console = {name for name, markup in self.pages.items() if "new ApiSandbox(" in markup}
+        with_console = {name for name, markup in self.pages.items() if re.search(r"scripts/(?:api-sandbox|console-[\w-]+)\.js", markup)}
         self.assertEqual(with_console, set(API_HOSTS))
+
+    def test_console_calls_the_host_its_page_allows(self):
+        for name, host in API_HOSTS.items():
+            with self.subTest(page=name):
+                source = re.search(r'<script type="module" src="\.\./(scripts/console-[\w-]+\.js)"></script>', self.pages[name])
+                self.assertIsNotNone(source, "console ausente")
+                self.assertIn(f"baseUrl: '{host}'", (ROOT / source[1]).read_text(encoding="utf-8"))
+
+    def test_pages_run_only_scripts_from_files(self):
+        def check(_, markup):
+            inline = [attrs for attrs in re.findall(r"<script\b([^>]*)>", markup, re.I)
+                      if "src=" not in attrs and "application/ld+json" not in attrs]
+            handlers = re.findall(r"<[^>]*\s(on[a-z]+)\s*=", markup, re.I)
+            links = re.findall(r"""(?:href|src|action)\s*=\s*["']?\s*javascript:""", markup, re.I)
+            return [f"<script{attrs}>" for attrs in inline] + handlers + links
+        self.report(check)
+
+    def test_policy_refuses_inline_scripts(self):
+        def check(_, markup):
+            policies = re.findall(r'http-equiv="Content-Security-Policy" content="([^"]*)"', markup)
+            if len(policies) != 1:
+                return [f"{len(policies)} políticas"]
+            rules = {name: values for name, *values in (rule.split() for rule in policies[0].split(";") if rule.strip())}
+            return [value for value in rules.get("script-src", rules["default-src"]) if value not in ("'self'", "https://plausible.io")]
+        self.report(check)
+
+    def test_analytics_host_only_where_analytics_loads(self):
+        def check(_, markup):
+            policy = re.search(r'http-equiv="Content-Security-Policy" content="([^"]*)"', markup)[1]
+            state = (policy.count("https://plausible.io"), 'src="https://plausible.io/' in markup,
+                     bool(re.search(r'src="\.\.?/scripts/analytics\.js"', markup)))
+            return [] if state in ((0, False, False), (2, True, True)) else [state]
+        self.report(check)
 
     def test_company_registration_is_on_every_page(self):
         self.report(lambda name, markup: [] if "29.274.997/0001-50" in markup or name == "404.html" else ["CNPJ ausente"])
