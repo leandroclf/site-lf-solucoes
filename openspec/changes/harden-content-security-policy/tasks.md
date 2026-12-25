@@ -6,5 +6,7 @@
   - Evidência: com a política nova e o código do Plausible ainda inline, `browser_check.mjs` registrou 20 falhas, restritas às nove páginas de solução afetadas.
 - [x] 3. Código movido para arquivos e política restrita nas doze páginas
   - Evidência: `test_public_claims.py` e `browser_check.mjs` sem falhas.
-- [ ] 4. Revisão independente no SHA final
-- [ ] 5. Integração e conferência em produção
+- [x] 4. Testes comparam a política exata de cada página
+  - Evidência: a revisão independente reabriu a política sem falha nos testes; as mesmas mutações passaram a falhar.
+- [ ] 5. Revisão independente no SHA final
+- [ ] 6. Integração e conferência em produção

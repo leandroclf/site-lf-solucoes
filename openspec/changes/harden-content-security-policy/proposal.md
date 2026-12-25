@@ -18,6 +18,6 @@ Doze páginas permitem `script-src 'unsafe-inline'`, e nove delas têm código n
 
 ## Impact
 
-CSP das doze páginas e três arquivos novos em `scripts/`. A home passa a chamar `plausible.init()`, como as páginas de solução. `style-src` mantém `'unsafe-inline'`: o painel e a página da equipe usam atributos `style`.
+CSP das doze páginas e três arquivos novos em `scripts/`. A home passa a chamar `plausible.init()`, como as páginas de solução. `style-src` mantém `'unsafe-inline'`: o painel local e a página da equipe usam atributos `style`.
 
 A conta do Plausible é tratada em `restore-analytics`.

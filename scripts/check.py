@@ -18,7 +18,8 @@ GATES = {
     "testes JavaScript": ("node", "--test", *sorted(str(p.relative_to(ROOT)) for p in ROOT.glob("scripts/test_*.mjs"))),
     "build": (*PYTHON, "scripts/build_cloudflare_pages.py"),
     **{f"sintaxe {path}": ("node", "--check", path)
-       for path in ("script.js", "dashboards/script.js", "scripts/api-sandbox.js", "scripts/browser_check.mjs",
+       for path in ("script.js", "dashboards/script.js", "scripts/analytics.js", "scripts/api-sandbox.js",
+                    "scripts/console-openalex.js", "scripts/console-wikidata.js", "scripts/browser_check.mjs",
                     "serverless/cloudflare-worker-template.js", "serverless/proposal-value-worker.js")},
 }
 

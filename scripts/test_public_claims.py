@@ -81,13 +81,6 @@ class Claims(PublicArtifact):
 
 
 class Allowances(PublicArtifact):
-    def test_pages_only_allow_the_api_host_they_use(self):
-        def check(name, markup):
-            policy = re.search(r'http-equiv="Content-Security-Policy" content="([^"]*)"', markup)
-            hosts = re.findall(r"https://[\w.*-]*(?:onrender\.com|formspree\.io)", policy[1]) if policy else []
-            return hosts if hosts != ([API_HOSTS[name]] if name in API_HOSTS else []) else []
-        self.report(check)
-
     def test_console_only_on_pages_with_an_approved_api(self):
         with_console = {name for name, markup in self.pages.items() if re.search(r"scripts/(?:api-sandbox|console-[\w-]+)\.js", markup)}
         self.assertEqual(with_console, set(API_HOSTS))
@@ -100,33 +93,57 @@ class Allowances(PublicArtifact):
                 self.assertIn(f"baseUrl: '{host}'", (ROOT / source[1]).read_text(encoding="utf-8"))
 
     def test_pages_run_only_scripts_from_files(self):
-        def check(_, markup):
-            inline = [attrs for attrs in re.findall(r"<script\b([^>]*)>", markup, re.I)
-                      if "src=" not in attrs and "application/ld+json" not in attrs]
-            handlers = re.findall(r"<[^>]*\s(on[a-z]+)\s*=", markup, re.I)
-            links = re.findall(r"""(?:href|src|action)\s*=\s*["']?\s*javascript:""", markup, re.I)
-            return [f"<script{attrs}>" for attrs in inline] + handlers + links
-        self.report(check)
+        self.report(lambda _, markup: _Scripts(markup).inline)
 
-    def test_policy_refuses_inline_scripts(self):
-        def check(_, markup):
+    def test_policy_allows_exactly_what_the_page_uses(self):
+        def check(name, markup):
             policies = re.findall(r'http-equiv="Content-Security-Policy" content="([^"]*)"', markup)
             if len(policies) != 1:
                 return [f"{len(policies)} políticas"]
-            rules = {name: values for name, *values in (rule.split() for rule in policies[0].split(";") if rule.strip())}
-            return [value for value in rules.get("script-src", rules["default-src"]) if value not in ("'self'", "https://plausible.io")]
+            rules = [rule.lower().split() for rule in policies[0].split(";") if rule.strip()]
+            names = [rule[0] for rule in rules]
+            # O navegador aplica a primeira ocorrência; script-src-elem e script-src-attr prevalecem sobre script-src.
+            problems = [name for name in set(names) if names.count(name) > 1 or name.startswith("script-src-")]
+            policy = {name: set(values) for name, *values in rules}
+            loaded = _Scripts(markup).sources
+            analytics = {"https://plausible.io"} if any(source.startswith("https://plausible.io/") for source in loaded) else set()
+            hosts = analytics | ({API_HOSTS[name]} if name in API_HOSTS else set())
+            if policy["default-src"] != {"'self'"}:
+                problems.append("default-src")
+            if policy.get("script-src", {"'self'"}) != {"'self'"} | analytics:
+                problems.append("script-src")
+            if policy.get("connect-src", {"'self'"}) not in ([{"'self'"} | hosts] if hosts else [{"'self'"}, {"'none'"}]):
+                problems.append("connect-src")
+            return problems
         self.report(check)
 
-    def test_analytics_host_only_where_analytics_loads(self):
+    def test_analytics_is_started_where_it_loads(self):
         def check(_, markup):
-            policy = re.search(r'http-equiv="Content-Security-Policy" content="([^"]*)"', markup)[1]
-            state = (policy.count("https://plausible.io"), 'src="https://plausible.io/' in markup,
-                     bool(re.search(r'src="\.\.?/scripts/analytics\.js"', markup)))
-            return [] if state in ((0, False, False), (2, True, True)) else [state]
+            loaded = _Scripts(markup).sources
+            return [] if (any(source.startswith("https://plausible.io/") for source in loaded)
+                          == any(source.endswith("/scripts/analytics.js") for source in loaded)) else ["analytics.js"]
         self.report(check)
 
     def test_company_registration_is_on_every_page(self):
         self.report(lambda name, markup: [] if "29.274.997/0001-50" in markup or name == "404.html" else ["CNPJ ausente"])
+
+
+class _Scripts(HTMLParser):
+    """Collect script sources and every piece of JavaScript written in the markup."""
+    def __init__(self, markup):
+        super().__init__()
+        self.sources, self.inline = [], []
+        self.feed(markup)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "script" and values.get("src"):
+            self.sources.append(values["src"])
+        elif tag == "script" and values.get("type") != "application/ld+json":
+            self.inline.append("<script>")
+        self.inline += [name for name, value in attrs
+                        if name.startswith("on") or (value or "").strip().lower().startswith("javascript:")]
 
 
 class _Nesting(HTMLParser):
