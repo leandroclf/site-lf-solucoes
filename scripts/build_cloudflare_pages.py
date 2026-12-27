@@ -49,7 +49,7 @@ def public_dashboard(markup):
 
 
 SOCIAL_META = ("og:type", "og:title", "og:description", "og:url",
-               "og:site_name", "twitter:title", "twitter:description")
+               "og:site_name", "og:locale", "twitter:title", "twitter:description")
 
 
 def social_meta(markup, official):
@@ -64,6 +64,10 @@ def social_meta(markup, official):
     for key in SOCIAL_META:
         attr = "property" if key.startswith("og:") else "name"
         markup = re.sub(rf'<meta\b[^>]*\b{attr}="{re.escape(key)}"[^>]*>\s*', "", markup)
+    markup = re.sub(r'<meta\b[^>]*\bname="theme-color"[^>]*>\s*', "", markup)
+    # Pages without their own favicon get the brand mark; existing icons stay.
+    favicon = "" if re.search(r'<link\b[^>]*\brel="icon"', markup) else \
+        '<link rel="icon" href="/assets/lf-mark.svg" type="image/svg+xml">\n'
     tags = (
         f'<link rel="canonical" href="{official}">\n'
         '<meta property="og:type" content="website">\n'
@@ -71,8 +75,11 @@ def social_meta(markup, official):
         f'<meta property="og:description" content="{description}">\n'
         f'<meta property="og:url" content="{official}">\n'
         '<meta property="og:site_name" content="LF Soluções">\n'
+        '<meta property="og:locale" content="pt_BR">\n'
         f'<meta name="twitter:title" content="{title}">\n'
         f'<meta name="twitter:description" content="{description}">\n'
+        '<meta name="theme-color" content="#061B4F">\n'
+        + favicon
     )
     return markup.replace("</head>", tags + "</head>", 1)
 

@@ -17,6 +17,7 @@ class Markup(HTMLParser):
         self.ids = set()
         self.references = []
         self.canonicals = []
+        self.icons = []
         self.social_urls = []
         self.meta = {}
         self.title = ""
@@ -31,6 +32,8 @@ class Markup(HTMLParser):
         self.references.extend(attrs[key] for key in ("href", "src", "poster") if attrs.get(key))
         if tag == "link" and attrs.get("rel") == "canonical":
             self.canonicals.append(attrs.get("href"))
+        if tag == "link" and attrs.get("rel") == "icon":
+            self.icons.append(attrs.get("href"))
         if tag == "meta" and attrs.get("property") == "og:url":
             self.social_urls.append(attrs.get("content"))
         if tag == "meta":
@@ -71,10 +74,14 @@ class PublicRoutes(unittest.TestCase):
                         ("og:type", "website"), ("og:title", title),
                         ("og:description", description[0]),
                         ("og:site_name", "LF Soluções"),
+                        ("og:locale", "pt_BR"),
                         ("twitter:title", title),
                         ("twitter:description", description[0]),
                     ):
                         self.assertEqual(markup.meta.get(key), [expected], key)
+                    self.assertEqual(markup.meta.get("theme-color"), ["#061B4F"])
+                    self.assertEqual(len(markup.icons), 1)
+                    self.assertTrue(markup.icons[0].endswith(("assets/lf-mark.svg", "assets/logo-lf.svg")))
 
             rules = (root / "_redirects").read_text(encoding="utf-8").splitlines()
             redirects = {old: (new, code) for old, new, code in map(str.split, rules)}
