@@ -123,7 +123,11 @@ def detail_page(p):
     if p["slug"] in STORIES:
         boundary = content.index("</section>") + len("</section>")
         content = content[:boundary] + panel(p["slug"]) + content[boundary:]
-    return base_html(p["title"], p["summary"], "https://lfsolucoes.etc.br" + p["detail_url"].removesuffix(".html"), content)
+    # Product pages share names with solution pages (OpenAlex, World Bank);
+    # keep <title> and meta description unique across the public site.
+    return base_html(p["title"] + " | Produto",
+                     "Produto da LF Soluções: " + p["summary"],
+                     "https://lfsolucoes.etc.br" + p["detail_url"].removesuffix(".html"), content)
 
 
 class _MainCollector(HTMLParser):
