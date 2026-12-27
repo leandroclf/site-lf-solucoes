@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://plausible.io; connect-src 'self' https://plausible.io https://lf-openalex-enrichment-mvp.onrender.com; form-action 'self' https://wa.me" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://plausible.io; connect-src 'self' https://plausible.io https://lf-openalex-enrichment-mvp.onrender.com; form-action 'self' https://wa.me" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>OpenAlex Enrichment | LF Soluções</title>
     <meta name="description" content="Meça a cobertura dos campos de uma base, classifique contas por nota e ordene o que completar primeiro. A versão atual não consulta o OpenAlex." />
@@ -46,10 +46,7 @@
 </script>
       <!-- Privacy-friendly analytics by Plausible -->
     <script async src="https://plausible.io/js/pa-MOtbONuH-MkApw3r9KPRQ.js"></script>
-    <script>
-      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-      plausible.init()
-    </script>
+    <script src="../scripts/analytics.js" defer></script>
   </head>
   <body class="editorial-page">
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
@@ -253,44 +250,6 @@
 
     <script src="../script.js" defer></script>
   
-    <script type="module">
-      import { ApiSandbox } from '../scripts/api-sandbox.js';
-      new ApiSandbox(document.getElementById('oa-sandbox'), {
-        baseUrl: 'https://lf-openalex-enrichment-mvp.onrender.com',
-        // A API não responde ao preflight; text/plain mantém a requisição simples.
-        contentType: 'text/plain',
-        endpoints: [
-          {
-            id: 'health', method: 'GET', label: 'Health Check', path: '/health',
-          },
-          {
-            id: 'sample', method: 'GET', label: 'Sample Payload', path: '/sample',
-          },
-          {
-            id: 'enrich', method: 'POST', label: 'Enrich Leads', path: '/enrich',
-            body: {
-              leads: [
-                { company: 'Acme Corp', domain: 'acme.com', industry: 'Tecnologia', employees: 150 },
-                { company: 'Beta Ltd', domain: 'betaltd.com', industry: 'Saúde' }
-              ]
-            }
-          },
-          {
-            id: 'value-score', method: 'POST', label: 'Value Score', path: '/v1/value-score',
-            body: { accountId: 'acme-001', score: 80 }
-          },
-          {
-            id: 'prioritize', method: 'POST', label: 'Prioritize Leads', path: '/v1/leads/prioritize',
-            body: {
-              leads: [
-                { id: 'l1', company: 'Acme Corp', coverage: 0.4 },
-                { id: 'l2', company: 'Beta Ltd', coverage: 0.85 },
-                { id: 'l3', company: 'Gamma SA', coverage: 0.2 }
-              ]
-            }
-          }
-        ]
-      });
-    </script>
+    <script type="module" src="../scripts/console-openalex.js"></script>
   </body>
 </html>

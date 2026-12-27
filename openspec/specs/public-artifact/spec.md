@@ -8,11 +8,11 @@ Define o que `dist/` contém, como as rotas respondem e quais cabeçalhos acompa
 
 ### Requirement: Recursos referenciados existem
 
-Todo recurso local referenciado por uma página publicada, inclusive imports de módulos em scripts inline, SHALL existir em `dist/`.
+Todo recurso local referenciado por uma página publicada, inclusive módulos importados por scripts, SHALL existir em `dist/`.
 
 #### Scenario: Página importa um módulo
 
-- GIVEN uma página pública contém `import ... from` com caminho relativo
+- GIVEN um script publicado contém `import ... from` com caminho relativo
 - WHEN o build termina
 - THEN o arquivo importado existe em `dist/`
 
@@ -36,6 +36,16 @@ Uma página SHALL liberar em `connect-src` somente os hosts que usa.
 - GIVEN uma página não tem console de API
 - WHEN é publicada
 - THEN sua CSP não contém `onrender.com` nem `formspree.io`
+
+### Requirement: Scripts somente de arquivos
+
+Uma página SHALL NOT conter código JavaScript no HTML, e sua CSP SHALL NOT permitir `'unsafe-inline'` em `script-src`. Dados estruturados `application/ld+json` são permitidos. A CSP SHALL liberar `plausible.io` somente nas páginas que carregam o script do Plausible.
+
+#### Scenario: Script injetado no HTML
+
+- GIVEN uma página publicada recebe um `<script>` sem `src`
+- WHEN o navegador a abre
+- THEN a CSP impede a execução
 
 ### Requirement: Cabeçalhos de segurança
 
