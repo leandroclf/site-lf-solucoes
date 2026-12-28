@@ -49,7 +49,8 @@ def public_dashboard(markup):
 
 
 SOCIAL_META = ("og:type", "og:title", "og:description", "og:url",
-               "og:site_name", "og:locale", "twitter:title", "twitter:description")
+               "og:site_name", "og:locale", "og:image", "twitter:card",
+               "twitter:image", "twitter:title", "twitter:description")
 
 
 def social_meta(markup, official):
@@ -76,6 +77,9 @@ def social_meta(markup, official):
         f'<meta property="og:url" content="{official}">\n'
         '<meta property="og:site_name" content="LF Soluções">\n'
         '<meta property="og:locale" content="pt_BR">\n'
+        '<meta property="og:image" content="https://lfsolucoes.etc.br/assets/logo-lf-oficial.jpg">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+        '<meta name="twitter:image" content="https://lfsolucoes.etc.br/assets/logo-lf-oficial.jpg">\n'
         f'<meta name="twitter:title" content="{title}">\n'
         f'<meta name="twitter:description" content="{description}">\n'
         '<meta name="theme-color" content="#061B4F">\n'

@@ -75,6 +75,9 @@ class PublicRoutes(unittest.TestCase):
                         ("og:description", description[0]),
                         ("og:site_name", "LF Soluções"),
                         ("og:locale", "pt_BR"),
+                        ("og:image", site.ORIGIN + "/assets/logo-lf-oficial.jpg"),
+                        ("twitter:card", "summary_large_image"),
+                        ("twitter:image", site.ORIGIN + "/assets/logo-lf-oficial.jpg"),
                         ("twitter:title", title),
                         ("twitter:description", description[0]),
                     ):
